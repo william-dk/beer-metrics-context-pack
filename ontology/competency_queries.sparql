@@ -1,0 +1,130 @@
+# Competency questions for ontology.ttl
+#
+# Six questions the ontology must answer, each with one SPARQL query. Run them
+# all with ontology/run_queries.py, which also writes the results into
+# ontology/README.md. Every query is self-contained, so any one of them can be
+# pasted into another SPARQL tool together with ontology.ttl.
+#
+# Each query starts with a line "# CQn: <question>".
+
+# CQ1: Which metrics depend on data from the distributor tier?
+#
+# The distributor tier's own data is its sales to retailers: the bm:sellsTo flow,
+# whose domain is bm:Distributor. (Shipments are the supplier's own records.)
+# A metric depends on that data if it measures the flow, or is derived from a
+# metric that does, in any number of steps.
+PREFIX bm:   <https://example.org/beer-metrics/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?metric ?how ?flow
+WHERE {
+  ?flow rdfs:domain bm:Distributor .
+  ?base bm:measuresFlow ?flow .
+  ?metric bm:derivedFrom* ?base .
+  BIND(IF(?metric = ?base, "measures the flow",
+          CONCAT("derived from ", STRAFTER(STR(?base), "metric/"))) AS ?how)
+}
+ORDER BY ?metric
+
+# CQ2: Which metrics is days_of_inventory derived from?
+#
+# bm:derivedFrom+ follows the derivation one or more steps.
+PREFIX bm:     <https://example.org/beer-metrics/ontology#>
+PREFIX metric: <https://example.org/beer-metrics/metric/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?input ?step ?formula
+WHERE {
+  metric:days_of_inventory bm:derivedFrom+ ?input .
+  ?input bm:formula ?formula .
+  BIND(IF(EXISTS { metric:days_of_inventory bm:derivedFrom ?input },
+          "direct", "indirect") AS ?step)
+}
+ORDER BY ?step ?input
+
+# CQ3: Which glossary terms could someone mean by "sales" or "sales volume"?
+#
+# Searches every preferred and alternative label for the words "sales",
+# "sell-" or "volume" (whole words, so "wholesaler" does not match), then
+# shows what each match must not be confused with.
+PREFIX bm:   <https://example.org/beer-metrics/ontology#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?term
+       (GROUP_CONCAT(DISTINCT ?label; separator=" | ") AS ?matching_labels)
+       (GROUP_CONCAT(DISTINCT ?other; separator=" | ") AS ?not_to_confuse_with)
+WHERE {
+  ?term a bm:GlossaryTerm .
+  { ?term skos:prefLabel ?label } UNION { ?term skos:altLabel ?label }
+  FILTER(REGEX(?label, "(^|[^a-z])(sales?|sell-|volume)", "i"))
+  OPTIONAL { ?term bm:notToConfuseWith/skos:prefLabel ?other }
+}
+GROUP BY ?term
+ORDER BY ?term
+
+# CQ4: Which brand family does SKU06 belong to?
+#
+# SKU06 is "Modelo Chelada Especial 24 oz can": brand Modelo Chelada, not
+# Modelo Especial. The path goes SKU -> brand -> brand family.
+PREFIX bm:   <https://example.org/beer-metrics/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sku:  <https://example.org/beer-metrics/sku/>
+
+SELECT ?sku_name ?brand ?brand_family
+WHERE {
+  sku:SKU06 rdfs:label ?sku_name ;
+            bm:ofBrand ?b .
+  ?b rdfs:label ?brand ;
+     bm:inBrandFamily/rdfs:label ?brand_family .
+}
+
+# CQ5: Which metrics can be split by retail channel, and which cannot?
+#
+# metrics.yaml states the rule for the core metrics, with the reason attached
+# to the statement as an owl:Axiom annotation. A derived metric cannot be split
+# by a dimension that one of its inputs cannot be split by, so the query
+# follows bm:derivedFrom to find the rule it inherits.
+PREFIX bm:   <https://example.org/beer-metrics/ontology#>
+PREFIX dim:  <https://example.org/beer-metrics/dimension/>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?metric ?by_retail_channel ?reason
+WHERE {
+  ?metric a bm:Metric .
+  OPTIONAL {
+    ?own owl:annotatedSource ?metric ;
+         owl:annotatedProperty bm:notValidFor ;
+         owl:annotatedTarget dim:channel ;
+         rdfs:comment ?own_reason .
+  }
+  OPTIONAL {
+    ?metric bm:derivedFrom+ ?input .
+    ?rule owl:annotatedSource ?input ;
+          owl:annotatedProperty bm:notValidFor ;
+          owl:annotatedTarget dim:channel ;
+          rdfs:comment ?input_reason .
+    FILTER NOT EXISTS { ?metric bm:notValidFor dim:channel }
+  }
+  BIND(IF(BOUND(?own_reason) || BOUND(?input_reason), "no", "yes") AS ?by_retail_channel)
+  BIND(COALESCE(
+         ?own_reason,
+         CONCAT("Inherited from ", STRAFTER(STR(?input), "metric/"), ": ", ?input_reason),
+         IF(EXISTS { ?metric bm:validFor dim:channel },
+            "metrics.yaml lists dim_channel as valid.",
+            "Every input can be split by retail channel.")) AS ?reason)
+}
+ORDER BY DESC(?by_retail_channel) ?metric
+
+# CQ6: Which glossary terms are still Draft, and who should confirm them?
+PREFIX bm:   <https://example.org/beer-metrics/ontology#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?term ?name ?owner
+WHERE {
+  ?term a bm:GlossaryTerm ;
+        bm:status bm:Draft ;
+        skos:prefLabel ?name ;
+        bm:owner ?owner .
+}
+ORDER BY ?term

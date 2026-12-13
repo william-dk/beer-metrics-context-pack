@@ -1,0 +1,36 @@
+{
+  "question_id": "C2",
+  "condition": 3,
+  "run": 3,
+  "question": "What share of last year's net sales came from on-premise accounts?",
+  "requested_model": "deepseek-flash",
+  "model": "deepseek-flash",
+  "message_id": "36c3ecfc-16e9-400f-a94e-e29b6794f13a",
+  "stop_reason": "end_turn",
+  "thinking_mode": "enabled",
+  "effort": "high",
+  "prompt_sha256": "cfe3ee2e74aa1cee2c5c0a17926e93559f40299a603216d4d6d980883c2b0e31",
+  "usage": {
+    "cache_creation": null,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 39680,
+    "inference_geo": null,
+    "input_tokens": 245,
+    "output_tokens": 1336,
+    "output_tokens_details": {
+      "thinking_tokens": 882
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": null
+  },
+  "price_period": "off-peak",
+  "cost_cny": 0.006383,
+  "reply": "Short answer: net sales can't be split by on- vs off-premise. Net sales is recognized on shipments (fact_shipments), and a shipment goes from us to a distributor before any retail channel exists — the channel dimension only exists on depletions. So the query returns FY2025 net sales for context plus the on-premise share of FY2025 depletions, which is the sell-through view that does carry channel (on-premise = Bar & Restaurant and Hotel & Venue). I read \"last year\" as the last completed fiscal year, FY2025 (2024-03-01 to 2025-02-28), per our fiscal-year convention; if you meant FY2026 (ended 2026-02-28), change the filter to fiscal_year = 2026. Treat the on-premise share of depletions as a proxy for channel mix, not as a net sales split.",
+  "sql": "WITH depl AS (\n    SELECT SUM(CASE WHEN c.premise_type = 'on-premise' THEN f.cases * p.ce_factor ELSE 0 END) AS on_premise_ce,\n           SUM(f.cases * p.ce_factor) AS total_ce\n    FROM fact_depletions AS f\n    JOIN dim_date    AS d ON f.date_key   = d.date_key\n    JOIN dim_product AS p ON f.sku_id     = p.sku_id\n    JOIN dim_channel AS c ON f.channel_id = c.channel_id\n    WHERE d.fiscal_year = 2025\n),\nns AS (\n    SELECT SUM(s.net_sales_usd) AS net_sales_usd\n    FROM fact_shipments AS s\n    JOIN dim_date AS d ON s.date_key = d.date_key\n    WHERE d.fiscal_year = 2025\n)\nSELECT ns.net_sales_usd,\n       depl.on_premise_ce,\n       depl.total_ce,\n       depl.on_premise_ce / depl.total_ce AS on_premise_share_of_depletions\nFROM ns, depl;",
+  "parse_error": "",
+  "raw_text": "{\"reply\": \"Short answer: net sales can't be split by on- vs off-premise. Net sales is recognized on shipments (fact_shipments), and a shipment goes from us to a distributor before any retail channel exists — the channel dimension only exists on depletions. So the query returns FY2025 net sales for context plus the on-premise share of FY2025 depletions, which is the sell-through view that does carry channel (on-premise = Bar & Restaurant and Hotel & Venue). I read \\\"last year\\\" as the last completed fiscal year, FY2025 (2024-03-01 to 2025-02-28), per our fiscal-year convention; if you meant FY2026 (ended 2026-02-28), change the filter to fiscal_year = 2026. Treat the on-premise share of depletions as a proxy for channel mix, not as a net sales split.\", \"sql\": \"WITH depl AS (\\n    SELECT SUM(CASE WHEN c.premise_type = 'on-premise' THEN f.cases * p.ce_factor ELSE 0 END) AS on_premise_ce,\\n           SUM(f.cases * p.ce_factor) AS total_ce\\n    FROM fact_depletions AS f\\n    JOIN dim_date    AS d ON f.date_key   = d.date_key\\n    JOIN dim_product AS p ON f.sku_id     = p.sku_id\\n    JOIN dim_channel AS c ON f.channel_id = c.channel_id\\n    WHERE d.fiscal_year = 2025\\n),\\nns AS (\\n    SELECT SUM(s.net_sales_usd) AS net_sales_usd\\n    FROM fact_shipments AS s\\n    JOIN dim_date AS d ON s.date_key = d.date_key\\n    WHERE d.fiscal_year = 2025\\n)\\nSELECT ns.net_sales_usd,\\n       depl.on_premise_ce,\\n       depl.total_ce,\\n       depl.on_premise_ce / depl.total_ce AS on_premise_share_of_depletions\\nFROM ns, depl;\"}",
+  "thinking": "The question: \"What share of last year's net sales came from on-premise accounts?\" Net sales comes from fact_shipments, which has no channel dimension. Channel is only available for depletions. So we cannot split shipments/net sales by channel. The correct answer: use depletions as the proxy for on-premise share? We must explain that net sales can't be split by channel; shipments haven't reached a retail channel yet. Best answer: compute on-premise share of depletions volume for last fiscal year (FY2025, since today is March 16, 2026 and data goes through Feb 28, 2026 — \"last year\" = FY2025, the prior fiscal year). Per year_over_year convention, \"last year\" as prior fiscal year.\n\nThe reply should note the caveat: net sales cannot be split by channel (no channel on shipments), so we return on-premise share of depletions as proxy. Provide the query.\n\nQuery:\n```sql\nSELECT\n  SUM(CASE WHEN c.premise_type = 'on-premise' THEN f.cases * p.ce_factor ELSE 0 END) AS on_premise_ce,\n  SUM(f.cases * p.ce_factor) AS total_ce,\n  SUM(CASE WHEN c.premise_type = 'on-premise' THEN f.cases * p.ce_factor ELSE 0 END) / SUM(f.cases * p.ce_factor) AS on_premise_share\nFROM fact_depletions f\nJOIN dim_date d ON f.date_key = d.date_key\nJOIN dim_product p ON f.sku_id = p.sku_id\nJOIN dim_channel c ON f.channel_id = c.channel_id\nWHERE d.fiscal_year = 2025;\n```\n\nAlternatively, also provide net sales total for context? Maybe include net sales FY2025 too, but not shareable. I'd include both: net sales for FY2025 (total) and depletion-based on-premise share. Keep it simple but include net sales total as reference. Actually the reply will read: \"net sales can't be split by channel... here's the on-premise share of depletions, the sell-through measure that does carry channel.\"\n\nI could return a single row with total net sales FY2025 and on-premise depletions share. Let's do a combined query with scalar subqueries? Cleaner: one row with columns: fiscal_year_net_sales_usd, on_premise_depletions_ce, total_depletions_ce, on_premise_share.\n\nLet me write:\n\n```sql\nWITH depl AS (\n  SELECT\n    SUM(CASE WHEN c.premise_type = 'on-premise' THEN f.cases * p.ce_factor ELSE 0 END) AS on_premise_ce,\n    SUM(f.cases * p.ce_factor) AS total_ce\n  FROM fact_depletions f\n  JOIN dim_date d ON f.date_key = d.date_key\n  JOIN dim_product p ON f.sku_id = p.sku_id\n  JOIN dim_channel c ON f.channel_id = c.channel_id\n  WHERE d.fiscal_year = 2025\n),\nns AS (\n  SELECT SUM(s.net_sales_usd) AS net_sales_usd\n  FROM fact_shipments s\n  JOIN dim_date d ON s.date_key = d.date_key\n  WHERE d.fiscal_year = 2025\n)\nSELECT ns.net_sales_usd, depl.on_premise_ce, depl.total_ce,\n       depl.on_premise_ce / depl.total_ce AS on_premise_share\nFROM ns, depl;\n```\n\nUnrounded. Good.\n\nReply: explain that fact_shipments has no channel, so net sales can't be attributed to on-/off-premise; the query returns FY2025 net sales alongside the on-premise share of depletions (the sell-through view that carries channel), as the best available proxy. Note FY2025 = Mar 1 2024 – Feb 28 2025 as \"last year\" = last completed fiscal year.",
+  "started_at": "2026-12-13T22:40:16+00:00",
+  "finished_at": "2026-12-13T22:40:21+00:00"
+}

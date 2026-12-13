@@ -1,0 +1,13 @@
+// Rows Power BI loaded into each table, compared with the row counts of the DuckDB tables.
+EVALUATE
+UNION (
+    ROW ( "table_name", "dim_channel", "row_count", COUNTROWS ( dim_channel ) ),
+    ROW ( "table_name", "dim_date", "row_count", COUNTROWS ( dim_date ) ),
+    ROW ( "table_name", "dim_distributor", "row_count", COUNTROWS ( dim_distributor ) ),
+    ROW ( "table_name", "dim_geography", "row_count", COUNTROWS ( dim_geography ) ),
+    ROW ( "table_name", "dim_product", "row_count", COUNTROWS ( dim_product ) ),
+    ROW ( "table_name", "fact_depletions", "row_count", COUNTROWS ( fact_depletions ) ),
+    ROW ( "table_name", "fact_shipments", "row_count", COUNTROWS ( fact_shipments ) ),
+    ROW ( "table_name", "seed_opening_inventory", "row_count", COUNTROWS ( seed_opening_inventory ) )
+)
+ORDER BY [table_name]

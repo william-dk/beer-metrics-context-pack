@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["ParquetFolder","dim_date","dim_product","dim_distributor","dim_channel","dim_geography","fact_shipments","fact_depletions","seed_opening_inventory"]
+
+ref cultureInfo en-US
+
+ref table dim_date
+ref table dim_product
+ref table dim_distributor
+ref table dim_channel
+ref table dim_geography
+ref table fact_shipments
+ref table fact_depletions
+ref table seed_opening_inventory
+ref table Metrics

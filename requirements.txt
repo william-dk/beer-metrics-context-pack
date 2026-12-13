@@ -1,0 +1,7 @@
+# Python 3.14. Install into a local virtual environment:
+#   py -3.14 -m venv .venv
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+duckdb==2.0.1      # star schema, synthetic data, SQL checks (Phase 2-3)
+pyyaml==6.0.4      # reads glossary/metrics.yaml
+rdflib==7.6.0      # ontology and SPARQL competency questions (Phase 4)
+anthropic==2.20.0  # AI evaluation (Phase 4): calls DeepSeek through its Anthropic-format API

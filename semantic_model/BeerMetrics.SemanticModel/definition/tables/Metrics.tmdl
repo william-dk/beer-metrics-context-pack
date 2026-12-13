@@ -1,0 +1,89 @@
+/// The business measures of the Beer Metrics Context Pack, one per glossary definition. SYNTHETIC DATA.
+table Metrics
+
+	/// Shipments in case equivalents: sell-in, from Constellation to distributors. Blank when sliced by retail channel, because a shipment happens before any retail channel exists.
+	/// Glossary term: shipments (Draft). Beer volume Constellation sells and ships to its Customers - primarily U.S. wholesale distributors - measured in case equivalents. This is sell-in volume: revenue is recognized when these goods are shipped or delivered to the Customer, so net sales move with shipments.
+	measure 'Shipment Volume' =
+			IF (
+			    NOT ISCROSSFILTERED ( dim_channel ),
+			    SUMX ( fact_shipments, fact_shipments[cases] * RELATED ( dim_product[ce_factor] ) )
+			)
+		formatString: #,0
+
+	/// Depletions in case equivalents: sell-through, from distributors to retailers. Valid by every dimension, including retail channel.
+	/// Glossary term: depletions (Verified). U.S. distributor shipments of Constellation's branded products to retail customers (on- and off-premise retailers), based on third-party data. This is sell-through volume: what distributors sell on to retailers.
+	measure 'Depletion Volume' =
+			SUMX ( fact_depletions, fact_depletions[cases] * RELATED ( dim_product[ce_factor] ) )
+		formatString: #,0
+
+	/// Depletion Volume against the same fiscal period one fiscal year earlier, aligned on the fiscal calendar (every date shifted back one year). Not adjusted for selling days. Blank for fiscal week 53 and where there is no prior-year data.
+	/// Glossary term: depletions (Verified). U.S. distributor shipments of Constellation's branded products to retail customers (on- and off-premise retailers), based on third-party data. This is sell-through volume: what distributors sell on to retailers.
+	measure 'Depletion Growth % YoY' =
+			VAR IsStubWeek =
+			    ISFILTERED ( dim_date[fiscal_week] ) && SELECTEDVALUE ( dim_date[fiscal_week] ) = 53
+			VAR CurrentPeriod = [Depletion Volume]
+			VAR PriorYear =
+			    CALCULATE ( [Depletion Volume], DATEADD ( dim_date[date_key], -1, YEAR ) )
+			RETURN
+			    IF ( NOT IsStubWeek, DIVIDE ( CurrentPeriod - PriorYear, PriorYear ) )
+		formatString: 0.0%
+
+	/// Shipment Volume minus Depletion Volume over the period. Positive means distributors are building inventory; over any period it equals the change in Distributor Inventory. Blank when sliced by retail channel.
+	/// Glossary term: distributor_inventory (Draft). Beer that Constellation has shipped to distributors but distributors have not yet depleted to retailers. Over any period, the change in distributor inventory is approximately shipments minus depletions.
+	measure 'Ship-Depletion Gap' =
+			IF ( NOT ISCROSSFILTERED ( dim_channel ), [Shipment Volume] - [Depletion Volume] )
+		formatString: #,0
+
+	/// Distributor inventory in case equivalents at the end of the last day of the period: opening balance plus cumulative shipments minus cumulative depletions. Semi-additive: take the period's last day, never a sum over time. Blank when sliced by retail channel.
+	/// Glossary term: distributor_inventory (Draft). Beer that Constellation has shipped to distributors but distributors have not yet depleted to retailers. Over any period, the change in distributor inventory is approximately shipments minus depletions.
+	measure 'Distributor Inventory' =
+			VAR AsOf = MAX ( dim_date[date_key] )
+			RETURN
+			    IF (
+			        NOT ISCROSSFILTERED ( dim_channel ),
+			        SUM ( seed_opening_inventory[opening_ce] )
+			            + CALCULATE (
+			                [Shipment Volume] - [Depletion Volume],
+			                REMOVEFILTERS ( dim_date ),
+			                dim_date[date_key] <= AsOf
+			            )
+			    )
+		formatString: #,0
+
+	/// Distributor Inventory divided by average daily depletions over the trailing 28 calendar days, both taken on the last day of the period and summed before dividing. Blank until 28 days of history exist, when the window has no depletions, and when sliced by retail channel.
+	/// Glossary term: days_of_inventory (Draft). How many days of depletions the current distributor inventory would cover: ending distributor inventory divided by average daily depletions over the trailing 28 days.
+	measure 'Days of Inventory' =
+			VAR AsOf = MAX ( dim_date[date_key] )
+			VAR FirstDay = CALCULATE ( MIN ( dim_date[date_key] ), REMOVEFILTERS ( dim_date ) )
+			VAR Depleted28 =
+			    CALCULATE (
+			        [Depletion Volume],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[date_key] > AsOf - 28,
+			        dim_date[date_key] <= AsOf
+			    )
+			RETURN
+			    IF (
+			        NOT ISCROSSFILTERED ( dim_channel ) && DATEDIFF ( FirstDay, AsOf, DAY ) >= 27,
+			        DIVIDE ( [Distributor Inventory], Depleted28 / 28 )
+			    )
+		formatString: 0.0
+
+	/// Net sales in U.S. dollars, recognized on shipments, so it moves with Shipment Volume rather than Depletion Volume. Synthetic prices. Blank when sliced by retail channel.
+	/// Glossary term: net_sales (Verified). Gross sales less promotions, returns and allowances, and excise taxes. Beer net sales are recognized on sales to Customers (mostly distributors), so they track shipments rather than depletions.
+	measure 'Net Sales' =
+			IF ( NOT ISCROSSFILTERED ( dim_channel ), SUM ( fact_shipments[net_sales_usd] ) )
+		formatString: \$#,0
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition Metrics = calculated
+		mode: import
+		source = {0}
+

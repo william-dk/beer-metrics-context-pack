@@ -1,0 +1,105 @@
+/// SYNTHETIC DATA project. One row per day, Fiscal 2025-2026 (1 Mar 2024 - 28 Feb 2026). The model's date table.
+table dim_date
+	dataCategory: Time
+
+	column date_key
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+	column calendar_month
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: calendar_month
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column day_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+	/// Glossary term: fiscal_year (Verified). Constellation's fiscal year runs from March 1 to the last day of February and is named for the calendar year in which it ends: Fiscal 2026 = March 1, 2025 to February 28, 2026.
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column fiscal_year_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fiscal_year_label
+		sortByColumn: fiscal_year
+
+	/// Glossary term: fiscal_quarter (Verified). The four three-month periods of the fiscal year: Q1 Mar-May, Q2 Jun-Aug, Q3 Sep-Nov, Q4 Dec-Feb, ending May 31, August 31, November 30 and the last day of February. Beer sales are seasonally highest in fiscal Q1 and Q2 (U.S. spring and summer).
+	column fiscal_quarter
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+	column fiscal_quarter_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fiscal_quarter_label
+
+	column fiscal_month
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fiscal_month
+
+	/// 7-day buckets from March 1; week 53 is a 1-2 day stub (decision D2).
+	column fiscal_week
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fiscal_week
+
+	column fiscal_week_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: fiscal_week_start
+
+	column day_of_fiscal_year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: day_of_fiscal_year
+
+	column holiday_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+	/// Glossary term: selling_days (Draft). Inferred definition (no public source found): the number of days in a period on which distributors sell and deliver to retailers - the only days on which depletions can occur. Used to compare periods that contain different numbers of such days. Project convention: Monday-Friday, excluding U.S. federal holidays.
+	column is_selling_day
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_selling_day
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ParquetFolder & "\synthetic_dim_date.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date_key", type date}, {"calendar_year", Int64.Type}, {"calendar_month", Int64.Type}, {"day_of_week", Int64.Type}, {"day_name", type text}, {"fiscal_year", Int64.Type}, {"fiscal_year_label", type text}, {"fiscal_quarter", Int64.Type}, {"fiscal_quarter_label", type text}, {"fiscal_month", Int64.Type}, {"fiscal_week", Int64.Type}, {"fiscal_week_start", type date}, {"day_of_fiscal_year", Int64.Type}, {"holiday_name", type text}, {"is_selling_day", type logical}})
+				in
+				    Typed
+

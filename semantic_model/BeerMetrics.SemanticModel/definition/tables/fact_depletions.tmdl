@@ -1,0 +1,46 @@
+/// SYNTHETIC DATA. Depletions (sell-through), distributor x SKU x retail channel x day. Use the Metrics table, not these columns.
+table fact_depletions
+	isHidden
+
+	column date_key
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column distributor_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: distributor_id
+
+	column sku_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column channel_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: channel_id
+
+	/// Physical cases. Never add physical cases across SKUs: use Depletion Volume.
+	column cases
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: cases
+
+	partition fact_depletions = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ParquetFolder & "\synthetic_fact_depletions.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date_key", type date}, {"distributor_id", type text}, {"sku_id", type text}, {"channel_id", type text}, {"cases", Int64.Type}})
+				in
+				    Typed
+

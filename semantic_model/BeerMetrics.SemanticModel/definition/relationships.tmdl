@@ -1,0 +1,40 @@
+relationship fact_shipments_date_key
+	fromColumn: fact_shipments.date_key
+	toColumn: dim_date.date_key
+
+relationship fact_shipments_distributor_id
+	fromColumn: fact_shipments.distributor_id
+	toColumn: dim_distributor.distributor_id
+
+relationship fact_shipments_sku_id
+	fromColumn: fact_shipments.sku_id
+	toColumn: dim_product.sku_id
+
+relationship fact_depletions_date_key
+	fromColumn: fact_depletions.date_key
+	toColumn: dim_date.date_key
+
+relationship fact_depletions_distributor_id
+	fromColumn: fact_depletions.distributor_id
+	toColumn: dim_distributor.distributor_id
+
+relationship fact_depletions_sku_id
+	fromColumn: fact_depletions.sku_id
+	toColumn: dim_product.sku_id
+
+relationship fact_depletions_channel_id
+	fromColumn: fact_depletions.channel_id
+	toColumn: dim_channel.channel_id
+
+relationship seed_opening_inventory_distributor_id
+	fromColumn: seed_opening_inventory.distributor_id
+	toColumn: dim_distributor.distributor_id
+
+relationship seed_opening_inventory_sku_id
+	fromColumn: seed_opening_inventory.sku_id
+	toColumn: dim_product.sku_id
+
+relationship dim_distributor_state_code
+	fromColumn: dim_distributor.state_code
+	toColumn: dim_geography.state_code
+

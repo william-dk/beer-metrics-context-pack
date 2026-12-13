@@ -1,0 +1,18 @@
+// Power BI side of the consistency check at brand x fiscal quarter (the grain the PM spec names).
+// Column names match the SQL view metrics_by_brand_quarter in data/metrics.sql;
+// checks/run_checks.py compares the two cell by cell.
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_date[fiscal_year],
+    dim_date[fiscal_quarter],
+    dim_product[brand_family],
+    dim_product[brand],
+    "shipments_ce", [Shipment Volume],
+    "depletions_ce", [Depletion Volume],
+    "depletion_growth_yoy", [Depletion Growth % YoY],
+    "ship_depletion_gap_ce", [Ship-Depletion Gap],
+    "ending_inventory_ce", [Distributor Inventory],
+    "days_of_inventory", [Days of Inventory],
+    "net_sales_usd", [Net Sales]
+)
+ORDER BY dim_date[fiscal_year], dim_date[fiscal_quarter], dim_product[brand]

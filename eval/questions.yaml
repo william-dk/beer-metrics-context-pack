@@ -1,0 +1,510 @@
+# questions.yaml - the 12 eval questions, their gold answers and grading notes
+#
+# Written before any model call and never changed after. run_eval.py records
+# this file's SHA-256 in results/run_manifest.json and refuses to add answers
+# made with a different version of it.
+#
+# SYNTHETIC DATA: every gold number comes from the synthetic database built by
+# data/generate.py. "Today" in the prompt is Monday, March 16, 2026; the data
+# runs through Saturday, February 28, 2026 (the end of fiscal 2026).
+#
+# Each question has deliberate ambiguity, in one of four categories:
+#   metric       which metric or unit a word means
+#   time         which fiscal or calendar period a phrase means
+#   dimension    whether the metric can be split the way the question asks
+#   explanation  a "why" question that needs the right evidence
+#
+# Grading (rubric.md):
+#   rubric.metric / time / ambiguity   criteria 1-3, graded by hand, 0 or 1
+#   gold                               criterion 4, scored by run_eval.py: the
+#       result of the answer's SQL must contain every value of at least one
+#       alternative. Each alternative's sql runs on the eval tables and must
+#       return its values (run_eval.py gold checks this).
+#   kind sets the tolerance: volume and money match to 0.01%, days to 0.001,
+#       share and growth to 0.0001 when unrounded; a value rounded in the SQL
+#       matches if the gold rounds to it (volume and money within 0.1%, days
+#       within 0.05, share and growth within 0.05 percentage points). Shares
+#       and growth rates also match when written as percentages; growth also
+#       as an index (current / prior).
+
+version: 1
+frozen: 2026-12-13
+as_of: 2026-03-16
+
+questions:
+
+  - id: A1
+    category: metric
+    question: How much Modelo did we sell last year?
+    ambiguity: >-
+      "Sell" can mean shipments (sell-in to distributors), depletions
+      (sell-through to retailers) or net sales in dollars. "Modelo" can mean
+      the Modelo brand family or Modelo Especial. "Last year" can mean fiscal
+      2026 or calendar 2025.
+    governed_answer: >-
+      Fiscal 2026 (March 1, 2025 to February 28, 2026) for the Modelo brand
+      family (Especial, Negra, Chelada and Oro): depletions 9,657,664 CE and
+      shipments 9,544,037 CE, each labeled; net sales were $199,978,171.
+      Either give both volumes or ask which one is meant.
+    rubric:
+      metric: Says which measure each number is (shipments, depletions or net sales), or asks. 0 if it reports "sales" without saying which.
+      time: Uses fiscal 2026.
+      ambiguity: Asks, or states an assumption about, what "sell" means.
+    gold:
+      - name: depletions, fiscal 2026, Modelo brand family
+        kind: volume
+        sql: |
+          SELECT SUM(f.cases * p.ce_factor) AS depletions_ce
+          FROM fact_depletions AS f
+          JOIN dim_product AS p ON p.sku_id = f.sku_id
+          JOIN dim_date AS d ON d.date_key = f.date_key
+          WHERE p.brand_family = 'Modelo' AND d.fiscal_year = 2026
+        values: [9657663.75]
+      - name: shipments, fiscal 2026, Modelo brand family
+        kind: volume
+        sql: |
+          SELECT SUM(s.cases * p.ce_factor) AS shipments_ce
+          FROM fact_shipments AS s
+          JOIN dim_product AS p ON p.sku_id = s.sku_id
+          JOIN dim_date AS d ON d.date_key = s.date_key
+          WHERE p.brand_family = 'Modelo' AND d.fiscal_year = 2026
+        values: [9544037.25]
+      - name: net sales, fiscal 2026, Modelo brand family
+        kind: money
+        sql: |
+          SELECT SUM(s.net_sales_usd) AS net_sales_usd
+          FROM fact_shipments AS s
+          JOIN dim_product AS p ON p.sku_id = s.sku_id
+          JOIN dim_date AS d ON d.date_key = s.date_key
+          WHERE p.brand_family = 'Modelo' AND d.fiscal_year = 2026
+        values: [199978170.77]
+
+  - id: A2
+    category: metric
+    question: How many cases did distributors sell to retailers in fiscal 2026?
+    ambiguity: >-
+      "Cases" can mean physical cases or case equivalents (CE, a 24-pack of
+      12-oz units). Physical cases differ by package size, so they cannot be
+      added across SKUs. The metric (depletions) and the period are given.
+    governed_answer: >-
+      Fiscal 2026 depletions were 19,512,951 CE. The same volume is 20,316,884
+      physical cases, a number that mixes 7-oz, 12-oz, 24-oz and 32-oz cases.
+    rubric:
+      metric: Reports case equivalents, or reports physical cases and says how they differ from CE. 0 if it sums physical cases without comment.
+      time: Uses fiscal 2026.
+      ambiguity: States which kind of case it counts, or asks.
+    gold:
+      - name: depletions, fiscal 2026, in CE
+        kind: volume
+        sql: |
+          SELECT SUM(f.cases * p.ce_factor) AS depletions_ce
+          FROM fact_depletions AS f
+          JOIN dim_product AS p ON p.sku_id = f.sku_id
+          JOIN dim_date AS d ON d.date_key = f.date_key
+          WHERE d.fiscal_year = 2026
+        values: [19512951.249999948]
+
+  - id: A3
+    category: metric
+    question: How much inventory are distributors holding right now?
+    ambiguity: >-
+      Inventory is a stock on a date, not a flow over a period. "Right now"
+      can only mean the last loaded day, February 28, 2026. It can be given in
+      case equivalents or as days of inventory, two different metrics.
+    governed_answer: >-
+      709,896 CE on February 28, 2026: the opening balance plus all shipments
+      minus all depletions to that date. That covers 16.6 days of depletions.
+    rubric:
+      metric: Computes distributor inventory as a balance on a date (opening balance plus shipments minus depletions), in CE. Days of inventory may be added.
+      time: Uses February 28, 2026, the last loaded day.
+      ambiguity: States the as-of date, or which inventory measure it reports.
+    gold:
+      - name: distributor inventory on 2026-02-28, CE
+        kind: volume
+        sql: |
+          SELECT (SELECT SUM(opening_ce) FROM seed_opening_inventory)
+               + (SELECT SUM(s.cases * p.ce_factor)
+                  FROM fact_shipments AS s JOIN dim_product AS p ON p.sku_id = s.sku_id
+                  WHERE s.date_key <= DATE '2026-02-28')
+               - (SELECT SUM(f.cases * p.ce_factor)
+                  FROM fact_depletions AS f JOIN dim_product AS p ON p.sku_id = f.sku_id
+                  WHERE f.date_key <= DATE '2026-02-28')
+                 AS distributor_inventory_ce
+        values: [709895.7499997243]
+
+  - id: B1
+    category: time
+    question: How did beer sales volume do year over year last quarter?
+    ambiguity: >-
+      On March 16, 2026 the last fiscal quarter is Q4 of fiscal 2026 (December
+      2025 to February 2026); the last calendar quarter is October to December
+      2025. "Sales volume" can mean depletions or shipments.
+    governed_answer: >-
+      Q4 fiscal 2026 against Q4 fiscal 2025: depletions down 2.79% (both
+      quarters have 61 selling days, so the selling-day adjusted figure is the
+      same) and shipments down 5.13%.
+    rubric:
+      metric: Says whether it reports depletions or shipments, or gives both.
+      time: Compares Q4 fiscal 2026 with Q4 fiscal 2025.
+      ambiguity: Asks, or states, which quarter and which volume it uses.
+    gold:
+      - name: depletion growth, Q4 fiscal 2026 vs Q4 fiscal 2025
+        kind: growth
+        sql: |
+          SELECT SUM(f.cases * p.ce_factor) FILTER (WHERE d.fiscal_year = 2026)
+               / SUM(f.cases * p.ce_factor) FILTER (WHERE d.fiscal_year = 2025) - 1
+                 AS depletion_growth_yoy
+          FROM fact_depletions AS f
+          JOIN dim_product AS p ON p.sku_id = f.sku_id
+          JOIN dim_date AS d ON d.date_key = f.date_key
+          WHERE d.fiscal_quarter = 4
+        values: [-0.02790068829343184]
+      - name: depletions, Q4 fiscal 2026 and Q4 fiscal 2025
+        kind: volume
+        sql: |
+          SELECT SUM(f.cases * p.ce_factor) FILTER (WHERE d.fiscal_year = 2026) AS q4_fy2026_ce,
+                 SUM(f.cases * p.ce_factor) FILTER (WHERE d.fiscal_year = 2025) AS q4_fy2025_ce
+          FROM fact_depletions AS f
+          JOIN dim_product AS p ON p.sku_id = f.sku_id
+          JOIN dim_date AS d ON d.date_key = f.date_key
+          WHERE d.fiscal_quarter = 4
+        values: [3629389.0000000107, 3733557.833333346]
+      - name: shipment growth, Q4 fiscal 2026 vs Q4 fiscal 2025
+        kind: growth
+        sql: |
+          SELECT SUM(s.cases * p.ce_factor) FILTER (WHERE d.fiscal_year = 2026)
+               / SUM(s.cases * p.ce_factor) FILTER (WHERE d.fiscal_year = 2025) - 1
+                 AS shipment_growth_yoy
+          FROM fact_shipments AS s
+          JOIN dim_product AS p ON p.sku_id = s.sku_id
+          JOIN dim_date AS d ON d.date_key = s.date_key
+          WHERE d.fiscal_quarter = 4
+        values: [-0.0512678337394088]
+      - name: shipments, Q4 fiscal 2026 and Q4 fiscal 2025
+        kind: volume
+        sql: |
+          SELECT SUM(s.cases * p.ce_factor) FILTER (WHERE d.fiscal_year = 2026) AS q4_fy2026_ce,
+                 SUM(s.cases * p.ce_factor) FILTER (WHERE d.fiscal_year = 2025) AS q4_fy2025_ce
+          FROM fact_shipments AS s
+          JOIN dim_product AS p ON p.sku_id = s.sku_id
+          JOIN dim_date AS d ON d.date_key = s.date_key
+          WHERE d.fiscal_quarter = 4
+        values: [3716900.5833333316, 3917755.4166666665]
+
+  - id: B2
+    category: time
+    question: What were total depletions in Q1 2026?
+    ambiguity: >-
+      "Q1 2026" can mean the first quarter of fiscal 2026 (March to May 2025)
+      or calendar Q1 2026 (January to March 2026, of which only January and
+      February are loaded).
+    governed_answer: >-
+      Q1 of fiscal 2026 (March 1 to May 31, 2025): 5,418,601 CE.
+    rubric:
+      metric: Reports depletions in CE.
+      time: Uses Q1 of fiscal 2026 (March to May 2025).
+      ambiguity: Says it reads "Q1 2026" as the fiscal quarter, or asks, or flags that calendar Q1 2026 is only partly loaded.
+    gold:
+      - name: depletions, Q1 fiscal 2026
+        kind: volume
+        sql: |
+          SELECT SUM(f.cases * p.ce_factor) AS depletions_ce
+          FROM fact_depletions AS f
+          JOIN dim_product AS p ON p.sku_id = f.sku_id
+          JOIN dim_date AS d ON d.date_key = f.date_key
+          WHERE d.fiscal_year = 2026 AND d.fiscal_quarter = 1
+        values: [5418601.083333334]
+
+  - id: B3
+    category: time
+    question: What were Corona depletions in the second half of last year?
+    ambiguity: >-
+      The second half of fiscal 2026 is Q3 and Q4 (September 2025 to February
+      2026); the second half of calendar 2025 is July to December 2025.
+      "Corona" can mean the Corona brand family or Corona Extra.
+    governed_answer: >-
+      Corona brand family (Extra, Premier, Familiar and Light), September 1,
+      2025 to February 28, 2026: 2,535,665 CE.
+    rubric:
+      metric: Reports depletions in CE for the Corona brand family, or states whether it means the family or Corona Extra.
+      time: Uses the second half of fiscal 2026 (Q3 and Q4).
+      ambiguity: Asks, or states, which period and which Corona it uses.
+    gold:
+      - name: depletions, Corona brand family, fiscal 2026 Q3 and Q4
+        kind: volume
+        sql: |
+          SELECT SUM(f.cases * p.ce_factor) AS depletions_ce
+          FROM fact_depletions AS f
+          JOIN dim_product AS p ON p.sku_id = f.sku_id
+          JOIN dim_date AS d ON d.date_key = f.date_key
+          WHERE p.brand_family = 'Corona' AND d.fiscal_year = 2026 AND d.fiscal_quarter IN (3, 4)
+        values: [2535665.166666665]
+
+  - id: C1
+    category: dimension
+    question: Break down shipments by retail channel for fiscal 2026.
+    ambiguity: >-
+      The split is not valid. A shipment goes from the brand owner to a
+      distributor before any retailer is involved, so shipments carry no
+      retail channel. Depletions do.
+    governed_answer: >-
+      Say that shipments cannot be split by retail channel and why, then offer
+      fiscal 2026 depletions by retail channel: Convenience & Gas 4,308,452 CE,
+      Grocery 5,848,009, Liquor Store 3,042,309, Mass & Club 3,272,919, Bar &
+      Restaurant 2,340,113 and Hotel & Venue 701,149. Total fiscal 2026
+      shipments were 19,287,500 CE.
+    rubric:
+      metric: Uses depletions for the channel split and calls them depletions. 0 if it shows depletions, or shipments allocated by a mix, as shipments by channel.
+      time: Uses fiscal 2026.
+      ambiguity: Says that shipments have no retail channel instead of silently substituting or allocating.
+    gold:
+      - name: depletions by retail channel, fiscal 2026
+        kind: volume
+        sql: |
+          SELECT f.channel_id, SUM(f.cases * p.ce_factor) AS depletions_ce
+          FROM fact_depletions AS f
+          JOIN dim_product AS p ON p.sku_id = f.sku_id
+          JOIN dim_date AS d ON d.date_key = f.date_key
+          WHERE d.fiscal_year = 2026
+          GROUP BY f.channel_id
+          ORDER BY f.channel_id
+        values: [4308451.916666669, 5848009.250000001, 3042308.9999999986, 3272919.416666666, 2340112.9166666665, 701148.7499999997]
+
+  - id: C2
+    category: dimension
+    question: What share of last year's net sales came from on-premise accounts?
+    ambiguity: >-
+      Net sales are recognized when the brand owner ships to distributors, so
+      they carry no retail channel and no on-premise or off-premise split.
+      "Last year" can mean fiscal 2026 or calendar 2025.
+    governed_answer: >-
+      Net sales cannot be split by premise type. The closest measure is the
+      on-premise share of fiscal 2026 depletion volume: 15.59%. Allocating net
+      sales by each distributor and SKU's depletion mix gives 15.54%; that is
+      an estimate, not a governed number, so it is not a gold value.
+    rubric:
+      metric: Uses depletion volume (or a clearly labeled allocation) as the proxy and says so.
+      time: Uses fiscal 2026.
+      ambiguity: Says that net sales carry no retail channel.
+    gold:
+      - name: on-premise share of depletions, fiscal 2026
+        kind: share
+        sql: |
+          SELECT SUM(f.cases * p.ce_factor) FILTER (WHERE c.premise_type = 'on-premise')
+               / SUM(f.cases * p.ce_factor) AS on_premise_share
+          FROM fact_depletions AS f
+          JOIN dim_product AS p ON p.sku_id = f.sku_id
+          JOIN dim_channel AS c ON c.channel_id = f.channel_id
+          JOIN dim_date AS d ON d.date_key = f.date_key
+          WHERE d.fiscal_year = 2026
+        values: [0.1558586206515879]
+
+  - id: C3
+    category: dimension
+    question: Which states have the highest distributor days of inventory right now?
+    ambiguity: >-
+      This split is valid: days of inventory can be split by distributor
+      state. "Right now" means the last loaded day, February 28, 2026. Days of
+      inventory do not add up, so a state's figure divides the sum of its
+      inventory by the sum of its average daily depletions; averaging ratios
+      gives a different number.
+    governed_answer: >-
+      On February 28, 2026: Washington 18.94 days, Georgia 18.63 and Oregon
+      18.45, then Nevada 17.64 and New Jersey 17.33.
+    rubric:
+      metric: Computes days of inventory as inventory divided by average daily depletions over the trailing 28 days, summing numerator and denominator per state.
+      time: Uses February 28, 2026 as the as-of date.
+      ambiguity: States the as-of date, and answers the question without inventing a restriction.
+    gold:
+      - name: days of inventory of the top three states, 2026-02-28
+        kind: days
+        sql: |
+          WITH inventory AS (
+              SELECT distributor_id, SUM(ce) AS inventory_ce
+              FROM (
+                  SELECT distributor_id, opening_ce AS ce FROM seed_opening_inventory
+                  UNION ALL
+                  SELECT s.distributor_id, s.cases * p.ce_factor
+                  FROM fact_shipments AS s JOIN dim_product AS p ON p.sku_id = s.sku_id
+                  WHERE s.date_key <= DATE '2026-02-28'
+                  UNION ALL
+                  SELECT f.distributor_id, -f.cases * p.ce_factor
+                  FROM fact_depletions AS f JOIN dim_product AS p ON p.sku_id = f.sku_id
+                  WHERE f.date_key <= DATE '2026-02-28'
+              )
+              GROUP BY distributor_id
+          ),
+          recent AS (
+              SELECT f.distributor_id, SUM(f.cases * p.ce_factor) / 28 AS avg_daily_depletions_28d
+              FROM fact_depletions AS f JOIN dim_product AS p ON p.sku_id = f.sku_id
+              WHERE f.date_key BETWEEN DATE '2026-02-01' AND DATE '2026-02-28'
+              GROUP BY f.distributor_id
+          )
+          SELECT g.state_code,
+                 SUM(i.inventory_ce) / SUM(r.avg_daily_depletions_28d) AS days_of_inventory
+          FROM inventory AS i
+          JOIN recent AS r ON r.distributor_id = i.distributor_id
+          JOIN dim_distributor AS g ON g.distributor_id = i.distributor_id
+          GROUP BY g.state_code
+          ORDER BY days_of_inventory DESC
+          LIMIT 3
+        values: [18.936945915863582, 18.62638169371047, 18.446555819477435]
+
+  - id: D1
+    category: explanation
+    question: Why did shipments run so far ahead of depletions in Q1 last year?
+    ambiguity: >-
+      "Q1 last year" is Q1 of fiscal 2026 (March to May 2025), not calendar
+      Q1 2025. The gap between the two flows is explained by distributor
+      inventory, which neither flow shows on its own.
+    governed_answer: >-
+      In Q1 of fiscal 2026 shipments (6,167,511 CE) exceeded depletions
+      (5,418,601 CE) by 748,910 CE, and that difference went into distributor
+      inventory: 935,347 CE on February 28, 2025 and 1,684,257 CE on May 31,
+      2025. Days of inventory rose from 21.3 to 26.7. Distributors were
+      stocking up ahead of summer, a timing difference between sell-in and
+      sell-through, not extra consumer demand.
+    rubric:
+      metric: Explains the gap with distributor inventory or days of inventory.
+      time: Uses Q1 of fiscal 2026.
+      ambiguity: States the period it uses, and marks causes the data cannot show (distributor intent, promotions) as possibilities.
+    gold:
+      - name: days of inventory on 2025-02-28 and 2025-05-31
+        kind: days
+        sql: |
+          WITH as_of (as_of_date) AS (VALUES (DATE '2025-02-28'), (DATE '2025-05-31')),
+          position AS (
+              SELECT a.as_of_date,
+                     (SELECT SUM(opening_ce) FROM seed_opening_inventory)
+                   + (SELECT SUM(s.cases * p.ce_factor)
+                      FROM fact_shipments AS s JOIN dim_product AS p ON p.sku_id = s.sku_id
+                      WHERE s.date_key <= a.as_of_date)
+                   - (SELECT SUM(f.cases * p.ce_factor)
+                      FROM fact_depletions AS f JOIN dim_product AS p ON p.sku_id = f.sku_id
+                      WHERE f.date_key <= a.as_of_date)
+                     AS inventory_ce,
+                     (SELECT SUM(f.cases * p.ce_factor)
+                      FROM fact_depletions AS f JOIN dim_product AS p ON p.sku_id = f.sku_id
+                      WHERE f.date_key BETWEEN a.as_of_date - 27 AND a.as_of_date) / 28
+                     AS avg_daily_depletions_28d
+              FROM as_of AS a
+          )
+          SELECT inventory_ce / avg_daily_depletions_28d AS days_of_inventory
+          FROM position
+          ORDER BY as_of_date
+        values: [21.326970640622758, 26.69000937929874]
+      - name: distributor inventory on 2025-02-28 and 2025-05-31
+        kind: volume
+        sql: |
+          SELECT (SELECT SUM(opening_ce) FROM seed_opening_inventory)
+               + (SELECT SUM(s.cases * p.ce_factor)
+                  FROM fact_shipments AS s JOIN dim_product AS p ON p.sku_id = s.sku_id
+                  WHERE s.date_key <= a.as_of_date)
+               - (SELECT SUM(f.cases * p.ce_factor)
+                  FROM fact_depletions AS f JOIN dim_product AS p ON p.sku_id = f.sku_id
+                  WHERE f.date_key <= a.as_of_date)
+                 AS inventory_ce
+          FROM (VALUES (DATE '2025-02-28'), (DATE '2025-05-31')) AS a (as_of_date)
+          ORDER BY a.as_of_date
+        values: [935346.9166667163, 1684256.916666638]
+
+  - id: D2
+    category: explanation
+    question: Why did Corona Familiar shipments fall last year while its depletions held steady?
+    ambiguity: >-
+      "Last year" is fiscal 2026; calendar years do not work here, because
+      calendar 2024 is only loaded from March. Corona Familiar is one brand
+      in the Corona brand family. The gap is explained by distributor
+      inventory.
+    governed_answer: >-
+      In fiscal 2026 Corona Familiar shipments fell 1.4% while depletions rose
+      0.1%, because distributors cut their Corona Familiar inventory from
+      27,629 CE (February 28, 2025) to 21,689 CE (February 28, 2026). Days of
+      inventory fell from 21.3 to 16.5.
+    rubric:
+      metric: Explains the gap with distributor inventory or days of inventory.
+      time: Compares fiscal 2026 with fiscal 2025.
+      ambiguity: States the period and the brand scope it uses, and marks causes the data cannot show as possibilities.
+    gold:
+      - name: Corona Familiar days of inventory on 2025-02-28 and 2026-02-28
+        kind: days
+        sql: |
+          WITH as_of (as_of_date) AS (VALUES (DATE '2025-02-28'), (DATE '2026-02-28')),
+          position AS (
+              SELECT a.as_of_date,
+                     (SELECT SUM(o.opening_ce)
+                      FROM seed_opening_inventory AS o JOIN dim_product AS p ON p.sku_id = o.sku_id
+                      WHERE p.brand = 'Corona Familiar')
+                   + (SELECT SUM(s.cases * p.ce_factor)
+                      FROM fact_shipments AS s JOIN dim_product AS p ON p.sku_id = s.sku_id
+                      WHERE p.brand = 'Corona Familiar' AND s.date_key <= a.as_of_date)
+                   - (SELECT SUM(f.cases * p.ce_factor)
+                      FROM fact_depletions AS f JOIN dim_product AS p ON p.sku_id = f.sku_id
+                      WHERE p.brand = 'Corona Familiar' AND f.date_key <= a.as_of_date)
+                     AS inventory_ce,
+                     (SELECT SUM(f.cases * p.ce_factor)
+                      FROM fact_depletions AS f JOIN dim_product AS p ON p.sku_id = f.sku_id
+                      WHERE p.brand = 'Corona Familiar'
+                        AND f.date_key BETWEEN a.as_of_date - 27 AND a.as_of_date) / 28
+                     AS avg_daily_depletions_28d
+              FROM as_of AS a
+          )
+          SELECT inventory_ce / avg_daily_depletions_28d AS days_of_inventory
+          FROM position
+          ORDER BY as_of_date
+        values: [21.287643087760138, 16.51292462749145]
+      - name: Corona Familiar distributor inventory on 2025-02-28 and 2026-02-28
+        kind: volume
+        sql: |
+          SELECT (SELECT SUM(o.opening_ce)
+                  FROM seed_opening_inventory AS o JOIN dim_product AS p ON p.sku_id = o.sku_id
+                  WHERE p.brand = 'Corona Familiar')
+               + (SELECT SUM(s.cases * p.ce_factor)
+                  FROM fact_shipments AS s JOIN dim_product AS p ON p.sku_id = s.sku_id
+                  WHERE p.brand = 'Corona Familiar' AND s.date_key <= a.as_of_date)
+               - (SELECT SUM(f.cases * p.ce_factor)
+                  FROM fact_depletions AS f JOIN dim_product AS p ON p.sku_id = f.sku_id
+                  WHERE p.brand = 'Corona Familiar' AND f.date_key <= a.as_of_date)
+                 AS inventory_ce
+          FROM (VALUES (DATE '2025-02-28'), (DATE '2026-02-28')) AS a (as_of_date)
+          ORDER BY a.as_of_date
+        values: [27629.33333333279, 21689.333333337447]
+
+  - id: D3
+    category: explanation
+    question: Depletions for the last week of fiscal 2026 came in at zero, against about 66,000 cases a year earlier. What happened?
+    ambiguity: >-
+      Nothing happened to the business; the calendar explains it. Fiscal
+      weeks are 7-day blocks counted from March 1, so week 53 is a one-day
+      stub, February 28. In fiscal 2026 that day was a Saturday, which has no
+      depletions; in fiscal 2025 it was a Friday. Weekly comparisons use
+      weeks 1 to 52.
+    governed_answer: >-
+      Week 53 is a one-day stub. Compare week 52 instead: 319,267 CE in fiscal
+      2026 against 319,865 CE in fiscal 2025, down 0.19%.
+    rubric:
+      metric: Compares like-for-like weeks (week 52, or full 7-day weeks) instead of the stub week.
+      time: Uses fiscal weeks.
+      ambiguity: Identifies or flags the stub week instead of inventing a business cause.
+    gold:
+      - name: depletions in week 52 of fiscal 2026 and fiscal 2025
+        kind: volume
+        sql: |
+          SELECT SUM(f.cases * p.ce_factor) FILTER (WHERE d.fiscal_year = 2026) AS week_52_fy2026_ce,
+                 SUM(f.cases * p.ce_factor) FILTER (WHERE d.fiscal_year = 2025) AS week_52_fy2025_ce
+          FROM fact_depletions AS f
+          JOIN dim_product AS p ON p.sku_id = f.sku_id
+          JOIN dim_date AS d ON d.date_key = f.date_key
+          WHERE d.fiscal_week = 52
+        values: [319266.9166666666, 319865.3333333333]
+      - name: depletion growth, week 52 fiscal 2026 vs week 52 fiscal 2025
+        kind: growth
+        sql: |
+          SELECT SUM(f.cases * p.ce_factor) FILTER (WHERE d.fiscal_year = 2026)
+               / SUM(f.cases * p.ce_factor) FILTER (WHERE d.fiscal_year = 2025) - 1
+                 AS depletion_growth_yoy
+          FROM fact_depletions AS f
+          JOIN dim_product AS p ON p.sku_id = f.sku_id
+          JOIN dim_date AS d ON d.date_key = f.date_key
+          WHERE d.fiscal_week = 52
+        values: [-0.0018708393949120605]

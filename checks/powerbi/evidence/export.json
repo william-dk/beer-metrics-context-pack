@@ -1,0 +1,19 @@
+{
+  "exported_at": "2026-12-13T03:54:50-05:00",
+  "power_bi_desktop_version": "2.160.1233.0 (26.11)+c7736d51e1221b7978546b3998b0728e3c283091",
+  "model_fingerprint": "f0b163d0d5689e68",
+  "queries": {
+    "brand_quarter": {
+      "query": "checks/powerbi/brand_quarter.dax",
+      "rows": 80
+    },
+    "fiscal_week": {
+      "query": "checks/powerbi/fiscal_week.dax",
+      "rows": 106
+    },
+    "row_counts": {
+      "query": "checks/powerbi/row_counts.dax",
+      "rows": 8
+    }
+  }
+}

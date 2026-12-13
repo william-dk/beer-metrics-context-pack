@@ -1,0 +1,5 @@
+/// Folder that holds the synthetic Parquet files written by data/generate.py. After cloning the
+/// repository, point it at your copy: Transform data > Edit parameters.
+expression ParquetFolder = "C:\Local\Projects\Constellation Brands Data Governance Project\beer-metrics-context-pack\data\output\parquet" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text

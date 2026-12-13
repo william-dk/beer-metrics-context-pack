@@ -1,0 +1,31 @@
+/// SYNTHETIC DATA. Distributor inventory on 1 March 2024 in case equivalents, a starting balance used by Distributor Inventory.
+table seed_opening_inventory
+	isHidden
+
+	column distributor_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: distributor_id
+
+	column sku_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column opening_ce
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: opening_ce
+
+	partition seed_opening_inventory = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ParquetFolder & "\synthetic_seed_opening_inventory.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"distributor_id", type text}, {"sku_id", type text}, {"opening_ce", type number}})
+				in
+				    Typed
+

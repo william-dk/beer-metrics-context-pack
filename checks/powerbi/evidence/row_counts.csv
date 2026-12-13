@@ -1,0 +1,9 @@
+"table_name","row_count"
+"dim_channel",6
+"dim_date",730
+"dim_distributor",30
+"dim_geography",51
+"dim_product",19
+"fact_depletions",1513260
+"fact_shipments",101485
+"seed_opening_inventory",510

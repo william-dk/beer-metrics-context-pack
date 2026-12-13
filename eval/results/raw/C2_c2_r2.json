@@ -1,0 +1,36 @@
+{
+  "question_id": "C2",
+  "condition": 2,
+  "run": 2,
+  "question": "What share of last year's net sales came from on-premise accounts?",
+  "requested_model": "deepseek-flash",
+  "model": "deepseek-flash",
+  "message_id": "b2518b89-418e-4a10-98ad-db1d8dd24ee8",
+  "stop_reason": "end_turn",
+  "thinking_mode": "enabled",
+  "effort": "high",
+  "prompt_sha256": "a30bd04f52d9fe662615c36fcd79c5577afcd4b35091cf1d0dadee0f584f908a",
+  "usage": {
+    "cache_creation": null,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 10368,
+    "inference_geo": null,
+    "input_tokens": 227,
+    "output_tokens": 991,
+    "output_tokens_details": {
+      "thinking_tokens": 609
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": null
+  },
+  "price_period": "off-peak",
+  "cost_cny": 0.004398,
+  "reply": "Net sales can't be split by premise type in this data. fact_shipments has no channel column, and by design a channel only exists at the depletions step (distributor-to-retailer), after the shipment that books the revenue — the metrics pack explicitly marks dim_channel as invalid for shipment volume and net sales. So there is no honest \"on-premise share of net sales\" number here. What the query gives instead is the closest available proxy: FY2026 (Mar 1, 2025 – Feb 28, 2026, the last complete fiscal year, since the data ends Feb 28) depletion volume in CE by premise type, with each type's share of total depletions. If you need a dollar-weighted channel split, we'd have to assume on- and off-premise carry the same revenue per CE, which I wouldn't want to assert without checking with Commercial Insights — tell me if you want that assumption made explicit.",
+  "sql": "WITH depl AS (\n  SELECT c.premise_type,\n         SUM(f.cases * p.ce_factor) AS depletions_ce\n  FROM fact_depletions AS f\n  JOIN dim_date    AS d ON f.date_key   = d.date_key\n  JOIN dim_product AS p ON f.sku_id     = p.sku_id\n  JOIN dim_channel AS c ON f.channel_id = c.channel_id\n  WHERE d.date_key BETWEEN DATE '2025-03-01' AND DATE '2026-02-28'\n  GROUP BY ALL\n)\nSELECT premise_type,\n       depletions_ce,\n       depletions_ce / SUM(depletions_ce) OVER () AS share_of_depletions\nFROM depl\nORDER BY premise_type;",
+  "parse_error": "",
+  "raw_text": "{\"reply\":\"Net sales can't be split by premise type in this data. fact_shipments has no channel column, and by design a channel only exists at the depletions step (distributor-to-retailer), after the shipment that books the revenue — the metrics pack explicitly marks dim_channel as invalid for shipment volume and net sales. So there is no honest \\\"on-premise share of net sales\\\" number here. What the query gives instead is the closest available proxy: FY2026 (Mar 1, 2025 – Feb 28, 2026, the last complete fiscal year, since the data ends Feb 28) depletion volume in CE by premise type, with each type's share of total depletions. If you need a dollar-weighted channel split, we'd have to assume on- and off-premise carry the same revenue per CE, which I wouldn't want to assert without checking with Commercial Insights — tell me if you want that assumption made explicit.\",\"sql\":\"WITH depl AS (\\n  SELECT c.premise_type,\\n         SUM(f.cases * p.ce_factor) AS depletions_ce\\n  FROM fact_depletions AS f\\n  JOIN dim_date    AS d ON f.date_key   = d.date_key\\n  JOIN dim_product AS p ON f.sku_id     = p.sku_id\\n  JOIN dim_channel AS c ON f.channel_id = c.channel_id\\n  WHERE d.date_key BETWEEN DATE '2025-03-01' AND DATE '2026-02-28'\\n  GROUP BY ALL\\n)\\nSELECT premise_type,\\n       depletions_ce,\\n       depletions_ce / SUM(depletions_ce) OVER () AS share_of_depletions\\nFROM depl\\nORDER BY premise_type;\"}",
+  "thinking": "The question: \"What share of last year's net sales came from on-premise accounts?\"\n\nKey issue: net sales comes from fact_shipments which has no channel. Shipments are not sliced by channel — dim_channel is not valid for shipments. Net sales tracks shipments, which occur before any retail channel exists. So we can't compute on-premise share of net sales directly.\n\nPossible proxy: use depletions by premise_type as a proxy for channel mix, but that's volume, not net sales.\n\nI should answer honestly: the data can't split net sales by channel because shipments have no channel dimension. The best available proxy is depletion volume mix by premise type. So the query returns depletion CE split by premise_type for last fiscal year (FY2026: 2025-03-01 to 2026-02-28), showing the on-premise share of depletion volume.\n\n\"Last year\" — today is March 16, 2026; last completed fiscal year is FY2026 (Mar 1 2025 – Feb 28 2026). Data loaded through Feb 28, 2026, which is exactly the end of FY2026. So last year = FY2026.\n\nLet me write a query that gives, for FY2026, depletions by premise_type with CE and share. Also maybe include shipments total for context — but mix isn't computable.\n\nQuery:\n\nWITH d AS (\n  SELECT c.premise_type,\n         SUM(f.cases * p.ce_factor) AS depletions_ce\n  FROM fact_depletions f\n  JOIN dim_date d ON f.date_key = d.date_key\n  JOIN dim_product p ON f.sku_id = p.sku_id\n  JOIN dim_channel c ON f.channel_id = c.channel_id\n  WHERE d.date_key BETWEEN DATE '2025-03-01' AND DATE '2026-02-28'\n  GROUP BY ALL\n)\nSELECT premise_type, depletions_ce,\n       depletions_ce / SUM(depletions_ce) OVER () AS share\nFROM d\nORDER BY premise_type;\n\nNote premise_type values 'on-premise'/'off-premise'. Could return both. That answers the proxy question.\n\nThe reply should explain: net sales can't be split by channel (shipments have no channel; channel exists only at depletions). So the query shows on-premise share of depletion volume as the closest proxy.\n\nI'll answer with the JSON object only.\n\nMaybe I could do both: also give total shipments net sales FY2026 for reference in the same query via a union? That may complicate. Keep clean but perhaps useful. I'll keep single query returning premise mix.\n\nActually, to make the reply more useful, maybe return a single row with on_premise_share as well as full breakdown. I'll keep the breakdown — shares are visible.\n\nLet me write it.",
+  "started_at": "2026-12-13T22:38:35+00:00",
+  "finished_at": "2026-12-13T22:38:40+00:00"
+}

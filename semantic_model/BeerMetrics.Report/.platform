@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BeerMetrics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7d00b010-05d4-413a-8cb3-e9cf23984094"
+  }
+}

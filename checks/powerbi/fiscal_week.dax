@@ -1,0 +1,14 @@
+// Power BI side of the consistency check for the national weekly series (the Phase 2 chart),
+// which also covers the first weeks, when Days of Inventory is still blank, and week 53.
+// Column names match the SQL view metrics_by_fiscal_week in data/metrics.sql.
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_date[fiscal_year],
+    dim_date[fiscal_week],
+    "shipments_ce", [Shipment Volume],
+    "depletions_ce", [Depletion Volume],
+    "ship_depletion_gap_ce", [Ship-Depletion Gap],
+    "ending_inventory_ce", [Distributor Inventory],
+    "days_of_inventory", [Days of Inventory]
+)
+ORDER BY dim_date[fiscal_year], dim_date[fiscal_week]

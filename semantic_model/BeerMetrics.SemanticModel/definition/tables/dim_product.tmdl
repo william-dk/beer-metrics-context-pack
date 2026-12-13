@@ -1,0 +1,61 @@
+/// SYNTHETIC DATA. Public brand names; invented SKU list and case configurations.
+table dim_product
+
+	/// Glossary term: sku (Draft). Stock-keeping unit: the smallest sellable item - one brand in one package configuration (for example, Modelo Especial in 12-oz cans, 12 per case). Each SKU carries its own case-equivalent conversion factor.
+	column sku_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column sku_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sku_name
+
+	column brand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: brand
+
+	/// Glossary term: brand_family (Verified). A group of beer brands sold under one parent brand name; the top of the product hierarchy (brand family > brand > SKU). The 10-K lists the Modelo, Corona and Victoria Brand Families and the Pacifico Brand; for example, the Modelo Brand Family includes Modelo Especial, Modelo Chelada, Modelo Negra, Modelo Oro, Modelo Spiked Aguas Frescas and Modelo Noche Especial.
+	column brand_family
+		dataType: string
+		summarizeBy: none
+		sourceColumn: brand_family
+
+	column package
+		dataType: string
+		summarizeBy: none
+		sourceColumn: package
+
+	column pack_format
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pack_format
+
+	column units_per_case
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: units_per_case
+
+	column fl_oz_per_unit
+		dataType: double
+		summarizeBy: none
+		sourceColumn: fl_oz_per_unit
+
+	/// Glossary term: case_equivalent (Verified). Standard beer volume unit: one case equivalent (CE) = 24 units x 12 fl oz = 288 fl oz (2.25 U.S. gallons). Physical cases of any package are converted with a SKU-level factor so volumes add up across pack sizes. The Wine & Spirits segment reports 9-liter case equivalents instead.
+	column ce_factor
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ce_factor
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ParquetFolder & "\synthetic_dim_product.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"sku_id", type text}, {"sku_name", type text}, {"brand", type text}, {"brand_family", type text}, {"package", type text}, {"pack_format", type text}, {"units_per_case", Int64.Type}, {"fl_oz_per_unit", type number}, {"ce_factor", type number}})
+				in
+				    Typed
+

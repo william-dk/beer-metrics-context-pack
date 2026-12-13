@@ -1,0 +1,47 @@
+/// SYNTHETIC DATA. Shipments (sell-in), distributor x SKU x day. Use the Metrics table, not these columns.
+table fact_shipments
+	isHidden
+
+	column date_key
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column distributor_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: distributor_id
+
+	column sku_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	/// Physical cases. Never add physical cases across SKUs: use Shipment Volume.
+	column cases
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: cases
+
+	column net_sales_usd
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00
+		summarizeBy: sum
+		sourceColumn: net_sales_usd
+
+	partition fact_shipments = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ParquetFolder & "\synthetic_fact_shipments.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date_key", type date}, {"distributor_id", type text}, {"sku_id", type text}, {"cases", Int64.Type}, {"net_sales_usd", Currency.Type}})
+				in
+				    Typed
+

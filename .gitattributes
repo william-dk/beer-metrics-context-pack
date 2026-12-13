@@ -1,0 +1,2 @@
+# Check out every text file with LF on every platform, so hashes and generated files match what was committed
+* text=auto eol=lf

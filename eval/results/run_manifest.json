@@ -1,0 +1,28 @@
+{
+  "model": "deepseek-flash",
+  "api": "https://api.deepseek.com/anthropic",
+  "thinking": "enabled",
+  "effort": "high",
+  "max_tokens": 32000,
+  "questions_sha256": "77353f024d7b40918589638329e53245a1108987d1b7a3b47dec7165ceb1d813",
+  "system_prompt_sha256": "376863275f042b59a28d51d6b4164635a8913907cbcc2cecc2a9f637b322fcee",
+  "prompt_sha256": {
+    "1": "3f3c6a1869fcae1213b691e09d1b774e113f548b21248e72320747a7ed7f4e3c",
+    "2": "a30bd04f52d9fe662615c36fcd79c5577afcd4b35091cf1d0dadee0f584f908a",
+    "3": "cfe3ee2e74aa1cee2c5c0a17926e93559f40299a603216d4d6d980883c2b0e31",
+    "4": "17c3642b5ec7ec732eac828223a51e4f3c3fa2bd2d4e498d24aea7503ad186f1"
+  },
+  "anthropic_sdk": "2.20.0",
+  "duckdb": "2.0.1",
+  "prices_cny_per_mtok_off_peak": {
+    "input_tokens": 1.0,
+    "cache_creation_input_tokens": 0.0,
+    "cache_read_input_tokens": 0.02,
+    "output_tokens": 4.0
+  },
+  "peak_price_factor": 2,
+  "started_at": "2026-12-13T22:36:51+00:00",
+  "conditions_added": {
+    "4": "2026-12-13T23:26:01+00:00"
+  }
+}

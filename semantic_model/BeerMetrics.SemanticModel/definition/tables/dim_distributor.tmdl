@@ -1,0 +1,28 @@
+/// SYNTHETIC DATA. Fictional distributors.
+table dim_distributor
+
+	/// Glossary term: distributor (Verified). The wholesaler tier of the U.S. three-tier system: buys beer from the supplier and resells it to retailers. Wholesale distributors are Constellation's primary Customers; shipments go to them and depletions come from them.
+	column distributor_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: distributor_id
+
+	column distributor_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: distributor_name
+
+	column state_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state_code
+
+	partition dim_distributor = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ParquetFolder & "\synthetic_dim_distributor.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"distributor_id", type text}, {"distributor_name", type text}, {"state_code", type text}})
+				in
+				    Typed
+

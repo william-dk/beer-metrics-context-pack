@@ -1,0 +1,399 @@
+# metrics.yaml - Beer Metrics Context Pack, Module A
+#
+# The single definition of each core metric. SQL (data/, checks/), DAX
+# (semantic_model/), the ontology (ontology/) and the AI eval (eval/) all
+# implement what is written here; term_id links each metric to glossary.csv.
+#
+# SYNTHETIC DATA: every number these definitions produce in this project comes
+# from synthetic data. The definitions themselves are grounded in Constellation
+# Brands' public filings (sources in README.md). Where the filings are silent,
+# the rule is marked as an assumption and linked to open_questions.md.
+
+version: 0.3.0
+updated: 2026-12-13
+
+conventions:
+  volume_unit:
+    id: CE
+    label: case equivalents (24-pack, 12-oz; 288 fl oz)
+    rule: >-
+      Convert every volume with dim_product.ce_factor before aggregating.
+      Physical cases are never summed across SKUs.
+    source: FY2026 10-K p.40
+  fiscal_calendar:
+    fiscal_year: >-
+      March 1 to the last day of February, named for the calendar year it
+      ends in (Fiscal 2026 = 2025-03-01 to 2026-02-28).
+    fiscal_quarter: Q1 Mar-May, Q2 Jun-Aug, Q3 Sep-Nov, Q4 Dec-Feb.
+    fiscal_week: >-
+      7-day buckets counted from March 1 (week 1 = Mar 1-7). Week 53 is a
+      1-day stub (2 days in leap years) so that every date has a week.
+    source: FY2026 10-K p.v and p.108; Form 10-Q period ends
+  storage_grain: >-
+    Facts are stored per day; weekly, monthly, quarterly and annual figures
+    are rollups through dim_date. Fiscal quarters end on month-ends, not
+    week-ends, so daily storage is what lets every fiscal period add up
+    exactly.
+  year_over_year: >-
+    Compare the same fiscal period one fiscal year earlier: fiscal year with
+    fiscal year, fiscal quarter with fiscal quarter, fiscal week N with week N
+    (weeks 1-52 only). Never compare calendar periods.
+  scope: >-
+    U.S. distributors and Beer-segment branded products only. All
+    distributors, retailers and transactions are synthetic.
+
+# The contract data/schema.sql implements. checks/run_checks.py fails if the
+# database's tables or columns differ from these lists.
+logical_model:
+  dim_date:
+    grain: day
+    columns: [date_key, calendar_year, calendar_month, day_of_week, day_name, fiscal_year, fiscal_year_label,
+              fiscal_quarter, fiscal_quarter_label, fiscal_month, fiscal_week, fiscal_week_start,
+              day_of_fiscal_year, holiday_name, is_selling_day]
+  dim_product:
+    grain: sku
+    columns: [sku_id, sku_name, brand, brand_family, package, pack_format, units_per_case, fl_oz_per_unit, ce_factor]
+  dim_distributor:
+    grain: distributor
+    columns: [distributor_id, distributor_name, state_code]
+  dim_channel:
+    grain: retail channel
+    columns: [channel_id, premise_type, channel_type]
+    note: premise_type is on-premise or off-premise (10-K p.vi defines retailers as both).
+  dim_geography:
+    grain: state
+    columns: [state_code, state_name, region]
+  fact_shipments:
+    grain: distributor x sku x day
+    primary_key: [date_key, distributor_id, sku_id]
+    columns: [date_key, distributor_id, sku_id, cases, net_sales_usd]
+    note: cases = physical cases shipped; a defect return would be a negative quantity.
+  fact_depletions:
+    grain: distributor x sku x retail channel x day
+    primary_key: [date_key, distributor_id, sku_id, channel_id]
+    columns: [date_key, distributor_id, sku_id, channel_id, cases]
+  seed_opening_inventory:
+    grain: distributor x sku
+    columns: [distributor_id, sku_id, opening_ce]
+    note: Distributor inventory at the start of Fiscal 2025. A starting balance, not a time series.
+
+metrics:
+
+  - metric_id: shipments_volume
+    term_id: shipments
+    label: Shipment Volume
+    status: Draft   # the filings never define shipments in words; see glossary.csv
+    description: >-
+      Beer volume Constellation ships to its Customers, mostly U.S. wholesale
+      distributors, in case equivalents. Sell-in volume: the volume behind
+      recognized net sales.
+    unit: CE
+    grain: distributor x sku x day
+    additivity: additive across every valid dimension and over time
+    expression:
+      sql: SUM(fact_shipments.cases * dim_product.ce_factor)
+      # = measure 'Shipment Volume' in semantic_model/ (run_checks.py checks they match).
+      # Blank when sliced by dim_channel, which is not valid for shipments.
+      dax: |
+        IF (
+            NOT ISCROSSFILTERED ( dim_channel ),
+            SUMX ( fact_shipments, fact_shipments[cases] * RELATED ( dim_product[ce_factor] ) )
+        )
+    standard_sql: data/metrics.sql, views shipments_volume_daily and metrics_by_brand_quarter
+    reference_sql: |
+      -- Shipment volume by fiscal quarter and brand family
+      SELECT d.fiscal_year, d.fiscal_quarter, p.brand_family,
+             SUM(f.cases * p.ce_factor) AS shipments_volume_ce
+      FROM fact_shipments AS f
+      JOIN dim_date    AS d ON f.date_key = d.date_key
+      JOIN dim_product AS p ON f.sku_id   = p.sku_id
+      GROUP BY ALL
+      ORDER BY ALL;
+    dimensions:
+      valid: [dim_date, dim_product, dim_distributor, dim_geography]
+      not_valid:
+        - dimension: dim_channel
+          why: >-
+            A shipment goes from Constellation to a distributor, before any
+            retail channel exists. Channel questions are answered with
+            depletions_volume.
+    time:
+      date_basis: ship date (equal to delivery date in the synthetic data)
+      year_over_year: same fiscal period of the prior fiscal year
+    edge_cases:
+      - id: returns
+        question: Are returns negative shipments or recorded separately?
+        rule: >-
+          A defect return reduces shipments (and net sales) on the day it is
+          processed; there is no separate returns metric. The synthetic data
+          contains no returns.
+        evidence: FY2026 10-K p.68 - sales terms allow returns only for manufacturing defects.
+        status: assumption (open_questions Q2)
+      - id: ship_vs_delivery_date
+        question: Which period does a shipment in transit at quarter end belong to?
+        rule: >-
+          The ship date. In the synthetic data ship date equals delivery date,
+          so nothing is in transit.
+        evidence: >-
+          FY2026 10-K p.67 - revenue is recognized when goods are shipped or
+          delivered, depending on the method of distribution and shipping terms.
+        status: assumption (open_questions Q2)
+      - id: launch_pipeline_fill
+        question: Does a new product's first fill of distributor inventory count as shipments?
+        rule: >-
+          Yes, it is shipped volume. Read underlying demand from
+          depletions_volume instead. The synthetic data has no launches.
+        evidence: FY2026 10-K p.4 (national launch of Corona Sunbrew).
+        status: assumption (open_questions Q4)
+      - id: inter_distributor_transfers
+        question: Is volume moved between two distributors a shipment?
+        rule: No. Only Constellation-to-distributor movements are shipments.
+        status: project rule
+      - id: week_53
+        question: How is the stub week 53 handled year over year?
+        rule: >-
+          Fiscal years and quarters compare by full date range. Weekly views
+          and weekly YoY use weeks 1-52; week 53 (1-2 days) counts only in
+          period totals.
+        status: project rule
+    derived:
+      - id: ship_depletion_gap
+        expression: shipments_volume - depletions_volume
+        meaning: positive means distributors are building inventory
+    source: FY2026 10-K p.40, p.67-68, p.iv; Q4 FY2026 earnings release p.2 and p.11
+
+  - metric_id: depletions_volume
+    term_id: depletions
+    label: Depletion Volume
+    status: Verified   # definition from the 10-K Defined Terms; some edge-case rules below are assumptions
+    description: >-
+      U.S. distributor sales of Constellation's branded beer to on- and
+      off-premise retailers, in case equivalents. Sell-through volume. The
+      company measures it from third-party data.
+    unit: CE
+    grain: distributor x sku x retail channel x day
+    additivity: additive across every valid dimension and over time
+    expression:
+      sql: SUM(fact_depletions.cases * dim_product.ce_factor)
+      # = measure 'Depletion Volume' in semantic_model/ (run_checks.py checks they match)
+      dax: SUMX ( fact_depletions, fact_depletions[cases] * RELATED ( dim_product[ce_factor] ) )
+    standard_sql: data/metrics.sql, views depletions_volume_daily and metrics_by_brand_quarter
+    reference_sql: |
+      -- Depletion volume by fiscal quarter and premise type
+      SELECT d.fiscal_year, d.fiscal_quarter, c.premise_type,
+             SUM(f.cases * p.ce_factor) AS depletions_volume_ce
+      FROM fact_depletions AS f
+      JOIN dim_date    AS d ON f.date_key   = d.date_key
+      JOIN dim_product AS p ON f.sku_id     = p.sku_id
+      JOIN dim_channel AS c ON f.channel_id = c.channel_id
+      GROUP BY ALL
+      ORDER BY ALL;
+    dimensions:
+      valid: [dim_date, dim_product, dim_distributor, dim_geography, dim_channel]
+      not_valid: []
+    time:
+      date_basis: the day the distributor sells to the retailer
+      year_over_year: same fiscal period of the prior fiscal year
+    edge_cases:
+      - id: inter_distributor_transfers
+        question: Do transfers between distributors count as depletions?
+        rule: >-
+          No. A depletion is a sale to a retail customer. Transfers move
+          inventory between distributors and net to zero nationally; the
+          synthetic data does not simulate them.
+        evidence: FY2026 10-K p.v (depletions are shipments to retail customers).
+        status: definition verified; feed contents unknown (open_questions Q9)
+      - id: data_latency_and_restatement
+        question: Is last week's depletion number final?
+        rule: >-
+          The synthetic data is complete and final. A production build would
+          keep as-of snapshots, because third-party data arrives late and can
+          be restated.
+        evidence: FY2026 10-K p.v (based on third-party data).
+        status: assumption (open_questions Q1)
+      - id: scope
+        question: Can depletions be compared directly with shipments?
+        rule: >-
+          Only at matching scope. Depletions are U.S.-only by definition; this
+          project keeps shipments U.S.-only too.
+        evidence: FY2026 10-K p.v; p.40 does not state the scope of shipments.
+        status: assumption (open_questions Q3)
+      - id: selling_days
+        question: Is depletion growth adjusted for selling days?
+        rule: >-
+          Reported growth is unadjusted; depletion_growth_yoy_sda below is the
+          adjusted variant.
+        status: assumption (open_questions Q7)
+      - id: week_53
+        question: How is the stub week 53 handled year over year?
+        rule: Same as shipments_volume.
+        status: project rule
+    derived:
+      - id: depletion_growth_yoy
+        expression: depletions_volume(period) / depletions_volume(same fiscal period, prior fiscal year) - 1
+      - id: depletion_growth_yoy_sda
+        expression: (depletions_volume / selling_days)(period) / (depletions_volume / selling_days)(prior-year period) - 1
+        meaning: selling-day adjusted; see glossary term selling_days
+    source: FY2026 10-K p.v, p.vi, p.40; Q4 FY2026 earnings release p.19, p.2 and p.11
+
+  - metric_id: days_of_inventory
+    term_id: days_of_inventory
+    label: Days of Inventory
+    status: Draft   # the company uses "days-on-hand" but discloses no method; this one is the project's
+    description: >-
+      Days of depletions that ending distributor inventory would cover:
+      ending distributor inventory divided by average daily depletions over
+      the trailing 28 days.
+    unit: days (calendar)
+    grain: distributor x sku x day (snapshot as of a date)
+    additivity: >-
+      Not additive. Roll up by summing the numerator and the denominator
+      separately, never by averaging ratios. Over time, use the value on the
+      last day of the period.
+    components:
+      distributor_inventory_ce: >-
+        opening_ce + cumulative (shipments_volume - depletions_volume) through
+        the as-of date, per distributor x sku (glossary term distributor_inventory)
+      avg_daily_depletions_28d: >-
+        depletions_volume over the 28 days ending on the as-of date, divided
+        by 28
+    expression:
+      formula: distributor_inventory_ce / avg_daily_depletions_28d
+      # = measure 'Days of Inventory' in semantic_model/ (run_checks.py checks they match).
+      # [Distributor Inventory] is the model's measure for distributor_inventory_ce.
+      dax: |
+        VAR AsOf = MAX ( dim_date[date_key] )
+        VAR FirstDay = CALCULATE ( MIN ( dim_date[date_key] ), REMOVEFILTERS ( dim_date ) )
+        VAR Depleted28 =
+            CALCULATE (
+                [Depletion Volume],
+                REMOVEFILTERS ( dim_date ),
+                dim_date[date_key] > AsOf - 28,
+                dim_date[date_key] <= AsOf
+            )
+        RETURN
+            IF (
+                NOT ISCROSSFILTERED ( dim_channel ) && DATEDIFF ( FirstDay, AsOf, DAY ) >= 27,
+                DIVIDE ( [Distributor Inventory], Depleted28 / 28 )
+            )
+    standard_sql: data/metrics.sql, views days_of_inventory_daily and metrics_by_brand_quarter
+    reference_sql: |
+      -- Days of inventory per distributor x sku x day (DuckDB).
+      -- dim_date must cover exactly the date range of the facts.
+      WITH ship AS (
+        SELECT f.date_key, f.distributor_id, f.sku_id,
+               SUM(f.cases * p.ce_factor) AS ship_ce
+        FROM fact_shipments AS f
+        JOIN dim_product AS p ON f.sku_id = p.sku_id
+        GROUP BY ALL
+      ),
+      depl AS (
+        SELECT f.date_key, f.distributor_id, f.sku_id,
+               SUM(f.cases * p.ce_factor) AS depl_ce
+        FROM fact_depletions AS f
+        JOIN dim_product AS p ON f.sku_id = p.sku_id
+        GROUP BY ALL
+      ),
+      daily AS (  -- one row per day x distributor x sku; zero when nothing moved
+        SELECT d.date_key, o.distributor_id, o.sku_id, o.opening_ce,
+               COALESCE(s.ship_ce, 0) AS ship_ce,
+               COALESCE(x.depl_ce, 0) AS depl_ce
+        FROM dim_date AS d
+        CROSS JOIN seed_opening_inventory AS o
+        LEFT JOIN ship AS s
+               ON s.date_key = d.date_key
+              AND s.distributor_id = o.distributor_id
+              AND s.sku_id = o.sku_id
+        LEFT JOIN depl AS x
+               ON x.date_key = d.date_key
+              AND x.distributor_id = o.distributor_id
+              AND x.sku_id = o.sku_id
+      ),
+      inv AS (
+        SELECT date_key, distributor_id, sku_id,
+               opening_ce + SUM(ship_ce - depl_ce) OVER w_cum AS ending_inventory_ce,
+               SUM(depl_ce) OVER w_28 / 28.0                  AS avg_daily_depl_28d,
+               COUNT(*) OVER w_28                             AS days_in_window
+        FROM daily
+        WINDOW w_cum AS (PARTITION BY distributor_id, sku_id ORDER BY date_key
+                         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW),
+               w_28  AS (PARTITION BY distributor_id, sku_id ORDER BY date_key
+                         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW)
+      )
+      SELECT date_key, distributor_id, sku_id, ending_inventory_ce,
+             CASE WHEN days_in_window = 28
+                  THEN ending_inventory_ce / NULLIF(avg_daily_depl_28d, 0)
+             END AS days_of_inventory
+      FROM inv;
+    dimensions:
+      valid: [dim_date, dim_product, dim_distributor, dim_geography]
+      not_valid:
+        - dimension: dim_channel
+          why: Inventory sits with the distributor before it is sold into any retail channel.
+    time:
+      date_basis: as-of date (end of day)
+      window: trailing 28 calendar days, including the as-of date
+    edge_cases:
+      - id: window_choice
+        question: Trailing or forward-looking depletions?
+        rule: >-
+          Trailing 28 days. Ahead of the summer peak a trailing window makes
+          days of inventory rise even when the build is planned; a
+          forward-looking window would not. This is part of the pre-season
+          story the site tells, so the chart must say which window it uses.
+        evidence: >-
+          Q2 FY2027 10-Q p.35 - shipments grew as distributors sought to
+          rebuild inventory days-on-hand; the method is not disclosed.
+        status: assumption (open_questions Q5)
+      - id: zero_depletions
+        question: What if there were no depletions in the window?
+        rule: Return NULL, never infinity or a division error.
+        status: project rule
+      - id: warm_up
+        question: What about the first 27 days of data?
+        rule: Return NULL until the window holds 28 days.
+        status: project rule
+      - id: negative_inventory
+        question: What if cumulative depletions exceed opening balance plus shipments?
+        rule: Treat it as a data error. A check in checks/ fails on any negative inventory.
+        status: project rule
+      - id: aggregation
+        question: How is days of inventory computed for a brand family, region or quarter?
+        rule: >-
+          Sum ending inventory and sum average daily depletions across the
+          rows, then divide. For a period, take the value on its last day.
+        status: project rule
+      - id: calendar_vs_selling_days
+        question: Calendar days or selling days?
+        rule: >-
+          Calendar days. A selling-day version would divide the window's
+          depletions by its selling days instead of by 28.
+        status: assumption (open_questions Q5)
+      - id: opening_balance
+        question: Where does the starting inventory come from?
+        rule: >-
+          seed_opening_inventory, set by the data generator. It is an
+          assumption of the synthetic data and is disclosed as one.
+        status: project rule
+    source: >-
+      Not disclosed in the FY2026 10-K or Q4 FY2026 earnings release; the term
+      days-on-hand appears in the Q2 FY2027 10-Q p.35 and p.38. Related:
+      FY2026 10-K p.8 (seasonality) and p.40.
+
+# Assertions these definitions imply, implemented in checks/assertions.sql and
+# checks/run_checks.py (powerbi_consistency: checks/powerbi/).
+checks:
+  - id: inventory_identity
+    rule: opening_ce + cumulative shipments - cumulative depletions = ending inventory, for every distributor x sku (in SQL; Power BI's Distributor Inventory must equal it, see powerbi_consistency)
+  - id: no_negative_inventory
+    rule: ending_inventory_ce >= 0 for every distributor x sku x day
+  - id: seed_covers_facts
+    rule: every (distributor_id, sku_id) pair in either fact table exists in seed_opening_inventory
+  - id: no_channel_on_shipments
+    rule: fact_shipments has no channel column, and no report slices shipments_volume by dim_channel
+  - id: fiscal_calendar
+    rule: each fiscal year starts on March 1; fiscal quarters end on May 31, Aug 31, Nov 30 and the last day of February
+  - id: unit_conversion
+    rule: every sku has ce_factor > 0, equal to units_per_case * fl_oz_per_unit / 288
+  - id: powerbi_consistency
+    rule: every measure in the Power BI model, as Power BI Desktop computes it, equals the standard SQL view (data/metrics.sql) at brand x fiscal quarter and national x fiscal week, and Power BI loads every row of every table

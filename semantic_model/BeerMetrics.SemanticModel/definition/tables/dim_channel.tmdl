@@ -1,0 +1,27 @@
+/// SYNTHETIC DATA. Retail channels; filters depletions only.
+table dim_channel
+
+	column channel_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: channel_id
+
+	column premise_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: premise_type
+
+	column channel_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: channel_type
+
+	partition dim_channel = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ParquetFolder & "\synthetic_dim_channel.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"channel_id", type text}, {"premise_type", type text}, {"channel_type", type text}})
+				in
+				    Typed
+
