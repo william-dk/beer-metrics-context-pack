@@ -6,6 +6,8 @@
 
 This repository is a small business-context pack for Constellation Brands' beer metrics. It defines the terms once, from the public filings, and carries the same definitions, under the same IDs, into SQL, a Power BI semantic model, an ontology and an AI eval. Checks fail when the SQL, the Power BI measures or the ontology drift from the definitions.
 
+**The one-page tour:** [william-dk.github.io/beer-metrics-context-pack](https://william-dk.github.io/beer-metrics-context-pack/)
+
 ## Run it
 
 Windows, Python 3.14:
@@ -19,7 +21,7 @@ py -3.14 -m venv .venv
 
 After setup, the project is two commands:
 - The first builds the synthetic data, in about 15 seconds.
-- The second runs all 26 checks, in about 15 seconds.
+- The second runs all 27 checks, in about 15 seconds.
 
 On macOS or Linux, use `python3.14 -m venv .venv` and `.venv/bin/python`.
 
@@ -36,7 +38,8 @@ Neither command needs Power BI or an API key:
 | [`semantic_model/`](semantic_model/) | C. Semantic model | A Power BI project saved as TMDL text. Measure descriptions are written from the glossary, the model documentation is generated, and the checks compare the measures with the SQL. |
 | [`ontology/`](ontology/) | D. Ontology | The three-tier distribution chain and the metrics in Turtle (RDFS, OWL, SKOS), built from the glossary and the data, with six SPARQL competency questions. |
 | [`eval/`](eval/) | E. AI eval | 12 ambiguous questions, each asked with four different contexts and three runs per context. The rubric, every raw answer and every grade are included. |
-| [`checks/`](checks/) | Checks | One script runs all 26 checks: SQL assertions, metric contracts, Power BI against SQL, the ontology and the eval. |
+| [`site/`](site/) | Website | The one-page tour in five screens. [`build_site.py`](site/build_site.py) exports everything the page shows from the repository's own sources, and GitHub Pages serves the folder as it is. |
+| [`checks/`](checks/) | Checks | One script runs all 27 checks: SQL assertions, metric contracts, Power BI against SQL, the ontology, the eval and the site data. |
 
 ## One ID in every layer
 

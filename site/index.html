@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beer Metrics Context Pack · a data governance project on synthetic data</title>
+<meta name="description" content="Personal portfolio project: a business glossary, ontology and AI eval for beer volume metrics (shipments, depletions, days of inventory), built on synthetic data. Not affiliated with Constellation Brands.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191919'/%3E%3Cpath d='M6 21 L13 12 L19 17 L26 9' fill='none' stroke='%23338ced' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6 24 L13 19 L19 21 L26 18' fill='none' stroke='%23e76624' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  // Apply a saved theme before first paint; otherwise follow the OS setting.
+  try { const t = localStorage.getItem("bmcp-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#overview">Beer Metrics Context Pack</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#overview">Two answers</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#ontology">Ontology</a>
+      <a href="#eval">AI eval</a>
+      <a href="#method">Method</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">Dark theme</button>
+  </div>
+</header>
+
+<main id="main">
+  <div id="load-error" class="wrap" hidden></div>
+
+  <!-- 1. Hero: the same question has two correct answers -->
+  <section class="screen hero" id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <p class="disclaimer-pill">
+        <strong>Personal portfolio project</strong>
+        <span>Synthetic data throughout</span>
+        <span>Not affiliated with Constellation Brands</span>
+      </p>
+      <h1 id="overview-title">How much beer did we sell last year?</h1>
+      <p class="lede">
+        There are two correct answers. <strong>Shipments</strong> count the beer the supplier sells to its
+        distributors (sell-in). <strong>Depletions</strong> count what those distributors sell on to retailers
+        (sell-through). They measure different steps of the same chain, so they disagree, and most of all just
+        before the summer peak, when distributors stock up.
+      </p>
+
+      <div class="tiles" id="hero-tiles" aria-live="polite"></div>
+
+      <figure class="card chart-card" id="hero-chart" aria-labelledby="hero-chart-title">
+        <div class="chart-panel">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title" id="hero-chart-title">Weekly shipments and depletions (synthetic data)</div>
+              <p class="chart-subtitle" id="hero-chart-subtitle">National total, case equivalents per fiscal week</p>
+            </div>
+          </div>
+          <div class="legend" id="hero-legend"></div>
+          <div class="plot-wrap" id="volume-plot" tabindex="0" role="img"
+               aria-label="Line chart of weekly shipments and depletions. Use the left and right arrow keys to read each week."></div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title">Distributor days of inventory (synthetic data)</div>
+              <p class="chart-subtitle" id="doi-subtitle"></p>
+            </div>
+          </div>
+          <div class="plot-wrap" id="doi-plot" tabindex="0" role="img"
+               aria-label="Line chart of distributor days of inventory. Use the left and right arrow keys to read each week."></div>
+        </div>
+        <div class="chart-tip" id="hero-tip" role="status"></div>
+        <figcaption>
+          <button class="table-toggle" type="button" aria-expanded="false" aria-controls="hero-table">Show the weekly numbers</button>
+          <div class="table-scroll" id="hero-table" hidden></div>
+        </figcaption>
+      </figure>
+
+      <div class="takeaway" id="hero-takeaway"></div>
+    </div>
+  </section>
+
+  <!-- 2. Glossary -->
+  <section class="screen" id="glossary" aria-labelledby="glossary-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Glossary</div>
+        <h2 id="glossary-title">Every word has one definition and a source</h2>
+        <p id="glossary-intro"></p>
+      </div>
+      <div class="status-legend" id="status-legend"></div>
+      <div class="controls" role="search">
+        <label class="search">
+          <span class="sr-only">Search the glossary</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="search" id="glossary-search" placeholder="Search terms, synonyms, formulas…" autocomplete="off">
+        </label>
+        <div class="segmented" id="glossary-categories" aria-label="Filter by category"></div>
+        <div class="segmented" id="glossary-status" aria-label="Filter by status"></div>
+        <span class="result-count" id="glossary-count" aria-live="polite"></span>
+      </div>
+      <div class="term-grid" id="term-grid"></div>
+    </div>
+  </section>
+
+  <!-- 3. Ontology -->
+  <section class="screen" id="ontology" aria-labelledby="ontology-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Ontology</div>
+        <h2 id="ontology-title">The relations between terms can be queried</h2>
+        <p id="ontology-intro"></p>
+      </div>
+      <div class="graph-layout">
+        <div class="card graph-card">
+          <div class="graph-toolbar">
+            <label><span class="sr-only">Find a node</span>
+              <input type="search" id="graph-find" list="graph-node-list" placeholder="Find a node…" autocomplete="off">
+            </label>
+            <datalist id="graph-node-list"></datalist>
+            <label><input type="checkbox" id="toggle-valid"> “can be split by” links</label>
+            <label><input type="checkbox" id="toggle-candidates"> candidate terms</label>
+            <button class="btn" type="button" id="graph-reset">Reset view</button>
+          </div>
+          <div id="cy" role="img" aria-label="Relationship graph of the ontology. The panel beside it and the table below describe the same relations as text."></div>
+          <div class="graph-legend" id="graph-legend"></div>
+        </div>
+        <aside class="card panel" id="graph-panel" aria-live="polite"></aside>
+      </div>
+      <button class="table-toggle" type="button" aria-expanded="false" aria-controls="graph-table">Show every relation as a table</button>
+      <div class="table-scroll" id="graph-table" hidden></div>
+
+      <div class="cq-section">
+        <h3>Competency questions</h3>
+        <p class="muted small" id="cq-intro"></p>
+        <div class="cq-list" id="cq-list"></div>
+        <div class="card cq-result" id="cq-result" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AI eval -->
+  <section class="screen" id="eval" aria-labelledby="eval-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">AI eval</div>
+        <h2 id="eval-title">The same question, with and without governed context</h2>
+        <p id="eval-intro"></p>
+      </div>
+      <div class="grading-note" id="grading-note"></div>
+      <div class="eval-grid">
+        <div class="card meters" id="eval-meters"></div>
+        <div class="card compare" id="eval-compare"></div>
+        <div class="card heat-wrap" id="eval-heat"></div>
+      </div>
+      <ul class="fine-print" id="eval-notes"></ul>
+    </div>
+  </section>
+
+  <!-- 5. Method and disclaimers -->
+  <section class="screen" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Method and disclaimers</div>
+        <h2 id="method-title">What this is, and what it is not</h2>
+        <p>A personal project that shows how a governed glossary, a semantic model and an ontology keep one
+          business question from turning into several different numbers, and what that context does for an AI
+          assistant. Everything below is reproducible from the repository.</p>
+      </div>
+      <div class="method-grid" id="method-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap" id="footer">
+    <p><strong>Synthetic data.</strong> Every volume, inventory figure and eval result on this page is invented by the project's data generator.</p>
+    <p>Personal portfolio project, not affiliated with or endorsed by Constellation Brands. Definitions cite the company's public SEC filings; brand names belong to their owners and only label synthetic data.</p>
+    <p id="footer-repo"></p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha256-kSERCY6plQOm9JZzYdK73J2/WM+cZ4yOJ+WwLRoH8ME=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/dist/plot.umd.min.js" integrity="sha256-DB8aDw6hPMj8FDvwFN0UypCruS0G+eIqKLt25CAA0TE=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.35.1/dist/cytoscape.min.js" integrity="sha256-AfjrE2UeKrV21Zs3VwBnB6kW5GCChwfeN6NLQLeg/wY=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/layout-base@2.0.1/layout-base.js" integrity="sha256-7BWrXfmvPyBwj0+quZSsz5HNpxhIzVuxCiNDLMULZ0U=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/cose-base@2.2.0/cose-base.js" integrity="sha256-fK6VCb02I1pjqF5xyNn6LNC8HQwezFtac3l2850EDd8=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape-fcose@2.2.0/cytoscape-fcose.js" integrity="sha256-SxyrIY10mWqlnNhHP5I5zGOYuMF3TYTX5ZrZpolZy1c=" crossorigin="anonymous"></script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

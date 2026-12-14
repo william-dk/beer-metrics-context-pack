@@ -1,0 +1,120 @@
+{
+ "project": "Beer Metrics Context Pack",
+ "repo_url": "https://github.com/william-dk/beer-metrics-context-pack",
+ "synthetic": true,
+ "data": {
+  "database": "data/output/synthetic_beer_metrics.duckdb",
+  "first_date": "2024-03-01",
+  "last_date": "2026-02-28",
+  "days": 730,
+  "fiscal_years": [
+   2025,
+   2026
+  ],
+  "skus": 19,
+  "brands": 10,
+  "brand_families": 4,
+  "distributors": 30,
+  "distributor_states": 17,
+  "retail_channels": 6,
+  "shipment_rows": 101485,
+  "depletion_rows": 1513260
+ },
+ "documents": [
+  {
+   "short_name": "FY2026 10-K",
+   "document": "Form 10-K, fiscal year ended Feb 28, 2026",
+   "filed": "2026-04-22",
+   "links": [
+    {
+     "label": "Form 10-K, fiscal year ended Feb 28, 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+    }
+   ]
+  },
+  {
+   "short_name": "Q4 FY2026 earnings release",
+   "document": "Exhibit 99.1 to Form 8-K",
+   "filed": "2026-04-08",
+   "links": [
+    {
+     "label": "Exhibit 99.1 to Form 8-K",
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm"
+    }
+   ]
+  },
+  {
+   "short_name": "Form 10-Q, FY2026",
+   "document": "Quarters ended May 31, Aug 31 and Nov 30, 2025 (used for quarter boundaries)",
+   "filed": "2025-07-02 to 2026-01-08",
+   "links": [
+    {
+     "label": "May 31",
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691825000075/stz-20250531.htm"
+    },
+    {
+     "label": "Aug 31",
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691825000141/stz-20250831.htm"
+    },
+    {
+     "label": "Nov 30, 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000005/stz-20251130.htm"
+    }
+   ]
+  },
+  {
+   "short_name": "Q2 FY2027 10-Q",
+   "document": "Form 10-Q, quarter ended Aug 31, 2026",
+   "filed": "2026-10-07",
+   "links": [
+    {
+     "label": "Form 10-Q, quarter ended Aug 31, 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000040/stz-20260831.htm"
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "inventory_identity",
+   "rule": "opening_ce + cumulative shipments - cumulative depletions = ending inventory, for every distributor x sku (in SQL; Power BI's Distributor Inventory must equal it, see powerbi_consistency)"
+  },
+  {
+   "id": "no_negative_inventory",
+   "rule": "ending_inventory_ce >= 0 for every distributor x sku x day"
+  },
+  {
+   "id": "seed_covers_facts",
+   "rule": "every (distributor_id, sku_id) pair in either fact table exists in seed_opening_inventory"
+  },
+  {
+   "id": "no_channel_on_shipments",
+   "rule": "fact_shipments has no channel column, and no report slices shipments_volume by dim_channel"
+  },
+  {
+   "id": "fiscal_calendar",
+   "rule": "each fiscal year starts on March 1; fiscal quarters end on May 31, Aug 31, Nov 30 and the last day of February"
+  },
+  {
+   "id": "unit_conversion",
+   "rule": "every sku has ce_factor > 0, equal to units_per_case * fl_oz_per_unit / 288"
+  },
+  {
+   "id": "powerbi_consistency",
+   "rule": "every measure in the Power BI model, as Power BI Desktop computes it, equals the standard SQL view (data/metrics.sql) at brand x fiscal quarter and national x fiscal week, and Power BI loads every row of every table"
+  }
+ ],
+ "inputs": [
+  "data/output/synthetic_beer_metrics.duckdb",
+  "data/metrics.sql",
+  "glossary/glossary.csv",
+  "glossary/metrics.yaml",
+  "glossary/open_questions.md",
+  "glossary/README.md",
+  "ontology/ontology.ttl",
+  "ontology/competency_queries.sparql",
+  "eval/questions.yaml",
+  "eval/rubric.md",
+  "eval/results"
+ ]
+}

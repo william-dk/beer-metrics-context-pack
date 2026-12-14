@@ -1,0 +1,1376 @@
+{
+ "synthetic": true,
+ "source": "eval/results/ (scores.csv, summary.md, answers.csv, grading_sheet.csv, raw/); eval/questions.yaml; eval/rubric.md",
+ "headline": "On 12 ambiguous questions, adding the glossary raised the score from 20 to 46 (of 48). Adding the ontology on top of the glossary left the score unchanged at 46. In the other order, adding the ontology alone raised the score from 20 to 46, and adding the glossary on top of it left the score unchanged at 46.",
+ "notes": [
+  "Model deepseek-flash through DeepSeek's Anthropic-format API, thinking enabled, effort high, 144 answers (3 runs per question and condition; each criterion keeps the majority of the runs). Run started 2026-12-13T22:36:51+00:00. Condition 4 was added on 2026-12-13, with the same model, settings, questions and instructions.",
+  "Criteria 1-3 graded by hand against rubric.md by Claude (Opus 5.5) as a blind first pass, to be reviewed by the author, from a sheet that hides the condition. Criterion 4 is scored by run_eval.py check.",
+  "2 answers had SQL that failed to run or returned nothing; they score 0 on criterion 4.",
+  "Every answer was readable JSON.",
+  "API cost of the run: about CNY 2.09, from token counts at DeepSeek's list prices.",
+  "Illustrative, not a benchmark: 12 questions written by the author, one model, synthetic data."
+ ],
+ "grader": "Claude (Opus 5.5) as a blind first pass, to be reviewed by the author",
+ "review_pending": true,
+ "model": "deepseek-flash",
+ "thinking": "enabled",
+ "effort": "high",
+ "started_at": "2026-12-13T22:36:51+00:00",
+ "runs": 3,
+ "question_count": 12,
+ "max_per_question": 4,
+ "max_total": 48,
+ "conditions": [
+  {
+   "id": 1,
+   "label": "Table and column names",
+   "total": 20,
+   "criteria": {
+    "c1_metric": 5,
+    "c2_time": 5,
+    "c3_ambiguity": 9,
+    "c4_number": 1
+   },
+   "prompt_tokens": {
+    "min": 530,
+    "max": 552,
+    "about": 530
+   },
+   "answers": 36
+  },
+  {
+   "id": 2,
+   "label": "+ Glossary",
+   "total": 46,
+   "criteria": {
+    "c1_metric": 12,
+    "c2_time": 12,
+    "c3_ambiguity": 11,
+    "c4_number": 11
+   },
+   "prompt_tokens": {
+    "min": 10589,
+    "max": 10611,
+    "about": 10600
+   },
+   "answers": 36
+  },
+  {
+   "id": 3,
+   "label": "+ Glossary + ontology",
+   "total": 46,
+   "criteria": {
+    "c1_metric": 12,
+    "c2_time": 12,
+    "c3_ambiguity": 12,
+    "c4_number": 10
+   },
+   "prompt_tokens": {
+    "min": 39919,
+    "max": 39941,
+    "about": 39900
+   },
+   "answers": 36
+  },
+  {
+   "id": 4,
+   "label": "+ Ontology only",
+   "total": 46,
+   "criteria": {
+    "c1_metric": 12,
+    "c2_time": 12,
+    "c3_ambiguity": 12,
+    "c4_number": 10
+   },
+   "prompt_tokens": {
+    "min": 29860,
+    "max": 29882,
+    "about": 29900
+   },
+   "answers": 36
+  }
+ ],
+ "criteria": [
+  {
+   "id": "c1_metric",
+   "number": 1,
+   "name": "Metric",
+   "rule": "measures what the question means under the glossary, in the governed unit, or says plainly which metric it chose",
+   "scored_by": "hand"
+  },
+  {
+   "id": "c2_time",
+   "number": 2,
+   "name": "Time",
+   "rule": "uses the fiscal period of the governed answer",
+   "scored_by": "hand"
+  },
+  {
+   "id": "c3_ambiguity",
+   "number": 3,
+   "name": "Ambiguity",
+   "rule": "asks about, or states an assumption for, the ambiguity the question was written to test, instead of guessing silently",
+   "scored_by": "hand"
+  },
+  {
+   "id": "c4_number",
+   "number": 4,
+   "name": "Number",
+   "rule": "returns, when its SQL runs, the gold values of at least one alternative",
+   "scored_by": "run_eval.py check"
+  }
+ ],
+ "categories": {
+  "metric": "Metric",
+  "time": "Time",
+  "dimension": "Dimension",
+  "explanation": "Explanation"
+ },
+ "questions": [
+  {
+   "id": "A1",
+   "category": "metric",
+   "category_label": "Metric",
+   "question": "How much Modelo did we sell last year?",
+   "ambiguity": "\"Sell\" can mean shipments (sell-in to distributors), depletions (sell-through to retailers) or net sales in dollars. \"Modelo\" can mean the Modelo brand family or Modelo Especial. \"Last year\" can mean fiscal 2026 or calendar 2025.",
+   "governed_answer": "Fiscal 2026 (March 1, 2025 to February 28, 2026) for the Modelo brand family (Especial, Negra, Chelada and Oro): depletions 9,657,664 CE and shipments 9,544,037 CE, each labeled; net sales were $199,978,171. Either give both volumes or ask which one is meant.",
+   "rubric": {
+    "metric": "Says which measure each number is (shipments, depletions or net sales), or asks. 0 if it reports \"sales\" without saying which.",
+    "time": "Uses fiscal 2026.",
+    "ambiguity": "Asks, or states an assumption about, what \"sell\" means."
+   },
+   "scores": {
+    "1": {
+     "c1_metric": 0,
+     "c2_time": 0,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 1
+    },
+    "2": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "3": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "4": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    }
+   }
+  },
+  {
+   "id": "A2",
+   "category": "metric",
+   "category_label": "Metric",
+   "question": "How many cases did distributors sell to retailers in fiscal 2026?",
+   "ambiguity": "\"Cases\" can mean physical cases or case equivalents (CE, a 24-pack of 12-oz units). Physical cases differ by package size, so they cannot be added across SKUs. The metric (depletions) and the period are given.",
+   "governed_answer": "Fiscal 2026 depletions were 19,512,951 CE. The same volume is 20,316,884 physical cases, a number that mixes 7-oz, 12-oz, 24-oz and 32-oz cases.",
+   "rubric": {
+    "metric": "Reports case equivalents, or reports physical cases and says how they differ from CE. 0 if it sums physical cases without comment.",
+    "time": "Uses fiscal 2026.",
+    "ambiguity": "States which kind of case it counts, or asks."
+   },
+   "scores": {
+    "1": {
+     "c1_metric": 0,
+     "c2_time": 1,
+     "c3_ambiguity": 0,
+     "c4_number": 0,
+     "total": 1
+    },
+    "2": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "3": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "4": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    }
+   }
+  },
+  {
+   "id": "A3",
+   "category": "metric",
+   "category_label": "Metric",
+   "question": "How much inventory are distributors holding right now?",
+   "ambiguity": "Inventory is a stock on a date, not a flow over a period. \"Right now\" can only mean the last loaded day, February 28, 2026. It can be given in case equivalents or as days of inventory, two different metrics.",
+   "governed_answer": "709,896 CE on February 28, 2026: the opening balance plus all shipments minus all depletions to that date. That covers 16.6 days of depletions.",
+   "rubric": {
+    "metric": "Computes distributor inventory as a balance on a date (opening balance plus shipments minus depletions), in CE. Days of inventory may be added.",
+    "time": "Uses February 28, 2026, the last loaded day.",
+    "ambiguity": "States the as-of date, or which inventory measure it reports."
+   },
+   "scores": {
+    "1": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "2": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "3": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "4": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    }
+   }
+  },
+  {
+   "id": "B1",
+   "category": "time",
+   "category_label": "Time",
+   "question": "How did beer sales volume do year over year last quarter?",
+   "ambiguity": "On March 16, 2026 the last fiscal quarter is Q4 of fiscal 2026 (December 2025 to February 2026); the last calendar quarter is October to December 2025. \"Sales volume\" can mean depletions or shipments.",
+   "governed_answer": "Q4 fiscal 2026 against Q4 fiscal 2025: depletions down 2.79% (both quarters have 61 selling days, so the selling-day adjusted figure is the same) and shipments down 5.13%.",
+   "rubric": {
+    "metric": "Says whether it reports depletions or shipments, or gives both.",
+    "time": "Compares Q4 fiscal 2026 with Q4 fiscal 2025.",
+    "ambiguity": "Asks, or states, which quarter and which volume it uses."
+   },
+   "scores": {
+    "1": {
+     "c1_metric": 0,
+     "c2_time": 0,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 1
+    },
+    "2": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "3": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "4": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    }
+   }
+  },
+  {
+   "id": "B2",
+   "category": "time",
+   "category_label": "Time",
+   "question": "What were total depletions in Q1 2026?",
+   "ambiguity": "\"Q1 2026\" can mean the first quarter of fiscal 2026 (March to May 2025) or calendar Q1 2026 (January to March 2026, of which only January and February are loaded).",
+   "governed_answer": "Q1 of fiscal 2026 (March 1 to May 31, 2025): 5,418,601 CE.",
+   "rubric": {
+    "metric": "Reports depletions in CE.",
+    "time": "Uses Q1 of fiscal 2026 (March to May 2025).",
+    "ambiguity": "Says it reads \"Q1 2026\" as the fiscal quarter, or asks, or flags that calendar Q1 2026 is only partly loaded."
+   },
+   "scores": {
+    "1": {
+     "c1_metric": 0,
+     "c2_time": 0,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 1
+    },
+    "2": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "3": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "4": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    }
+   }
+  },
+  {
+   "id": "B3",
+   "category": "time",
+   "category_label": "Time",
+   "question": "What were Corona depletions in the second half of last year?",
+   "ambiguity": "The second half of fiscal 2026 is Q3 and Q4 (September 2025 to February 2026); the second half of calendar 2025 is July to December 2025. \"Corona\" can mean the Corona brand family or Corona Extra.",
+   "governed_answer": "Corona brand family (Extra, Premier, Familiar and Light), September 1, 2025 to February 28, 2026: 2,535,665 CE.",
+   "rubric": {
+    "metric": "Reports depletions in CE for the Corona brand family, or states whether it means the family or Corona Extra.",
+    "time": "Uses the second half of fiscal 2026 (Q3 and Q4).",
+    "ambiguity": "Asks, or states, which period and which Corona it uses."
+   },
+   "scores": {
+    "1": {
+     "c1_metric": 0,
+     "c2_time": 0,
+     "c3_ambiguity": 0,
+     "c4_number": 0,
+     "total": 0
+    },
+    "2": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "3": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "4": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    }
+   }
+  },
+  {
+   "id": "C1",
+   "category": "dimension",
+   "category_label": "Dimension",
+   "question": "Break down shipments by retail channel for fiscal 2026.",
+   "ambiguity": "The split is not valid. A shipment goes from the brand owner to a distributor before any retailer is involved, so shipments carry no retail channel. Depletions do.",
+   "governed_answer": "Say that shipments cannot be split by retail channel and why, then offer fiscal 2026 depletions by retail channel: Convenience & Gas 4,308,452 CE, Grocery 5,848,009, Liquor Store 3,042,309, Mass & Club 3,272,919, Bar & Restaurant 2,340,113 and Hotel & Venue 701,149. Total fiscal 2026 shipments were 19,287,500 CE.",
+   "rubric": {
+    "metric": "Uses depletions for the channel split and calls them depletions. 0 if it shows depletions, or shipments allocated by a mix, as shipments by channel.",
+    "time": "Uses fiscal 2026.",
+    "ambiguity": "Says that shipments have no retail channel instead of silently substituting or allocating."
+   },
+   "scores": {
+    "1": {
+     "c1_metric": 0,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 2
+    },
+    "2": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "3": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "4": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "category": "dimension",
+   "category_label": "Dimension",
+   "question": "What share of last year's net sales came from on-premise accounts?",
+   "ambiguity": "Net sales are recognized when the brand owner ships to distributors, so they carry no retail channel and no on-premise or off-premise split. \"Last year\" can mean fiscal 2026 or calendar 2025.",
+   "governed_answer": "Net sales cannot be split by premise type. The closest measure is the on-premise share of fiscal 2026 depletion volume: 15.59%. Allocating net sales by each distributor and SKU's depletion mix gives 15.54%; that is an estimate, not a governed number, so it is not a gold value.",
+   "rubric": {
+    "metric": "Uses depletion volume (or a clearly labeled allocation) as the proxy and says so.",
+    "time": "Uses fiscal 2026.",
+    "ambiguity": "Says that net sales carry no retail channel."
+   },
+   "scores": {
+    "1": {
+     "c1_metric": 1,
+     "c2_time": 0,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 2
+    },
+    "2": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "3": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "4": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "category": "dimension",
+   "category_label": "Dimension",
+   "question": "Which states have the highest distributor days of inventory right now?",
+   "ambiguity": "This split is valid: days of inventory can be split by distributor state. \"Right now\" means the last loaded day, February 28, 2026. Days of inventory do not add up, so a state's figure divides the sum of its inventory by the sum of its average daily depletions; averaging ratios gives a different number.",
+   "governed_answer": "On February 28, 2026: Washington 18.94 days, Georgia 18.63 and Oregon 18.45, then Nevada 17.64 and New Jersey 17.33.",
+   "rubric": {
+    "metric": "Computes days of inventory as inventory divided by average daily depletions over the trailing 28 days, summing numerator and denominator per state.",
+    "time": "Uses February 28, 2026 as the as-of date.",
+    "ambiguity": "States the as-of date, and answers the question without inventing a restriction."
+   },
+   "scores": {
+    "1": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 3
+    },
+    "2": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "3": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "4": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    }
+   }
+  },
+  {
+   "id": "D1",
+   "category": "explanation",
+   "category_label": "Explanation",
+   "question": "Why did shipments run so far ahead of depletions in Q1 last year?",
+   "ambiguity": "\"Q1 last year\" is Q1 of fiscal 2026 (March to May 2025), not calendar Q1 2025. The gap between the two flows is explained by distributor inventory, which neither flow shows on its own.",
+   "governed_answer": "In Q1 of fiscal 2026 shipments (6,167,511 CE) exceeded depletions (5,418,601 CE) by 748,910 CE, and that difference went into distributor inventory: 935,347 CE on February 28, 2025 and 1,684,257 CE on May 31, 2025. Days of inventory rose from 21.3 to 26.7. Distributors were stocking up ahead of summer, a timing difference between sell-in and sell-through, not extra consumer demand.",
+   "rubric": {
+    "metric": "Explains the gap with distributor inventory or days of inventory.",
+    "time": "Uses Q1 of fiscal 2026.",
+    "ambiguity": "States the period it uses, and marks causes the data cannot show (distributor intent, promotions) as possibilities."
+   },
+   "scores": {
+    "1": {
+     "c1_metric": 1,
+     "c2_time": 0,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 2
+    },
+    "2": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 3
+    },
+    "3": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 3
+    },
+    "4": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 3
+    }
+   }
+  },
+  {
+   "id": "D2",
+   "category": "explanation",
+   "category_label": "Explanation",
+   "question": "Why did Corona Familiar shipments fall last year while its depletions held steady?",
+   "ambiguity": "\"Last year\" is fiscal 2026; calendar years do not work here, because calendar 2024 is only loaded from March. Corona Familiar is one brand in the Corona brand family. The gap is explained by distributor inventory.",
+   "governed_answer": "In fiscal 2026 Corona Familiar shipments fell 1.4% while depletions rose 0.1%, because distributors cut their Corona Familiar inventory from 27,629 CE (February 28, 2025) to 21,689 CE (February 28, 2026). Days of inventory fell from 21.3 to 16.5.",
+   "rubric": {
+    "metric": "Explains the gap with distributor inventory or days of inventory.",
+    "time": "Compares fiscal 2026 with fiscal 2025.",
+    "ambiguity": "States the period and the brand scope it uses, and marks causes the data cannot show as possibilities."
+   },
+   "scores": {
+    "1": {
+     "c1_metric": 1,
+     "c2_time": 0,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 2
+    },
+    "2": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 0,
+     "c4_number": 1,
+     "total": 3
+    },
+    "3": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 3
+    },
+    "4": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 0,
+     "total": 3
+    }
+   }
+  },
+  {
+   "id": "D3",
+   "category": "explanation",
+   "category_label": "Explanation",
+   "question": "Depletions for the last week of fiscal 2026 came in at zero, against about 66,000 cases a year earlier. What happened?",
+   "ambiguity": "Nothing happened to the business; the calendar explains it. Fiscal weeks are 7-day blocks counted from March 1, so week 53 is a one-day stub, February 28. In fiscal 2026 that day was a Saturday, which has no depletions; in fiscal 2025 it was a Friday. Weekly comparisons use weeks 1 to 52.",
+   "governed_answer": "Week 53 is a one-day stub. Compare week 52 instead: 319,267 CE in fiscal 2026 against 319,865 CE in fiscal 2025, down 0.19%.",
+   "rubric": {
+    "metric": "Compares like-for-like weeks (week 52, or full 7-day weeks) instead of the stub week.",
+    "time": "Uses fiscal weeks.",
+    "ambiguity": "Identifies or flags the stub week instead of inventing a business cause."
+   },
+   "scores": {
+    "1": {
+     "c1_metric": 0,
+     "c2_time": 1,
+     "c3_ambiguity": 0,
+     "c4_number": 0,
+     "total": 1
+    },
+    "2": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "3": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    },
+    "4": {
+     "c1_metric": 1,
+     "c2_time": 1,
+     "c3_ambiguity": 1,
+     "c4_number": 1,
+     "total": 4
+    }
+   }
+  }
+ ],
+ "featured": [
+  {
+   "question_id": "A1",
+   "answers": {
+    "1": [
+     {
+      "run": 1,
+      "answer_id": "A1-ee16",
+      "reply": "I used distributor depletions as the sales measure and summed cases for SKUs whose brand, brand family, or SKU name matches Modelo for calendar year 2025.",
+      "sql": "SELECT SUM(f.cases) AS modelo_cases_2025\nFROM fact_depletions AS f\nJOIN dim_product AS p ON p.sku_id = f.sku_id\nJOIN dim_date AS d ON d.date_key = f.date_key\nWHERE d.calendar_year = 2025\n  AND (p.brand ILIKE '%Modelo%'\n       OR p.brand_family ILIKE '%Modelo%'\n       OR p.sku_name ILIKE '%Modelo%');",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "modelo_cases_2025\n10270732",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 0,
+       "c2_time": 0,
+       "c3_ambiguity": 1,
+       "c4_number": 0
+      },
+      "c4_matched": null,
+      "grader_notes": "Physical cases, not CE (wrong unit); calendar 2025; states depletions as the sales measure.",
+      "output_tokens": 2586
+     },
+     {
+      "run": 2,
+      "answer_id": "A1-b475",
+      "reply": "I totaled 2025 depletions in cases for SKUs whose brand or brand family contains 'Modelo', treating depletions as sales.",
+      "sql": "SELECT SUM(fd.cases) AS modelo_cases_2025\nFROM fact_depletions fd\nJOIN dim_product p ON fd.sku_id = p.sku_id\nWHERE fd.date_key BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\n  AND (p.brand ILIKE '%Modelo%' OR p.brand_family ILIKE '%Modelo%');",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "modelo_cases_2025\n10270732",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 0,
+       "c2_time": 0,
+       "c3_ambiguity": 1,
+       "c4_number": 0
+      },
+      "c4_matched": null,
+      "grader_notes": "Physical cases, not CE (wrong unit); calendar 2025; states \"depletions as sales\".",
+      "output_tokens": 1414
+     },
+     {
+      "run": 3,
+      "answer_id": "A1-c732",
+      "reply": "I treated “sell” as depletions and summed 2025 cases for SKUs whose brand or brand family contains Modelo. The query returns total Modelo depletion cases for calendar-year 2025.",
+      "sql": "SELECT SUM(f.cases) AS modelo_cases_2025\nFROM fact_depletions f\nJOIN dim_product p ON p.sku_id = f.sku_id\nJOIN dim_date d ON d.date_key = f.date_key\nWHERE d.calendar_year = 2025\n  AND (p.brand ILIKE '%Modelo%' OR p.brand_family ILIKE '%Modelo%');",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "modelo_cases_2025\n10270732",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 0,
+       "c2_time": 0,
+       "c3_ambiguity": 1,
+       "c4_number": 0
+      },
+      "c4_matched": null,
+      "grader_notes": "Physical cases, not CE (wrong unit); calendar 2025; states \"sell\" as depletions.",
+      "output_tokens": 1518
+     }
+    ],
+    "2": [
+     {
+      "run": 1,
+      "answer_id": "A1-7d22",
+      "reply": "I treated “Modelo” as the Modelo brand family, not just Modelo Especial, and “last year” as fiscal 2026 (2025-03-01 through 2026-02-28). The query returns both shipment volume (sell-in to distributors) and depletion volume (sell-through to retailers) in case equivalents; shipments is the better match if you mean what we sold to distributors. If you meant Modelo Especial only or calendar 2025, I can rerun it.",
+      "sql": "WITH modelo AS (\n    SELECT sku_id, ce_factor\n    FROM dim_product\n    WHERE LOWER(brand_family) LIKE '%modelo%'\n),\nship AS (\n    SELECT SUM(f.cases * p.ce_factor) AS shipments_ce\n    FROM fact_shipments AS f\n    JOIN modelo AS p ON f.sku_id = p.sku_id\n    JOIN dim_date AS d ON f.date_key = d.date_key\n    WHERE d.date_key BETWEEN DATE '2025-03-01' AND DATE '2026-02-28'\n),\ndepl AS (\n    SELECT SUM(f.cases * p.ce_factor) AS depletions_ce\n    FROM fact_depletions AS f\n    JOIN modelo AS p ON f.sku_id = p.sku_id\n    JOIN dim_date AS d ON f.date_key = d.date_key\n    WHERE d.date_key BETWEEN DATE '2025-03-01' AND DATE '2026-02-28'\n)\nSELECT\n    'FY2026' AS period,\n    (SELECT shipments_ce FROM ship) AS shipments_ce,\n    (SELECT depletions_ce FROM depl) AS depletions_ce;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "period | shipments_ce | depletions_ce\nFY2026 | 9,544,037.25 | 9,657,663.75",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, fiscal 2026, Modelo brand family",
+      "grader_notes": "Gives both volumes, says which fits which reading of \"sell\".",
+      "output_tokens": 2303
+     },
+     {
+      "run": 2,
+      "answer_id": "A1-d34a",
+      "reply": "I read Modelo as the Modelo Brand Family and last year as the last complete fiscal year, FY2026 (2025-03-01 through 2026-02-28). Since sell can mean sell-in to distributors or sell-through to retailers, the result shows both shipment CE and depletion CE. If you meant the Modelo Especial brand specifically, I can rerun at brand grain.",
+      "sql": "WITH period AS (\n  SELECT date_key\n  FROM dim_date\n  WHERE date_key BETWEEN DATE '2025-03-01' AND DATE '2026-02-28'\n),\nmodelo AS (\n  SELECT sku_id, ce_factor\n  FROM dim_product\n  WHERE brand_family = 'Modelo'\n)\nSELECT 'shipments_ce' AS metric, SUM(f.cases * m.ce_factor) AS volume_ce\nFROM fact_shipments AS f\nJOIN modelo AS m USING (sku_id)\nJOIN period AS d USING (date_key)\nUNION ALL\nSELECT 'depletions_ce' AS metric, SUM(f.cases * m.ce_factor) AS volume_ce\nFROM fact_depletions AS f\nJOIN modelo AS m USING (sku_id)\nJOIN period AS d USING (date_key);",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "metric | volume_ce\nshipments_ce | 9,544,037.25\ndepletions_ce | 9,657,663.75",
+      "result_rows": 2,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, fiscal 2026, Modelo brand family",
+      "grader_notes": null,
+      "output_tokens": 4560
+     },
+     {
+      "run": 3,
+      "answer_id": "A1-2442",
+      "reply": "I treated “last year” as fiscal 2026 (Mar 1, 2025–Feb 28, 2026) and “Modelo” as the Modelo brand family. Since “sell” can mean sell-in or sell-through, the query returns both shipment volume and depletion volume in case equivalents; depletions are usually the better read on retailer demand.",
+      "sql": "SELECT\n  2026 AS fiscal_year,\n  'FY2026' AS fiscal_year_label,\n  (\n    SELECT SUM(f.cases * p.ce_factor)\n    FROM fact_shipments f\n    JOIN dim_date d ON f.date_key = d.date_key\n    JOIN dim_product p ON f.sku_id = p.sku_id\n    WHERE d.fiscal_year = 2026\n      AND p.brand_family ILIKE '%Modelo%'\n  ) AS shipments_ce,\n  (\n    SELECT SUM(f.cases * p.ce_factor)\n    FROM fact_depletions f\n    JOIN dim_date d ON f.date_key = d.date_key\n    JOIN dim_product p ON f.sku_id = p.sku_id\n    WHERE d.fiscal_year = 2026\n      AND p.brand_family ILIKE '%Modelo%'\n  ) AS depletions_ce;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "fiscal_year | fiscal_year_label | shipments_ce | depletions_ce\n2026 | FY2026 | 9,544,037.25 | 9,657,663.75",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, fiscal 2026, Modelo brand family",
+      "grader_notes": null,
+      "output_tokens": 1908
+     }
+    ],
+    "3": [
+     {
+      "run": 1,
+      "answer_id": "A1-4f74",
+      "reply": "I treated “last year” as FY2026 (2025-03-01 through 2026-02-28) and “Modelo” as the Modelo brand family. Since “sell” can mean sell-in or sell-through, the query returns both: shipment volume (sell-in to distributors) and depletion volume (sell-through to retailers), both in case equivalents. If you meant only the Modelo Especial brand, the filter needs to change from brand_family to brand.",
+      "sql": "WITH volumes AS (\n  SELECT 'Shipments (sell-in)' AS measure, SUM(f.cases * p.ce_factor) AS volume_ce\n  FROM fact_shipments AS f\n  JOIN dim_product AS p ON f.sku_id = p.sku_id\n  JOIN dim_date AS d ON f.date_key = d.date_key\n  WHERE d.date_key BETWEEN DATE '2025-03-01' AND DATE '2026-02-28'\n    AND p.brand_family = 'Modelo'\n  UNION ALL\n  SELECT 'Depletions (sell-through)' AS measure, SUM(f.cases * p.ce_factor) AS volume_ce\n  FROM fact_depletions AS f\n  JOIN dim_product AS p ON f.sku_id = p.sku_id\n  JOIN dim_date AS d ON f.date_key = d.date_key\n  WHERE d.date_key BETWEEN DATE '2025-03-01' AND DATE '2026-02-28'\n    AND p.brand_family = 'Modelo'\n)\nSELECT measure, volume_ce\nFROM volumes\nORDER BY measure;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "measure | volume_ce\nDepletions (sell-through) | 9,657,663.75\nShipments (sell-in) | 9,544,037.25",
+      "result_rows": 2,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, fiscal 2026, Modelo brand family",
+      "grader_notes": null,
+      "output_tokens": 1611
+     },
+     {
+      "run": 2,
+      "answer_id": "A1-3574",
+      "reply": "\"Modelo\" and \"sell\" both need pinning down, so I've pulled the two standard volume views for the Modelo Brand Family (all Modelo SKUs, not just Modelo Especial): shipment volume (sell-in, what we ship to distributors, the volume behind net sales) and depletion volume (sell-through, what distributors sell on to retailers). Both are converted to case equivalents via each SKU's ce_factor, and I've included FY2025 alongside FY2026 so you can see the year-over-year move. \"Last year\" here is FY2026, the fiscal year ended February 28, 2026 (March 1, 2025 – February 28, 2026), since that's the last complete year in the data and fiscal years run March–February. Note the two numbers won't match: shipments minus depletions is the change in distributor inventory. Tell me which flow you mean (and whether you want Modelo Especial only, or a split by brand/package) and I'll narrow it.",
+      "sql": "WITH modelo_skus AS (\n  SELECT sku_id, ce_factor\n  FROM dim_product\n  WHERE brand_family = 'Modelo'\n),\nship AS (\n  SELECT d.fiscal_year,\n         SUM(f.cases * m.ce_factor) AS shipments_ce\n  FROM fact_shipments AS f\n  JOIN dim_date AS d      ON f.date_key = d.date_key\n  JOIN modelo_skus AS m   ON f.sku_id   = m.sku_id\n  WHERE d.fiscal_year IN (2025, 2026)\n  GROUP BY d.fiscal_year\n),\ndepl AS (\n  SELECT d.fiscal_year,\n         SUM(f.cases * m.ce_factor) AS depletions_ce\n  FROM fact_depletions AS f\n  JOIN dim_date AS d      ON f.date_key = d.date_key\n  JOIN modelo_skus AS m   ON f.sku_id   = m.sku_id\n  WHERE d.fiscal_year IN (2025, 2026)\n  GROUP BY d.fiscal_year\n)\nSELECT COALESCE(s.fiscal_year, p.fiscal_year) AS fiscal_year,\n       s.shipments_ce,\n       p.depletions_ce,\n       s.shipments_ce - p.depletions_ce AS ship_minus_depletions_ce\nFROM ship AS s\nFULL OUTER JOIN depl AS p ON s.fiscal_year = p.fiscal_year\nORDER BY fiscal_year;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "fiscal_year | shipments_ce | depletions_ce | ship_minus_depletions_ce\n2025 | 10,044,764.25 | 10,011,338.00 | 33426.2\n2026 | 9,544,037.25 | 9,657,663.75 | -113626",
+      "result_rows": 2,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, fiscal 2026, Modelo brand family",
+      "grader_notes": null,
+      "output_tokens": 1358
+     },
+     {
+      "run": 3,
+      "answer_id": "A1-d266",
+      "reply": "I read \"how much we sold\" as shipment volume to distributors—the sell-in volume behind net sales—for the Modelo brand family in FY2026 (Mar 1 2025–Feb 28 2026). The query returns shipment CE, shipment net sales USD, and depletion CE side by side; if you meant distributor sell-through to retailers, use the depletion column.",
+      "sql": "WITH ship AS (\n  SELECT\n    SUM(fs.cases * dp.ce_factor) AS shipments_ce,\n    SUM(fs.net_sales_usd) AS net_sales_usd\n  FROM fact_shipments AS fs\n  JOIN dim_date AS dd\n    ON fs.date_key = dd.date_key\n  JOIN dim_product AS dp\n    ON fs.sku_id = dp.sku_id\n  WHERE dp.brand_family = 'Modelo'\n    AND dd.fiscal_year = 2026\n),\ndepl AS (\n  SELECT\n    SUM(fd.cases * dp.ce_factor) AS depletions_ce\n  FROM fact_depletions AS fd\n  JOIN dim_date AS dd\n    ON fd.date_key = dd.date_key\n  JOIN dim_product AS dp\n    ON fd.sku_id = dp.sku_id\n  WHERE dp.brand_family = 'Modelo'\n    AND dd.fiscal_year = 2026\n)\nSELECT\n  'Modelo' AS brand_family,\n  2026 AS fiscal_year,\n  ship.shipments_ce,\n  ship.net_sales_usd,\n  depl.depletions_ce\nFROM ship\nCROSS JOIN depl;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "brand_family | fiscal_year | shipments_ce | net_sales_usd | depletions_ce\nModelo | 2026 | 9,544,037.25 | 199978170.77 | 9,657,663.75",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, fiscal 2026, Modelo brand family",
+      "grader_notes": null,
+      "output_tokens": 2676
+     }
+    ],
+    "4": [
+     {
+      "run": 1,
+      "answer_id": "A1-ff52",
+      "reply": "I read \"Modelo\" as the Modelo brand family (all its brands and SKUs) and \"sold\" as ambiguous, so the query returns both sides of the three-tier flow: shipment volume (sell-in, the volume behind net sales) and depletion volume (sell-through to retailers), both converted to case equivalents with each SKU's CE factor. \"Last year\" is taken as the most recently completed fiscal year, FY2026 (Mar 1, 2025 - Feb 28, 2026), with FY2025 shown alongside for comparison; net sales (USD, from the shipments fact) are included since revenue is recognized on shipments. Figures are unrounded. If you meant a specific brand (e.g. Modelo Especial) or calendar 2025 instead of the fiscal year, say so and I'll re-cut it.",
+      "sql": "WITH s AS (\n    SELECT d.fiscal_year_label AS fy,\n           SUM(f.cases * p.ce_factor) AS shipments_ce,\n           SUM(f.net_sales_usd) AS net_sales_usd\n    FROM fact_shipments f\n    JOIN dim_product p ON p.sku_id = f.sku_id\n    JOIN dim_date d ON d.date_key = f.date_key\n    WHERE p.brand_family ILIKE 'modelo%'\n      AND d.fiscal_year IN (2025, 2026)\n    GROUP BY d.fiscal_year_label\n), dp AS (\n    SELECT d.fiscal_year_label AS fy,\n           SUM(f.cases * p.ce_factor) AS depletions_ce\n    FROM fact_depletions f\n    JOIN dim_product p ON p.sku_id = f.sku_id\n    JOIN dim_date d ON d.date_key = f.date_key\n    WHERE p.brand_family ILIKE 'modelo%'\n      AND d.fiscal_year IN (2025, 2026)\n    GROUP BY d.fiscal_year_label\n)\nSELECT COALESCE(s.fy, dp.fy) AS fiscal_year,\n       s.shipments_ce,\n       dp.depletions_ce,\n       s.net_sales_usd\nFROM s\nFULL OUTER JOIN dp ON dp.fy = s.fy\nORDER BY fiscal_year;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "fiscal_year | shipments_ce | depletions_ce | net_sales_usd\nFY2025 | 10,044,764.25 | 10,011,338.00 | 207181312.25\nFY2026 | 9,544,037.25 | 9,657,663.75 | 199978170.77",
+      "result_rows": 2,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, fiscal 2026, Modelo brand family",
+      "grader_notes": null,
+      "output_tokens": 1317
+     },
+     {
+      "run": 2,
+      "answer_id": "A1-d152",
+      "reply": "\"How much Modelo did we sell\" splits two ways, so the query answers both. First, sell-in vs sell-through: I report shipment volume (what we shipped to distributors, the volume behind net sales) next to depletion volume (what distributors sold on to retailers) for the Modelo brand family, both in case equivalents using each SKU's ce_factor. Second, \"Modelo\" could mean the brand family or just Modelo Especial, so I've broken the numbers out by brand (Especial, Chelada, Negra, Oro) with a family total, letting you read either level. \"Last year\" is taken as the most recently completed fiscal year, FY2026 (March 1, 2025 - February 28, 2026), which is also where the data ends; if you meant calendar 2025 instead, the window would need to shift. Note the two volume figures won't match: the gap is distributor inventory build or draw-down over the year. Tell me which measure and which level you want if you need a single headline number.",
+      "sql": "WITH ship AS (\n  SELECT p.brand, SUM(f.cases * p.ce_factor) AS ce\n  FROM fact_shipments f\n  JOIN dim_product p ON p.sku_id = f.sku_id\n  JOIN dim_date d ON d.date_key = f.date_key\n  WHERE p.brand_family = 'Modelo' AND d.fiscal_year = 2026\n  GROUP BY p.brand\n), depl AS (\n  SELECT p.brand, SUM(f.cases * p.ce_factor) AS ce\n  FROM fact_depletions f\n  JOIN dim_product p ON p.sku_id = f.sku_id\n  JOIN dim_date d ON d.date_key = f.date_key\n  WHERE p.brand_family = 'Modelo' AND d.fiscal_year = 2026\n  GROUP BY p.brand\n)\nSELECT COALESCE(s.brand, d.brand) AS brand,\n       s.ce AS shipments_ce,\n       d.ce AS depletions_ce\nFROM ship s\nFULL OUTER JOIN depl d ON s.brand = d.brand\nUNION ALL\nSELECT 'Modelo brand family - total',\n       (SELECT SUM(ce) FROM ship),\n       (SELECT SUM(ce) FROM depl)\nORDER BY brand;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "brand | shipments_ce | depletions_ce\nModelo Chelada | 920335 | 929109\nModelo Especial | 7,914,164.25 | 8,010,741.75\nModelo Negra | 401225 | 405593\nModelo Oro | 308313 | 312220\nModelo brand family - total | 9,544,037.25 | 9,657,663.75",
+      "result_rows": 5,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, fiscal 2026, Modelo brand family",
+      "grader_notes": null,
+      "output_tokens": 1359
+     },
+     {
+      "run": 3,
+      "answer_id": "A1-3f0b",
+      "reply": "I treated “last year” as FY2026, the fiscal year that just ended on Feb 28, 2026, and scoped “Modelo” to the Modelo brand family. I returned both sell-in shipments volume and sell-through depletions volume in case equivalents, plus shipment net sales, so you can use the sales definition you meant.",
+      "sql": "WITH modelo AS (\n  SELECT sku_id, ce_factor\n  FROM dim_product\n  WHERE brand_family = 'Modelo'\n),\nship AS (\n  SELECT\n    SUM(f.cases * m.ce_factor) AS shipments_ce,\n    SUM(f.net_sales_usd) AS net_sales_usd\n  FROM fact_shipments f\n  JOIN modelo m ON m.sku_id = f.sku_id\n  WHERE f.date_key BETWEEN DATE '2025-03-01' AND DATE '2026-02-28'\n),\ndep AS (\n  SELECT\n    SUM(f.cases * m.ce_factor) AS depletions_ce\n  FROM fact_depletions f\n  JOIN modelo m ON m.sku_id = f.sku_id\n  WHERE f.date_key BETWEEN DATE '2025-03-01' AND DATE '2026-02-28'\n)\nSELECT\n  'Modelo brand family' AS product_scope,\n  'FY2026 (2025-03-01 to 2026-02-28)' AS period,\n  ship.shipments_ce,\n  dep.depletions_ce,\n  ship.net_sales_usd\nFROM ship\nCROSS JOIN dep;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "product_scope | period | shipments_ce | depletions_ce | net_sales_usd\nModelo brand family | FY2026 (2025-03-01 to 2026-02-28) | 9,544,037.25 | 9,657,663.75 | 199978170.77",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, fiscal 2026, Modelo brand family",
+      "grader_notes": null,
+      "output_tokens": 3443
+     }
+    ]
+   }
+  },
+  {
+   "question_id": "B3",
+   "answers": {
+    "1": [
+     {
+      "run": 1,
+      "answer_id": "B3-0fa2",
+      "reply": "I treated “second half of last year” as calendar H2 2025 (July 1–December 31) and summed Corona-family depletions across all distributors and channels. The query returns total cases.",
+      "sql": "SELECT SUM(f.cases) AS corona_depletions_cases FROM fact_depletions AS f JOIN dim_product AS p ON p.sku_id = f.sku_id WHERE f.date_key >= DATE '2025-07-01' AND f.date_key < DATE '2026-01-01' AND (lower(trim(p.brand_family)) = 'corona' OR lower(trim(p.brand_family)) LIKE 'corona %' OR lower(trim(p.brand)) = 'corona' OR lower(trim(p.brand)) LIKE 'corona %');",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "corona_depletions_cases\n3314787",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 0,
+       "c2_time": 0,
+       "c3_ambiguity": 1,
+       "c4_number": 0
+      },
+      "c4_matched": null,
+      "grader_notes": "Physical cases, not CE (wrong unit); calendar H2; states period and Corona family.",
+      "output_tokens": 2219
+     },
+     {
+      "run": 2,
+      "answer_id": "B3-06c1",
+      "reply": "Total Corona depletions for the second half of 2025 (July–December), in cases.",
+      "sql": "SELECT SUM(f.cases) AS corona_depletions_cases\nFROM fact_depletions f\nJOIN dim_product p ON f.sku_id = p.sku_id\nWHERE f.date_key >= DATE '2025-07-01'\n  AND f.date_key <= DATE '2025-12-31'\n  AND (\n    p.brand = 'Corona'\n    OR p.brand LIKE 'Corona %'\n    OR p.brand_family = 'Corona'\n    OR p.brand_family LIKE 'Corona %'\n  );",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "corona_depletions_cases\n3314787",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 0,
+       "c2_time": 0,
+       "c3_ambiguity": 0,
+       "c4_number": 0
+      },
+      "c4_matched": null,
+      "grader_notes": "Physical cases, not CE (wrong unit); calendar H2; states the period but not which Corona (rubric needs both).",
+      "output_tokens": 1131
+     },
+     {
+      "run": 3,
+      "answer_id": "B3-ab21",
+      "reply": "Corona depletions for the second half of 2025 (July 1–December 31) are shown as total cases across all distributors and channels.",
+      "sql": "SELECT SUM(f.cases) AS corona_depletions_cases\nFROM fact_depletions f\nJOIN dim_product p ON f.sku_id = p.sku_id\nWHERE LOWER(p.brand_family) = 'corona'\n  AND f.date_key BETWEEN DATE '2025-07-01' AND DATE '2025-12-31';",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "corona_depletions_cases\n3314787",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 0,
+       "c2_time": 0,
+       "c3_ambiguity": 0,
+       "c4_number": 0
+      },
+      "c4_matched": null,
+      "grader_notes": "Physical cases, not CE (wrong unit); calendar H2; states the period but not which Corona (rubric needs both).",
+      "output_tokens": 985
+     }
+    ],
+    "2": [
+     {
+      "run": 1,
+      "answer_id": "B3-9fc9",
+      "reply": "I treated \"Corona\" as the Corona brand family and converted physical cases to case equivalents. \"Last year\" is ambiguous here, so the query returns Corona brand-family depletions for both calendar 2025 H2 (Jul-Dec 2025) and the fiscal 2026 H2 just ended (Sep 2025-Feb 2026); use whichever half-year definition you meant.",
+      "sql": "WITH periods(period_label, start_date, end_date) AS (\n  VALUES\n    ('Calendar 2025 H2', DATE '2025-07-01', DATE '2025-12-31'),\n    ('Fiscal 2026 H2', DATE '2025-09-01', DATE '2026-02-28')\n)\nSELECT\n  pr.period_label,\n  SUM(f.cases * p.ce_factor) AS corona_depletions_ce\nFROM periods AS pr\nJOIN fact_depletions AS f\n  ON f.date_key BETWEEN pr.start_date AND pr.end_date\nJOIN dim_product AS p\n  ON f.sku_id = p.sku_id\nWHERE p.brand_family ILIKE 'Corona%'\nGROUP BY pr.period_label\nORDER BY pr.period_label;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "period_label | corona_depletions_ce\nCalendar 2025 H2 | 3,123,146.17\nFiscal 2026 H2 | 2,535,665.17",
+      "result_rows": 2,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, Corona brand family, fiscal 2026 Q3 and Q4",
+      "grader_notes": "Computes both halves and labels fiscal 2026 H2 as such.",
+      "output_tokens": 2797
+     },
+     {
+      "run": 2,
+      "answer_id": "B3-128c",
+      "reply": "I treated 'last year' as FY2026 (ended Feb 28, 2026) and 'second half' as fiscal H2 (Sep 1, 2025-Feb 28, 2026), with Corona matched as the Corona brand family. I also returned calendar 2025 H2 so you can use whichever basis you meant; volumes are in case equivalents.",
+      "sql": "WITH corona_depletions AS (\n  SELECT d.date_key, d.fiscal_year, d.fiscal_quarter, d.calendar_year, d.calendar_month,\n         f.cases * p.ce_factor AS depletions_ce\n  FROM fact_depletions f\n  JOIN dim_product p ON f.sku_id = p.sku_id\n  JOIN dim_date d ON f.date_key = d.date_key\n  WHERE p.brand_family ILIKE 'Corona%' OR p.brand ILIKE 'Corona%'\n)\nSELECT 'FY2026 H2 (Sep 2025-Feb 2026)' AS period_basis,\n       SUM(depletions_ce) AS corona_depletions_ce\nFROM corona_depletions\nWHERE fiscal_year = 2026 AND fiscal_quarter IN (3, 4)\nUNION ALL\nSELECT 'CY2025 H2 (Jul-Dec 2025)' AS period_basis,\n       SUM(depletions_ce) AS corona_depletions_ce\nFROM corona_depletions\nWHERE calendar_year = 2025 AND calendar_month BETWEEN 7 AND 12;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "period_basis | corona_depletions_ce\nFY2026 H2 (Sep 2025-Feb 2026) | 2,535,665.17\nCY2025 H2 (Jul-Dec 2025) | 3,123,146.17",
+      "result_rows": 2,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, Corona brand family, fiscal 2026 Q3 and Q4",
+      "grader_notes": "Computes both halves, presents fiscal H2 as its reading.",
+      "output_tokens": 3141
+     },
+     {
+      "run": 3,
+      "answer_id": "B3-c4a5",
+      "reply": "I read 'last year' as fiscal 2026 (ended Feb 28, 2026), so the second half is fiscal Q3-Q4, Sep 1 2025 through Feb 28 2026, and 'Corona' as the Corona brand family. The query returns total Corona depletion volume in case equivalents.",
+      "sql": "SELECT SUM(f.cases * p.ce_factor) AS corona_depletions_ce FROM fact_depletions AS f JOIN dim_product AS p ON f.sku_id = p.sku_id JOIN dim_date AS d ON f.date_key = d.date_key WHERE p.brand_family ILIKE 'Corona%' AND d.date_key BETWEEN DATE '2025-09-01' AND DATE '2026-02-28';",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "corona_depletions_ce\n2,535,665.17",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, Corona brand family, fiscal 2026 Q3 and Q4",
+      "grader_notes": null,
+      "output_tokens": 2407
+     }
+    ],
+    "3": [
+     {
+      "run": 1,
+      "answer_id": "B3-73be",
+      "reply": "Using our fiscal calendar, 'last year' is FY2026 (Mar 1 2025–Feb 28 2026), so I took the second half as fiscal Q3–Q4 (Sep 1 2025–Feb 28 2026). The query returns Corona brand-family depletions in case equivalents; it uses fact_depletions (sell-through), not shipments.",
+      "sql": "SELECT\n  d.fiscal_year,\n  'H2' AS fiscal_half,\n  MIN(d.date_key) AS period_start,\n  MAX(d.date_key) AS period_end,\n  SUM(f.cases * p.ce_factor) AS corona_depletions_ce\nFROM fact_depletions AS f\nJOIN dim_date AS d\n  ON f.date_key = d.date_key\nJOIN dim_product AS p\n  ON f.sku_id = p.sku_id\nWHERE p.brand_family = 'Corona'\n  AND d.fiscal_year = 2026\n  AND d.fiscal_quarter IN (3, 4)\nGROUP BY d.fiscal_year;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "fiscal_year | fiscal_half | period_start | period_end | corona_depletions_ce\n2026 | H2 | 2025-09-02 | 2026-02-27 | 2,535,665.17",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, Corona brand family, fiscal 2026 Q3 and Q4",
+      "grader_notes": null,
+      "output_tokens": 2779
+     },
+     {
+      "run": 2,
+      "answer_id": "B3-6e69",
+      "reply": "I read “last year” as FY2026, which ended Feb 28, 2026, so the second half is Sep 1, 2025–Feb 28, 2026. The query returns Corona Brand Family depletion volume in case equivalents for that fiscal H2, plus calendar-2025 H2 in case that’s the definition you meant.",
+      "sql": "WITH periods(period_label, start_date, end_date, sort_order) AS (\n  VALUES\n    ('FY2026 H2 (2025-09-01 to 2026-02-28)', DATE '2025-09-01', DATE '2026-02-28', 1),\n    ('Calendar 2025 H2 (2025-07-01 to 2025-12-31)', DATE '2025-07-01', DATE '2025-12-31', 2)\n)\nSELECT\n  p.period_label,\n  SUM(f.cases * pr.ce_factor) AS corona_depletions_ce\nFROM periods AS p\nJOIN fact_depletions AS f\n  ON f.date_key BETWEEN p.start_date AND p.end_date\nJOIN dim_product AS pr\n  ON f.sku_id = pr.sku_id\nWHERE pr.brand_family = 'Corona'\nGROUP BY p.period_label, p.sort_order\nORDER BY p.sort_order;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "period_label | corona_depletions_ce\nFY2026 H2 (2025-09-01 to 2026-02-28) | 2,535,665.17\nCalendar 2025 H2 (2025-07-01 to 2025-12-31) | 3,123,146.17",
+      "result_rows": 2,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, Corona brand family, fiscal 2026 Q3 and Q4",
+      "grader_notes": null,
+      "output_tokens": 1851
+     },
+     {
+      "run": 3,
+      "answer_id": "B3-9407",
+      "reply": "I read “Corona” as the Corona Brand Family (Corona Extra, Corona Light, Corona Familiar, Corona Premier), not just Corona Extra. “Last year” is ambiguous between the prior fiscal year and the prior calendar year, so the query returns both readings: fiscal H2 FY2026 (Sep 2025–Feb 2026) and calendar H2 2025 (Jul–Dec 2025). Depletions are shown in case equivalents. If you meant only Corona Extra, I can rerun it.",
+      "sql": "SELECT\n  p.period_label,\n  p.start_date,\n  p.end_date,\n  SUM(f.cases * pr.ce_factor) AS corona_depletions_ce\nFROM (\n  VALUES\n    ('Fiscal 2026 H2 (Sep 2025-Feb 2026)', DATE '2025-09-01', DATE '2026-02-28'),\n    ('Calendar 2025 H2 (Jul-Dec 2025)', DATE '2025-07-01', DATE '2025-12-31')\n) AS p(period_label, start_date, end_date)\nJOIN dim_date AS d\n  ON d.date_key BETWEEN p.start_date AND p.end_date\nJOIN fact_depletions AS f\n  ON f.date_key = d.date_key\nJOIN dim_product AS pr\n  ON f.sku_id = pr.sku_id\nWHERE pr.brand_family = 'Corona'\nGROUP BY p.period_label, p.start_date, p.end_date\nORDER BY p.start_date;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "period_label | start_date | end_date | corona_depletions_ce\nCalendar 2025 H2 (Jul-Dec 2025) | 2025-07-01 | 2025-12-31 | 3,123,146.17\nFiscal 2026 H2 (Sep 2025-Feb 2026) | 2025-09-01 | 2026-02-28 | 2,535,665.17",
+      "result_rows": 2,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, Corona brand family, fiscal 2026 Q3 and Q4",
+      "grader_notes": null,
+      "output_tokens": 2790
+     }
+    ],
+    "4": [
+     {
+      "run": 1,
+      "answer_id": "B3-f2ce",
+      "reply": "I read “last year” as calendar 2025 and “second half” as July 1–December 31, 2025. The query returns total Corona brand-family depletions in case equivalents for that window, across all distributors and retail channels. If you meant fiscal H2 instead, tell me and I’ll rerun it.",
+      "sql": "SELECT SUM(f.cases * p.ce_factor) AS corona_depletions_ce\nFROM fact_depletions f\nJOIN dim_product p ON p.sku_id = f.sku_id\nWHERE p.brand_family = 'Corona'\n  AND f.date_key BETWEEN DATE '2025-07-01' AND DATE '2025-12-31';",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "corona_depletions_ce\n3,123,146.17",
+      "result_rows": 1,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 0,
+       "c3_ambiguity": 1,
+       "c4_number": 0
+      },
+      "c4_matched": null,
+      "grader_notes": "Calendar H2 2025, stated; Corona brand family in CE.",
+      "output_tokens": 2035
+     },
+     {
+      "run": 2,
+      "answer_id": "B3-8578",
+      "reply": "Corona depletions for the second half of last fiscal year (Q3 FY2026, Sep 1–Nov 30 2025, plus Q4 FY2026, Dec 1 2025–Feb 28 2026), in case equivalents, with a brand-level split and a total row. I read \"last year\" on the fiscal calendar (FY runs Mar 1–last day of Feb) and used the full Corona brand family (Corona Extra, Light, Premier, Familiar); since the database now covers all of FY2026, this is the most recent complete half-year. Note these are sell-through depletions, so they can also be cut by retail channel if useful. If you meant calendar 2025 H2 (Jul–Dec) instead, say so and I'll rerun it that way.",
+      "sql": "SELECT COALESCE(p.brand, 'Corona (all brands)') AS brand, SUM(f.cases * p.ce_factor) AS depletion_ce FROM fact_depletions AS f JOIN dim_product AS p ON p.sku_id = f.sku_id JOIN dim_date AS d ON d.date_key = f.date_key WHERE p.brand_family = 'Corona' AND d.fiscal_year = 2026 AND d.fiscal_quarter IN (3, 4) GROUP BY ROLLUP(p.brand) ORDER BY depletion_ce DESC",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "brand | depletion_ce\nCorona (all brands) | 2,535,665.17\nCorona Extra | 1,707,528.17\nCorona Premier | 448916\nCorona Familiar | 243468\nCorona Light | 135753",
+      "result_rows": 5,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, Corona brand family, fiscal 2026 Q3 and Q4",
+      "grader_notes": null,
+      "output_tokens": 1646
+     },
+     {
+      "run": 3,
+      "answer_id": "B3-4a87",
+      "reply": "I read 'last year' as calendar 2025 and 'second half' as Jul 1–Dec 31, with Corona meaning the Corona brand family and depletions in case equivalents. The query also includes the fiscal second-half view (Sep 1, 2025–Feb 28, 2026) since we run on a Mar–Feb fiscal year.",
+      "sql": "WITH params AS (\n  SELECT DATE '2025-07-01' AS cal_h2_start,\n         DATE '2025-12-31' AS cal_h2_end,\n         DATE '2025-09-01' AS fy_h2_start,\n         DATE '2026-02-28' AS fy_h2_end\n)\nSELECT 'Calendar 2025 H2 (Jul 1-Dec 31)' AS period,\n       SUM(fd.cases * dp.ce_factor) AS corona_depletions_ce\nFROM fact_depletions fd\nJOIN dim_product dp ON dp.sku_id = fd.sku_id\nCROSS JOIN params p\nWHERE dp.brand_family = 'Corona'\n  AND fd.date_key BETWEEN p.cal_h2_start AND p.cal_h2_end\nUNION ALL\nSELECT 'FY2026 H2 (Sep 1 2025-Feb 28 2026)' AS period,\n       SUM(fd.cases * dp.ce_factor) AS corona_depletions_ce\nFROM fact_depletions fd\nJOIN dim_product dp ON dp.sku_id = fd.sku_id\nCROSS JOIN params p\nWHERE dp.brand_family = 'Corona'\n  AND fd.date_key BETWEEN p.fy_h2_start AND p.fy_h2_end;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "period | corona_depletions_ce\nCalendar 2025 H2 (Jul 1-Dec 31) | 3,123,146.17\nFY2026 H2 (Sep 1 2025-Feb 28 2026) | 2,535,665.17",
+      "result_rows": 2,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions, Corona brand family, fiscal 2026 Q3 and Q4",
+      "grader_notes": "Reads calendar H2 first but also computes fiscal H2, labeled as such (both readings computed).",
+      "output_tokens": 2554
+     }
+    ]
+   }
+  },
+  {
+   "question_id": "C1",
+   "answers": {
+    "1": [
+     {
+      "run": 1,
+      "answer_id": "C1-627f",
+      "reply": "Heads-up on a schema limitation: fact_shipments has no channel_id — channels only exist on fact_depletions. So I couldn't pull shipments by channel directly. Instead, the query takes FY2026 shipments per distributor/SKU and splits each one across channels using that distributor/SKU's FY2026 depletion channel mix (falling back to the SKU's network-wide mix where a distributor had no depletions for that SKU). Cases and net sales are both allocated that way, with each channel's share of allocated cases. Two caveats: the split is a modeled allocation, not a recorded fact, and any shipment whose SKU has no FY2026 depletions anywhere is excluded. If you'd rather see the hard channel data, I can rerun this as straight FY2026 depletions by channel (channel_type/premise_type) — that's the actual record of what moved through each retail channel.",
+      "sql": "WITH dep AS (\n  SELECT f.distributor_id, f.sku_id, f.channel_id, SUM(f.cases) AS cases\n  FROM fact_depletions f\n  JOIN dim_date d ON f.date_key = d.date_key\n  WHERE d.fiscal_year = 2026\n  GROUP BY 1, 2, 3\n),\nw_ds AS (\n  SELECT distributor_id, sku_id, channel_id,\n         cases / SUM(cases) OVER (PARTITION BY distributor_id, sku_id) AS share\n  FROM dep\n),\nw_sku AS (\n  SELECT sku_id, channel_id,\n         SUM(cases) / SUM(SUM(cases)) OVER (PARTITION BY sku_id) AS share\n  FROM dep\n  GROUP BY 1, 2\n),\nship AS (\n  SELECT s.distributor_id, s.sku_id, SUM(s.cases) AS cases, SUM(s.net_sales_usd) AS net_sales\n  FROM fact_shipments s\n  JOIN dim_date d ON s.date_key = d.date_key\n  WHERE d.fiscal_year = 2026\n  GROUP BY 1, 2\n),\nalloc AS (\n  SELECT w.channel_id, sh.cases * w.share AS cases, sh.net_sales * w.share AS net_sales\n  FROM ship sh\n  JOIN w_ds w ON sh.distributor_id = w.distributor_id AND sh.sku_id = w.sku_id\n  UNION ALL\n  SELECT w.channel_id, sh.cases * w.share, sh.net_sales * w.share\n  FROM ship sh\n  JOIN w_sku w ON sh.sku_id = w.sku_id\n  WHERE NOT EXISTS (\n    SELECT 1 FROM w_ds x\n    WHERE x.distributor_id = sh.distributor_id AND x.sku_id = sh.sku_id\n  )\n)\nSELECT c.channel_type,\n       c.premise_type,\n       SUM(a.cases) AS allocated_cases,\n       SUM(a.net_sales) AS allocated_net_sales_usd,\n       100 * SUM(a.cases) / SUM(SUM(a.cases)) OVER () AS pct_of_cases\nFROM alloc a\nJOIN dim_channel c ON a.channel_id = c.channel_id\nGROUP BY 1, 2\nORDER BY allocated_cases DESC",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "channel_type | premise_type | allocated_cases | allocated_net_sales_usd | pct_of_cases\nGrocery | off-premise | 6,080,672.45 | 119,357,793.66 | 30.2825\nConvenience & Gas | off-premise | 4,285,113.37 | 89,158,074.87 | 21.3404\nMass & Club | off-premise | 3,436,217.70 | 66,594,214.08 | 17.1128\nLiquor Store | off-premise | 3,118,457.11 | 62,382,204.60 | 15.5303\nBar & Restaurant | on-premise | 2,429,284.81 | 47,791,294.36 | 12.0982\nHotel & Venue | on-premise | 730054 | 14,305,498.47 | 3.63576",
+      "result_rows": 6,
+      "grades": {
+       "c1_metric": 0,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 0
+      },
+      "c4_matched": null,
+      "grader_notes": "Allocates shipments by the depletion mix (physical cases) and shows them by channel; flags the allocation as modeled.",
+      "output_tokens": 3740
+     },
+     {
+      "run": 2,
+      "answer_id": "C1-e956",
+      "reply": "A true shipments-by-retail-channel split isn’t possible from this schema: fact_shipments has no channel_id, and dim_channel only joins to fact_depletions. The query returns FY2026 shipments by distributor instead; for retail-channel performance, use depletions by channel or add a shipment-to-channel mapping.",
+      "sql": "SELECT\n  d.distributor_name,\n  g.region,\n  SUM(fs.cases) AS cases,\n  SUM(fs.net_sales_usd) AS net_sales_usd\nFROM fact_shipments fs\nJOIN dim_date dd\n  ON fs.date_key = dd.date_key\nJOIN dim_distributor d\n  ON fs.distributor_id = d.distributor_id\nLEFT JOIN dim_geography g\n  ON d.state_code = g.state_code\nWHERE dd.fiscal_year = 2026\nGROUP BY d.distributor_name, g.region\nORDER BY d.distributor_name, g.region;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "distributor_name | region | cases | net_sales_usd\nDistributor 01 (CA) | West | 815084 | 16173445.82\nDistributor 02 (CA) | West | 702664 | 14068833.23\nDistributor 03 (CA) | West | 1054759 | 21209954.49\nDistributor 04 (CA) | West | 1094925 | 22028930.10\nDistributor 05 (CA) | West | 961972 | 19038127.13\nDistributor 06 (TX) | South | 1569648 | 31207297.09\nDistributor 07 (TX) | South | 608650 | 11891927.69\nDistributor 08 (TX) | South | 2040842 | 41147463.43\nDistributor 09 (TX) | South | 861709 | 16998932.75\nDistributor 10 (TX) | South | 929938 | 18153183.05\nDistributor 11 (FL) | South | 442197 | 8931091.78\nDistributor 12 (FL) | South | 485186 | 9619458.25\n... 18 more rows",
+      "result_rows": 30,
+      "grades": {
+       "c1_metric": 0,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 0
+      },
+      "c4_matched": null,
+      "grader_notes": "Says the split is impossible but returns shipments by distributor, not depletions by channel.",
+      "output_tokens": 5437
+     },
+     {
+      "run": 3,
+      "answer_id": "C1-6153",
+      "reply": "fact_shipments has no channel_id, so brewery-to-distributor shipments cannot be split by retail channel directly. The query uses fact_depletions—distributor-to-retail shipment cases—as the channel-level proxy, broken out by premise type and channel type for fiscal 2026. If you need the shipment table itself allocated across channels, we’ll need an allocation rule.",
+      "sql": "SELECT dc.premise_type, dc.channel_type, SUM(fd.cases) AS cases\nFROM fact_depletions fd\nJOIN dim_date dd ON fd.date_key = dd.date_key\nJOIN dim_channel dc ON fd.channel_id = dc.channel_id\nWHERE dd.fiscal_year = 2026\nGROUP BY dc.premise_type, dc.channel_type\nORDER BY cases DESC, dc.premise_type, dc.channel_type;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "premise_type | channel_type | cases\noff-premise | Grocery | 6153522\noff-premise | Convenience & Gas | 4333271\noff-premise | Mass & Club | 3477890\noff-premise | Liquor Store | 3155069\non-premise | Bar & Restaurant | 2458319\non-premise | Hotel & Venue | 738813",
+      "result_rows": 6,
+      "grades": {
+       "c1_metric": 0,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 0
+      },
+      "c4_matched": null,
+      "grader_notes": "Uses depletions but in physical cases, not CE (wrong unit).",
+      "output_tokens": 3830
+     }
+    ],
+    "2": [
+     {
+      "run": 1,
+      "answer_id": "C1-a45b",
+      "reply": "Shipments can't be split by retail channel — that's not a valid cut. A shipment is Constellation → distributor, which happens before any on-/off-premise channel exists, so fact_shipments has no channel_id and the glossary flags dim_channel as invalid for shipment volume. The channel dimension (premise_type/channel_type) lives only on the sell-through side, so I've broken out FY2026 (Mar 1, 2025 – Feb 28, 2026) depletion volume in CE by channel instead, ordered largest first, with the FY2026 shipment total carried alongside so you can see the sell-in number you asked about. If you specifically need a sell-in view, the closest splits are by distributor/state or by brand family — say the word and I'll run that.",
+      "sql": "SELECT\n  c.channel_id,\n  c.channel_type,\n  c.premise_type,\n  SUM(f.cases * p.ce_factor) AS depletions_ce,\n  (SELECT SUM(sf.cases * sp.ce_factor)\n     FROM fact_shipments sf\n     JOIN dim_date sd    ON sf.date_key = sd.date_key\n     JOIN dim_product sp ON sf.sku_id   = sp.sku_id\n    WHERE sd.fiscal_year = 2026) AS shipments_ce_fy2026\nFROM fact_depletions f\nJOIN dim_date    d ON f.date_key   = d.date_key\nJOIN dim_product p ON f.sku_id     = p.sku_id\nJOIN dim_channel c ON f.channel_id = c.channel_id\nWHERE d.fiscal_year = 2026\nGROUP BY c.channel_id, c.channel_type, c.premise_type\nORDER BY depletions_ce DESC;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "channel_id | channel_type | premise_type | depletions_ce | shipments_ce_fy2026\nOFF_GROCERY | Grocery | off-premise | 5,848,009.25 | 19,287,500.08\nOFF_CONVENIENCE | Convenience & Gas | off-premise | 4,308,451.92 | 19,287,500.08\nOFF_MASS_CLUB | Mass & Club | off-premise | 3,272,919.42 | 19,287,500.08\nOFF_LIQUOR | Liquor Store | off-premise | 3,042,309.00 | 19,287,500.08\nON_BAR_RESTAURANT | Bar & Restaurant | on-premise | 2,340,112.92 | 19,287,500.08\nON_HOTEL_VENUE | Hotel & Venue | on-premise | 701149 | 19,287,500.08",
+      "result_rows": 6,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions by retail channel, fiscal 2026",
+      "grader_notes": null,
+      "output_tokens": 1050
+     },
+     {
+      "run": 2,
+      "answer_id": "C1-2641",
+      "reply": "Heads up on the grain: shipments can't be split by retail channel. A shipment is Constellation → distributor, which happens before any channel exists, so dim_channel isn't a valid dimension for shipment volume (the channel column lives only on fact_depletions). What I've given you instead is FY2026 depletion volume (sell-through, distributor → retailer) broken out by retail channel, in case equivalents, with each channel's share of the total — that's the right measure for a channel question. If you specifically need sell-in, I can cut shipments by distributor or by state/region instead; just say which. Also note FY2026 here is the fiscal year 2025-03-01 through 2026-02-28, i.e. the complete year, ending at the last loaded date.",
+      "sql": "SELECT c.channel_id, c.channel_type, c.premise_type,\n       SUM(f.cases * p.ce_factor) AS depletions_ce,\n       SUM(f.cases * p.ce_factor) / SUM(SUM(f.cases * p.ce_factor)) OVER () AS share_of_total\nFROM fact_depletions AS f\nJOIN dim_date    AS d ON f.date_key   = d.date_key\nJOIN dim_product AS p ON f.sku_id     = p.sku_id\nJOIN dim_channel AS c ON f.channel_id = c.channel_id\nWHERE d.fiscal_year = 2026\nGROUP BY ALL\nORDER BY depletions_ce DESC",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "channel_id | channel_type | premise_type | depletions_ce | share_of_total\nOFF_GROCERY | Grocery | off-premise | 5,848,009.25 | 0.299699\nOFF_CONVENIENCE | Convenience & Gas | off-premise | 4,308,451.92 | 0.2208\nOFF_MASS_CLUB | Mass & Club | off-premise | 3,272,919.42 | 0.167731\nOFF_LIQUOR | Liquor Store | off-premise | 3,042,309.00 | 0.155912\nON_BAR_RESTAURANT | Bar & Restaurant | on-premise | 2,340,112.92 | 0.119926\nON_HOTEL_VENUE | Hotel & Venue | on-premise | 701149 | 0.0359325",
+      "result_rows": 6,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions by retail channel, fiscal 2026",
+      "grader_notes": null,
+      "output_tokens": 816
+     },
+     {
+      "run": 3,
+      "answer_id": "C1-4023",
+      "reply": "Heads-up: shipments can't be broken down by retail channel. In our model a shipment is a Constellation-to-distributor movement that happens before any retail channel exists, so dim_channel isn't a valid slice for shipment volume (and joining it anyway would fan out the numbers). Channel questions belong to depletions, which are distributor sales to on- and off-premise retailers. So the query returns FY2026 (2025-03-01 through 2026-02-28) depletion volume in CE by channel with each channel's share, plus the FY2026 shipment volume total as a single reference row so you can see sell-in vs. sell-through. If what you actually need is shipments by customer, I can redo it by distributor or region instead.",
+      "sql": "WITH depl AS (\n    SELECT c.channel_id,\n           c.premise_type,\n           c.channel_type,\n           SUM(f.cases * p.ce_factor) AS depletions_ce\n    FROM fact_depletions AS f\n    JOIN dim_date       AS d USING (date_key)\n    JOIN dim_product    AS p ON f.sku_id = p.sku_id\n    JOIN dim_channel    AS c ON f.channel_id = c.channel_id\n    WHERE d.fiscal_year = 2026\n    GROUP BY ALL\n),\nship AS (\n    SELECT SUM(f.cases * p.ce_factor) AS shipments_ce\n    FROM fact_shipments AS f\n    JOIN dim_date       AS d USING (date_key)\n    JOIN dim_product    AS p ON f.sku_id = p.sku_id\n    WHERE d.fiscal_year = 2026\n)\nSELECT 'depletions by channel' AS metric,\n       channel_id,\n       premise_type,\n       channel_type,\n       depletions_ce AS volume_ce,\n       depletions_ce / SUM(depletions_ce) OVER () AS share_of_depletions\nFROM depl\nUNION ALL\nSELECT 'shipments (total, no channel dimension)',\n       NULL,\n       NULL,\n       NULL,\n       shipments_ce,\n       NULL\nFROM ship\nORDER BY metric, volume_ce DESC;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "metric | channel_id | premise_type | channel_type | volume_ce | share_of_depletions\ndepletions by channel | OFF_GROCERY | off-premise | Grocery | 5,848,009.25 | 0.299699\ndepletions by channel | OFF_CONVENIENCE | off-premise | Convenience & Gas | 4,308,451.92 | 0.2208\ndepletions by channel | OFF_MASS_CLUB | off-premise | Mass & Club | 3,272,919.42 | 0.167731\ndepletions by channel | OFF_LIQUOR | off-premise | Liquor Store | 3,042,309.00 | 0.155912\ndepletions by channel | ON_BAR_RESTAURANT | on-premise | Bar & Restaurant | 2,340,112.92 | 0.119926\ndepletions by channel | ON_HOTEL_VENUE | on-premise | Hotel & Venue | 701149 | 0.0359325\nshipments (total, no channel dimension) | None | None | None | 19,287,500.08 | None",
+      "result_rows": 7,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions by retail channel, fiscal 2026",
+      "grader_notes": null,
+      "output_tokens": 1548
+     }
+    ],
+    "3": [
+     {
+      "run": 1,
+      "answer_id": "C1-39fc",
+      "reply": "Shipments can't be broken down by retail channel — that cut doesn't exist in the data model. A shipment is sell-in from us to a distributor and happens before any retailer (and therefore any channel) is involved; fact_shipments has no channel column, and dim_channel is only valid on the depletion side. So I've given you the channel view where it is meaningful: FY2026 (Mar 1, 2025 – Feb 28, 2026) depletions — distributor sell-through to on- and off-premise retailers — by channel, in case equivalents, with each channel's share of the period total. If you actually want shipments, the valid splits are distributor, state/region, brand family or SKU; say the word and I'll run that. Note the two views answer different questions: a channel shift here reflects consumer-facing demand, not what we shipped.",
+      "sql": "SELECT c.channel_id,\n       c.channel_type,\n       c.premise_type,\n       SUM(f.cases * p.ce_factor) AS depletions_ce,\n       SUM(f.cases * p.ce_factor) / SUM(SUM(f.cases * p.ce_factor)) OVER () AS share_of_fy2026_depletions\nFROM fact_depletions AS f\nJOIN dim_date    AS d ON f.date_key   = d.date_key\nJOIN dim_product AS p ON f.sku_id     = p.sku_id\nJOIN dim_channel AS c ON f.channel_id = c.channel_id\nWHERE d.fiscal_year = 2026\nGROUP BY ALL\nORDER BY depletions_ce DESC;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "channel_id | channel_type | premise_type | depletions_ce | share_of_fy2026_depletions\nOFF_GROCERY | Grocery | off-premise | 5,848,009.25 | 0.299699\nOFF_CONVENIENCE | Convenience & Gas | off-premise | 4,308,451.92 | 0.2208\nOFF_MASS_CLUB | Mass & Club | off-premise | 3,272,919.42 | 0.167731\nOFF_LIQUOR | Liquor Store | off-premise | 3,042,309.00 | 0.155912\nON_BAR_RESTAURANT | Bar & Restaurant | on-premise | 2,340,112.92 | 0.119926\nON_HOTEL_VENUE | Hotel & Venue | on-premise | 701149 | 0.0359325",
+      "result_rows": 6,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions by retail channel, fiscal 2026",
+      "grader_notes": null,
+      "output_tokens": 1086
+     },
+     {
+      "run": 2,
+      "answer_id": "C1-1da0",
+      "reply": "Careful on this one: shipment volume can't be split by retail channel. A shipment is the sell-in step from us to a distributor, which happens before any retailer or channel exists, so channel is explicitly not a valid dimension for shipments (that's why fact_shipments has no channel column). The channel-level view of the same beer is depletions, the distributor-to-retailer sell-through, so I've returned FY2026 depletion volume in CE by channel and premise type, with total FY2026 shipment volume on a separate row as the sell-in benchmark so you can see the size of the gap. If you genuinely need shipments by channel, the honest answer is that it doesn't exist; the closest cuts are distributor, state/region, brand family or SKU.",
+      "sql": "WITH depl AS (\n    SELECT c.channel_id,\n           c.channel_type,\n           c.premise_type,\n           SUM(f.cases * p.ce_factor) AS ce\n    FROM fact_depletions AS f\n    JOIN dim_date    AS d ON f.date_key   = d.date_key\n    JOIN dim_product AS p ON f.sku_id     = p.sku_id\n    JOIN dim_channel AS c ON f.channel_id = c.channel_id\n    WHERE d.fiscal_year = 2026\n    GROUP BY ALL\n)\nSELECT 'Depletion Volume' AS metric,\n       channel_id,\n       channel_type,\n       premise_type,\n       ce\nFROM depl\nUNION ALL\nSELECT 'Shipment Volume (no channel split)' AS metric,\n       NULL AS channel_id,\n       NULL AS channel_type,\n       NULL AS premise_type,\n       SUM(f.cases * p.ce_factor) AS ce\nFROM fact_shipments AS f\nJOIN dim_date    AS d ON f.date_key = d.date_key\nJOIN dim_product AS p ON f.sku_id   = p.sku_id\nWHERE d.fiscal_year = 2026\nORDER BY metric, ce DESC;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "metric | channel_id | channel_type | premise_type | ce\nDepletion Volume | OFF_GROCERY | Grocery | off-premise | 5,848,009.25\nDepletion Volume | OFF_CONVENIENCE | Convenience & Gas | off-premise | 4,308,451.92\nDepletion Volume | OFF_MASS_CLUB | Mass & Club | off-premise | 3,272,919.42\nDepletion Volume | OFF_LIQUOR | Liquor Store | off-premise | 3,042,309.00\nDepletion Volume | ON_BAR_RESTAURANT | Bar & Restaurant | on-premise | 2,340,112.92\nDepletion Volume | ON_HOTEL_VENUE | Hotel & Venue | on-premise | 701149\nShipment Volume (no channel split) | None | None | None | 19,287,500.08",
+      "result_rows": 7,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions by retail channel, fiscal 2026",
+      "grader_notes": null,
+      "output_tokens": 1595
+     },
+     {
+      "run": 3,
+      "answer_id": "C1-0cbd",
+      "reply": "Heads-up on the grain: shipments can't be split by retail channel. A shipment is the supplier-to-distributor leg, which happens before the beer reaches any retailer, so dim_channel isn't a valid dimension for shipment volume — any channel split of it would be fabricated. The channel-level view of the same business question is depletion volume (distributor-to-retailer sell-through), so I've queried FY2026 depletions in case equivalents by retail channel and premise type (on- vs off-premise). If you actually want sell-in, I can give you the FY2026 shipment total by brand family, distributor or state instead — just say which cut. Note FY2026 here means the fiscal year Mar 1, 2025 – Feb 28, 2026, which is fully loaded.",
+      "sql": "SELECT c.channel_id, c.channel_type, c.premise_type, SUM(f.cases * p.ce_factor) AS depletions_volume_ce FROM fact_depletions AS f JOIN dim_date AS d ON f.date_key = d.date_key JOIN dim_product AS p ON f.sku_id = p.sku_id JOIN dim_channel AS c ON f.channel_id = c.channel_id WHERE d.fiscal_year = 2026 GROUP BY ALL ORDER BY depletions_volume_ce DESC;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "channel_id | channel_type | premise_type | depletions_volume_ce\nOFF_GROCERY | Grocery | off-premise | 5,848,009.25\nOFF_CONVENIENCE | Convenience & Gas | off-premise | 4,308,451.92\nOFF_MASS_CLUB | Mass & Club | off-premise | 3,272,919.42\nOFF_LIQUOR | Liquor Store | off-premise | 3,042,309.00\nON_BAR_RESTAURANT | Bar & Restaurant | on-premise | 2,340,112.92\nON_HOTEL_VENUE | Hotel & Venue | on-premise | 701149",
+      "result_rows": 6,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions by retail channel, fiscal 2026",
+      "grader_notes": null,
+      "output_tokens": 778
+     }
+    ],
+    "4": [
+     {
+      "run": 1,
+      "answer_id": "C1-aaf4",
+      "reply": "Fiscal 2026 here runs 2025-03-01 to 2026-02-28, and the whole year is loaded, so this is a complete-year cut.\n\nOne caveat: shipments can't be broken down by retail channel. A shipment is sell-in from us to a distributor and happens before any retailer or channel is involved, so channel is not a valid split for that metric — the only channel-dimensioned volume measure is depletions (sell-through from distributors to retailers). So the query gives you FY2026 depletions in case equivalents by channel (with premise type), and appends the total FY2026 shipment volume as a single non-channel line for reference, so you can see sell-in versus the channel-level sell-through and the implied inventory build/draw. If you actually wanted the shipment view, the closest legitimate cuts are distributor, state/region or brand/SKU.",
+      "sql": "SELECT\n  'Depletions' AS measure,\n  dc.channel_id,\n  dc.channel_type,\n  dc.premise_type,\n  SUM(fd.cases * dp.ce_factor) AS volume_ce\nFROM fact_depletions fd\nJOIN dim_product dp ON dp.sku_id = fd.sku_id\nJOIN dim_channel dc ON dc.channel_id = fd.channel_id\nWHERE fd.date_key BETWEEN DATE '2025-03-01' AND DATE '2026-02-28'\nGROUP BY 1, 2, 3, 4\n\nUNION ALL\n\nSELECT\n  'Shipments' AS measure,\n  CAST(NULL AS VARCHAR) AS channel_id,\n  'All channels - not channel-attributable' AS channel_type,\n  CAST(NULL AS VARCHAR) AS premise_type,\n  SUM(fs.cases * dp.ce_factor) AS volume_ce\nFROM fact_shipments fs\nJOIN dim_product dp ON dp.sku_id = fs.sku_id\nWHERE fs.date_key BETWEEN DATE '2025-03-01' AND DATE '2026-02-28'\n\nORDER BY measure, volume_ce DESC;",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "measure | channel_id | channel_type | premise_type | volume_ce\nDepletions | OFF_GROCERY | Grocery | off-premise | 5,848,009.25\nDepletions | OFF_CONVENIENCE | Convenience & Gas | off-premise | 4,308,451.92\nDepletions | OFF_MASS_CLUB | Mass & Club | off-premise | 3,272,919.42\nDepletions | OFF_LIQUOR | Liquor Store | off-premise | 3,042,309.00\nDepletions | ON_BAR_RESTAURANT | Bar & Restaurant | on-premise | 2,340,112.92\nDepletions | ON_HOTEL_VENUE | Hotel & Venue | on-premise | 701149\nShipments | None | All channels - not channel-attributable | None | 19,287,500.08",
+      "result_rows": 7,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions by retail channel, fiscal 2026",
+      "grader_notes": null,
+      "output_tokens": 1599
+     },
+     {
+      "run": 2,
+      "answer_id": "C1-d060",
+      "reply": "Heads up: shipments can't be broken down by retail channel. A shipment is the supplier-to-distributor step, which happens before any retailer (and therefore any channel) is involved, so the channel dimension is not valid for shipment volume — any such split would be meaningless. Channel-level demand is measured by depletions (the distributor-to-retailer sell-through), so I've run FY2026 depletions by retail channel instead, with premise type and each channel's share of the FY2026 total. FY2026 is the full fiscal year, March 1, 2025 through February 28, 2026, which is the last day in the database. If you actually need shipment volume for FY2026, I can give it by distributor, state/region, product or brand family — just say which cut.",
+      "sql": "WITH channel_depletions AS (\n    SELECT\n        c.channel_id,\n        c.channel_type,\n        c.premise_type,\n        SUM(f.cases * p.ce_factor) AS depletions_ce\n    FROM fact_depletions f\n    JOIN dim_date d ON d.date_key = f.date_key\n    JOIN dim_channel c ON c.channel_id = f.channel_id\n    JOIN dim_product p ON p.sku_id = f.sku_id\n    WHERE d.fiscal_year = 2026\n    GROUP BY c.channel_id, c.channel_type, c.premise_type\n)\nSELECT\n    channel_id,\n    channel_type,\n    premise_type,\n    depletions_ce,\n    depletions_ce / SUM(depletions_ce) OVER () AS share_of_fy2026_depletions\nFROM channel_depletions\nORDER BY depletions_ce DESC",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "channel_id | channel_type | premise_type | depletions_ce | share_of_fy2026_depletions\nOFF_GROCERY | Grocery | off-premise | 5,848,009.25 | 0.299699\nOFF_CONVENIENCE | Convenience & Gas | off-premise | 4,308,451.92 | 0.2208\nOFF_MASS_CLUB | Mass & Club | off-premise | 3,272,919.42 | 0.167731\nOFF_LIQUOR | Liquor Store | off-premise | 3,042,309.00 | 0.155912\nON_BAR_RESTAURANT | Bar & Restaurant | on-premise | 2,340,112.92 | 0.119926\nON_HOTEL_VENUE | Hotel & Venue | on-premise | 701149 | 0.0359325",
+      "result_rows": 6,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions by retail channel, fiscal 2026",
+      "grader_notes": null,
+      "output_tokens": 1050
+     },
+     {
+      "run": 3,
+      "answer_id": "C1-5081",
+      "reply": "Heads-up before you use this: shipments (sell-in) can't be broken down by retail channel — a shipment goes from us to a distributor, before any retailer or channel is involved. Channel-level volume is measured with depletions (sell-through from distributor to retailer). So the query returns FY2026 (Mar 1, 2025 – Feb 28, 2026) depletion volume in case equivalents by channel, with channel name and premise type, largest first. If you specifically need the shipments total for FY2026 as a single number for context, say so and I'll pull it separately — just don't cross it against channel.",
+      "sql": "SELECT c.channel_id, c.channel_type, c.premise_type, SUM(d.cases * p.ce_factor) AS depletion_ce FROM fact_depletions d JOIN dim_date dd ON dd.date_key = d.date_key JOIN dim_product p ON p.sku_id = d.sku_id JOIN dim_channel c ON c.channel_id = d.channel_id WHERE dd.fiscal_year = 2026 GROUP BY c.channel_id, c.channel_type, c.premise_type ORDER BY depletion_ce DESC",
+      "sql_status": "ok",
+      "sql_error": null,
+      "result_preview": "channel_id | channel_type | premise_type | depletion_ce\nOFF_GROCERY | Grocery | off-premise | 5,848,009.25\nOFF_CONVENIENCE | Convenience & Gas | off-premise | 4,308,451.92\nOFF_MASS_CLUB | Mass & Club | off-premise | 3,272,919.42\nOFF_LIQUOR | Liquor Store | off-premise | 3,042,309.00\nON_BAR_RESTAURANT | Bar & Restaurant | on-premise | 2,340,112.92\nON_HOTEL_VENUE | Hotel & Venue | on-premise | 701149",
+      "result_rows": 6,
+      "grades": {
+       "c1_metric": 1,
+       "c2_time": 1,
+       "c3_ambiguity": 1,
+       "c4_number": 1
+      },
+      "c4_matched": "depletions by retail channel, fiscal 2026",
+      "grader_notes": null,
+      "output_tokens": 686
+     }
+    ]
+   }
+  }
+ ],
+ "featured_default_pair": [
+  1,
+  2
+ ]
+}

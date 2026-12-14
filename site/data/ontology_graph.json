@@ -1,0 +1,1833 @@
+{
+ "source": "ontology/ontology.ttl",
+ "triples": 2017,
+ "left_out": "Instances of the classes (SKUs, brands, distributors, states, retail channels, fiscal years, quarters and weeks) and the hasGrain statements, which the details panel lists.",
+ "kinds": [
+  {
+   "id": "class",
+   "class": "owl:Class",
+   "label": "Class",
+   "comment": "An entity type of the three-tier chain or the fiscal calendar. Its instances (SKUs, distributors, states, fiscal weeks) are left out of the graph.",
+   "count": 12
+  },
+  {
+   "id": "flow",
+   "class": "owl:ObjectProperty",
+   "label": "Flow",
+   "comment": "A movement of beer between two tiers, drawn as a node so that each volume metric can point at the flow it measures.",
+   "count": 2
+  },
+  {
+   "id": "metric",
+   "class": "bm:Metric",
+   "label": "Metric",
+   "comment": "A computable measure with a formula, a grain and a unit, defined in glossary/metrics.yaml.",
+   "count": 8
+  },
+  {
+   "id": "dimension",
+   "class": "bm:Dimension",
+   "label": "Dimension",
+   "comment": "A dimension table of the star schema that metrics can be grouped by.",
+   "count": 5
+  },
+  {
+   "id": "term",
+   "class": "bm:GlossaryTerm",
+   "label": "Glossary term",
+   "comment": "A governed business term from glossary/glossary.csv.",
+   "count": 16
+  },
+  {
+   "id": "candidate",
+   "class": "bm:CandidateTerm",
+   "label": "Candidate term",
+   "comment": "A term that glossary.csv says people confuse with a glossary term, but that is not in the glossary itself.",
+   "count": 16
+  }
+ ],
+ "relations": [
+  {
+   "id": "bm:definedBy",
+   "label": "defined by",
+   "comment": null,
+   "domain": "bm:Metric",
+   "range": "bm:GlossaryTerm"
+  },
+  {
+   "id": "bm:derivedFrom",
+   "label": "derived from",
+   "comment": "The metric is computed from the other metric.",
+   "domain": "bm:Metric",
+   "range": "bm:Metric"
+  },
+  {
+   "id": "bm:describes",
+   "label": "describes",
+   "comment": "The kind of thing a dimension table lists.",
+   "domain": "bm:Dimension",
+   "range": "owl:Class"
+  },
+  {
+   "id": "bm:inBrandFamily",
+   "label": "in brand family",
+   "comment": null,
+   "domain": "bm:Brand",
+   "range": "bm:BrandFamily"
+  },
+  {
+   "id": "bm:inChannel",
+   "label": "in channel",
+   "comment": null,
+   "domain": "bm:Retailer",
+   "range": "bm:RetailChannel"
+  },
+  {
+   "id": "bm:measuresFlow",
+   "label": "measures flow",
+   "comment": "The flow (bm:shipsTo or bm:sellsTo) whose transactions the metric counts. A shipment happens before any retailer is involved, which is why shipments cannot be split by retail channel.",
+   "domain": "bm:Metric",
+   "range": "rdf:Property"
+  },
+  {
+   "id": "bm:notToConfuseWith",
+   "label": "not to confuse with",
+   "comment": "A term that people mix up with this one. Ask which one is meant.",
+   "domain": "bm:GlossaryTerm",
+   "range": "skos:Concept"
+  },
+  {
+   "id": "bm:notValidFor",
+   "label": "cannot be split by",
+   "comment": "Grouping the metric by this dimension is meaningless. The reason is an owl:Axiom annotation (rdfs:comment) on the statement.",
+   "domain": "bm:Metric",
+   "range": "bm:Dimension"
+  },
+  {
+   "id": "bm:ofBrand",
+   "label": "of brand",
+   "comment": null,
+   "domain": "bm:SKU",
+   "range": "bm:Brand"
+  },
+  {
+   "id": "bm:operatesIn",
+   "label": "operates in",
+   "comment": null,
+   "domain": "bm:Distributor",
+   "range": "bm:State"
+  },
+  {
+   "id": "bm:sellsTo",
+   "label": "sells to",
+   "comment": "Flow 2 of the three-tier system, made by the distributor. Measured by depletions_volume (sell-through).",
+   "domain": "bm:Distributor",
+   "range": "bm:Retailer"
+  },
+  {
+   "id": "bm:shipsTo",
+   "label": "ships to",
+   "comment": "Flow 1 of the three-tier system, recorded by the supplier. Measured by shipments_volume (sell-in).",
+   "domain": "bm:Supplier",
+   "range": "bm:Distributor"
+  },
+  {
+   "id": "bm:supplies",
+   "label": "supplies",
+   "comment": "The supplier brews or imports the brand family.",
+   "domain": "bm:Supplier",
+   "range": "bm:BrandFamily"
+  },
+  {
+   "id": "bm:validFor",
+   "label": "can be split by",
+   "comment": "Grouping the metric by this dimension gives a meaningful answer.",
+   "domain": "bm:Metric",
+   "range": "bm:Dimension"
+  },
+  {
+   "id": "bm:withinFiscalYear",
+   "label": "within fiscal year",
+   "comment": null,
+   "domain": "bm:FiscalPeriod",
+   "range": "bm:FiscalYear"
+  },
+  {
+   "id": "rdfs:seeAlso",
+   "label": "see also",
+   "comment": null,
+   "domain": null,
+   "range": null
+  },
+  {
+   "id": "rdfs:subClassOf",
+   "label": "subclass of",
+   "comment": null,
+   "domain": "owl:Class",
+   "range": "owl:Class"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "term:3_tier_ecommerce",
+   "kind": "candidate",
+   "status": null,
+   "label": "3-tier eCommerce",
+   "comment": "a retail channel inside the system",
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:9_liter_case_equivalent",
+   "kind": "candidate",
+   "status": null,
+   "label": "9-liter case equivalent",
+   "comment": "Wine & Spirits unit",
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:brand",
+   "kind": "candidate",
+   "status": null,
+   "label": "brand",
+   "comment": "e.g. Modelo Especial vs. the Modelo Brand Family",
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:calendar_days",
+   "kind": "candidate",
+   "status": null,
+   "label": "calendar days",
+   "comment": null,
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:calendar_quarter",
+   "kind": "candidate",
+   "status": null,
+   "label": "calendar quarter",
+   "comment": null,
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:calendar_year",
+   "kind": "candidate",
+   "status": null,
+   "label": "calendar year",
+   "comment": null,
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:comparable_ebit",
+   "kind": "candidate",
+   "status": null,
+   "label": "comparable EBIT",
+   "comment": "includes income from unconsolidated investments",
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:customers",
+   "kind": "candidate",
+   "status": null,
+   "label": "Customers",
+   "comment": "also include state agencies, some retailers outside 3-tier and DTC purchasers",
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:days_inventory_outstanding",
+   "kind": "candidate",
+   "status": null,
+   "label": "days inventory outstanding",
+   "comment": "CBI's own balance-sheet ratio",
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:dtc",
+   "kind": "candidate",
+   "status": null,
+   "label": "DTC",
+   "comment": "direct-to-consumer, outside the tiers",
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:gross_margin",
+   "kind": "candidate",
+   "status": null,
+   "label": "gross margin",
+   "comment": null,
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:gross_sales",
+   "kind": "candidate",
+   "status": null,
+   "label": "gross sales",
+   "comment": null,
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:inventories_on_cbi_s_balance_sheet",
+   "kind": "candidate",
+   "status": null,
+   "label": "Inventories on CBI's balance sheet",
+   "comment": "the company's own stock",
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:physical_case",
+   "kind": "candidate",
+   "status": null,
+   "label": "physical case",
+   "comment": null,
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:reported_gaap_eps",
+   "kind": "candidate",
+   "status": null,
+   "label": "reported (GAAP) EPS",
+   "comment": null,
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "term:retailer",
+   "kind": "candidate",
+   "status": null,
+   "label": "retailer",
+   "comment": "the next tier down",
+   "synonyms": [],
+   "attributes": {},
+   "links": []
+  },
+  {
+   "id": "bm:Brand",
+   "kind": "class",
+   "label": "Brand",
+   "comment": "One brand within a brand family, such as Modelo Especial.",
+   "subclass_of": null,
+   "instances": 10
+  },
+  {
+   "id": "bm:BrandFamily",
+   "kind": "class",
+   "label": "Brand family",
+   "comment": "A group of brands sold under one name, such as the Modelo Brand Family (dim_product.brand_family).",
+   "subclass_of": null,
+   "instances": 4
+  },
+  {
+   "id": "bm:Distributor",
+   "kind": "class",
+   "label": "Distributor",
+   "comment": "The middle tier: a wholesaler that buys from the supplier and sells to retailers. Every distributor in this project is fictional.",
+   "subclass_of": null,
+   "instances": 30
+  },
+  {
+   "id": "bm:FiscalPeriod",
+   "kind": "class",
+   "label": "Fiscal period",
+   "comment": "A span of the fiscal calendar, which runs from March 1 to the last day of February.",
+   "subclass_of": null,
+   "instances": 116
+  },
+  {
+   "id": "bm:FiscalQuarter",
+   "kind": "class",
+   "label": "Fiscal quarter",
+   "comment": "Q1 Mar-May, Q2 Jun-Aug, Q3 Sep-Nov, Q4 Dec-Feb.",
+   "subclass_of": "bm:FiscalPeriod",
+   "instances": 8
+  },
+  {
+   "id": "bm:FiscalWeek",
+   "kind": "class",
+   "label": "Fiscal week",
+   "comment": "A 7-day bucket counted from March 1. Week 53 is a 1-day stub (2 days in leap years). Weeks 14, 27 and 40 straddle two fiscal quarters.",
+   "subclass_of": "bm:FiscalPeriod",
+   "instances": 106
+  },
+  {
+   "id": "bm:FiscalYear",
+   "kind": "class",
+   "label": "Fiscal year",
+   "comment": "March 1 to the last day of February, named for the year it ends in.",
+   "subclass_of": "bm:FiscalPeriod",
+   "instances": 2
+  },
+  {
+   "id": "bm:RetailChannel",
+   "kind": "class",
+   "label": "Retail channel",
+   "comment": "A type of retail account, such as Grocery or Bar & Restaurant, with its premise type (dim_channel).",
+   "subclass_of": null,
+   "instances": 6
+  },
+  {
+   "id": "bm:Retailer",
+   "kind": "class",
+   "label": "Retailer",
+   "comment": "The consumer-facing tier: on-premise or off-premise accounts that buy from distributors. The synthetic data identifies retailers only by retail channel, so this class has no instances.",
+   "subclass_of": null,
+   "instances": 0
+  },
+  {
+   "id": "bm:SKU",
+   "kind": "class",
+   "label": "SKU",
+   "comment": "The smallest unit sold: one brand in one package. Carries the case-equivalent conversion factor.",
+   "subclass_of": null,
+   "instances": 19
+  },
+  {
+   "id": "bm:State",
+   "kind": "class",
+   "label": "State",
+   "comment": "A U.S. state or D.C. (dim_geography).",
+   "subclass_of": null,
+   "instances": 51
+  },
+  {
+   "id": "bm:Supplier",
+   "kind": "class",
+   "label": "Supplier",
+   "comment": "The brand owner: brews and imports the beer and ships it to distributors.",
+   "subclass_of": null,
+   "instances": 1
+  },
+  {
+   "id": "dim:channel",
+   "kind": "dimension",
+   "status": null,
+   "label": "Retail channel",
+   "comment": null,
+   "attributes": {
+    "grain": "retail channel",
+    "tableName": "dim_channel"
+   },
+   "links": []
+  },
+  {
+   "id": "dim:date",
+   "kind": "dimension",
+   "status": null,
+   "label": "Date",
+   "comment": null,
+   "attributes": {
+    "grain": "day",
+    "tableName": "dim_date"
+   },
+   "links": []
+  },
+  {
+   "id": "dim:distributor",
+   "kind": "dimension",
+   "status": null,
+   "label": "Distributor",
+   "comment": null,
+   "attributes": {
+    "grain": "distributor",
+    "tableName": "dim_distributor"
+   },
+   "links": []
+  },
+  {
+   "id": "dim:geography",
+   "kind": "dimension",
+   "status": null,
+   "label": "Geography (distributor state)",
+   "comment": null,
+   "attributes": {
+    "grain": "state",
+    "tableName": "dim_geography"
+   },
+   "links": []
+  },
+  {
+   "id": "dim:product",
+   "kind": "dimension",
+   "status": null,
+   "label": "Product",
+   "comment": null,
+   "attributes": {
+    "grain": "sku",
+    "tableName": "dim_product"
+   },
+   "links": []
+  },
+  {
+   "id": "bm:sellsTo",
+   "kind": "flow",
+   "label": "sells to",
+   "comment": "Flow 2 of the three-tier system, made by the distributor. Measured by depletions_volume (sell-through).",
+   "domain": "bm:Distributor",
+   "range": "bm:Retailer"
+  },
+  {
+   "id": "bm:shipsTo",
+   "kind": "flow",
+   "label": "ships to",
+   "comment": "Flow 1 of the three-tier system, recorded by the supplier. Measured by shipments_volume (sell-in).",
+   "domain": "bm:Supplier",
+   "range": "bm:Distributor"
+  },
+  {
+   "id": "metric:avg_daily_depletions_28d",
+   "kind": "metric",
+   "status": null,
+   "label": "Avg daily depletions 28d",
+   "comment": null,
+   "attributes": {
+    "formula": "depletions_volume over the 28 days ending on the as-of date, divided by 28"
+   },
+   "links": [],
+   "grain_dimensions": []
+  },
+  {
+   "id": "metric:days_of_inventory",
+   "kind": "metric",
+   "status": "Draft",
+   "label": "Days of Inventory",
+   "comment": "Days of depletions that ending distributor inventory would cover: ending distributor inventory divided by average daily depletions over the trailing 28 days.",
+   "attributes": {
+    "formula": "distributor_inventory_ce / avg_daily_depletions_28d",
+    "unit": "days (calendar)",
+    "grain": "distributor x sku x day (snapshot as of a date)",
+    "additivity": "Not additive. Roll up by summing the numerator and the denominator separately, never by averaging ratios. Over time, use the value on the last day of the period.",
+    "source": "Not disclosed in the FY2026 10-K or Q4 FY2026 earnings release; the term days-on-hand appears in the Q2 FY2027 10-Q p.35 and p.38. Related: FY2026 10-K p.8 (seasonality) and p.40.",
+    "powerBIMeasure": "Days of Inventory"
+   },
+   "links": [],
+   "grain_dimensions": [
+    "dim:date",
+    "dim:distributor",
+    "dim:product"
+   ]
+  },
+  {
+   "id": "metric:depletion_growth_yoy",
+   "kind": "metric",
+   "status": null,
+   "label": "Depletion growth YoY",
+   "comment": null,
+   "attributes": {
+    "formula": "depletions_volume(period) / depletions_volume(same fiscal period, prior fiscal year) - 1"
+   },
+   "links": [],
+   "grain_dimensions": []
+  },
+  {
+   "id": "metric:depletion_growth_yoy_sda",
+   "kind": "metric",
+   "status": null,
+   "label": "Depletion growth YoY SDA",
+   "comment": "selling-day adjusted; see glossary term selling_days",
+   "attributes": {
+    "formula": "(depletions_volume / selling_days)(period) / (depletions_volume / selling_days)(prior-year period) - 1"
+   },
+   "links": [],
+   "grain_dimensions": []
+  },
+  {
+   "id": "metric:depletions_volume",
+   "kind": "metric",
+   "status": "Verified",
+   "label": "Depletion Volume",
+   "comment": "U.S. distributor sales of Constellation's branded beer to on- and off-premise retailers, in case equivalents. Sell-through volume. The company measures it from third-party data.",
+   "attributes": {
+    "formula": "SUM(fact_depletions.cases * dim_product.ce_factor)",
+    "unit": "CE",
+    "grain": "distributor x sku x retail channel x day",
+    "additivity": "additive across every valid dimension and over time",
+    "source": "FY2026 10-K p.v, p.vi, p.40; Q4 FY2026 earnings release p.19, p.2 and p.11",
+    "powerBIMeasure": "Depletion Volume"
+   },
+   "links": [],
+   "grain_dimensions": [
+    "dim:channel",
+    "dim:date",
+    "dim:distributor",
+    "dim:product"
+   ]
+  },
+  {
+   "id": "metric:distributor_inventory_ce",
+   "kind": "metric",
+   "status": null,
+   "label": "Distributor inventory CE",
+   "comment": null,
+   "attributes": {
+    "formula": "opening_ce + cumulative (shipments_volume - depletions_volume) through the as-of date, per distributor x sku (glossary term distributor_inventory)"
+   },
+   "links": [],
+   "grain_dimensions": []
+  },
+  {
+   "id": "metric:ship_depletion_gap",
+   "kind": "metric",
+   "status": null,
+   "label": "Ship depletion gap",
+   "comment": "positive means distributors are building inventory",
+   "attributes": {
+    "formula": "shipments_volume - depletions_volume"
+   },
+   "links": [],
+   "grain_dimensions": []
+  },
+  {
+   "id": "metric:shipments_volume",
+   "kind": "metric",
+   "status": "Draft",
+   "label": "Shipment Volume",
+   "comment": "Beer volume Constellation ships to its Customers, mostly U.S. wholesale distributors, in case equivalents. Sell-in volume: the volume behind recognized net sales.",
+   "attributes": {
+    "formula": "SUM(fact_shipments.cases * dim_product.ce_factor)",
+    "unit": "CE",
+    "grain": "distributor x sku x day",
+    "additivity": "additive across every valid dimension and over time",
+    "source": "FY2026 10-K p.40, p.67-68, p.iv; Q4 FY2026 earnings release p.2 and p.11",
+    "powerBIMeasure": "Shipment Volume"
+   },
+   "links": [],
+   "grain_dimensions": [
+    "dim:date",
+    "dim:distributor",
+    "dim:product"
+   ]
+  },
+  {
+   "id": "term:brand_family",
+   "kind": "term",
+   "status": "Verified",
+   "label": "Brand family",
+   "comment": "A group of beer brands sold under one parent brand name; the top of the product hierarchy (brand family > brand > SKU). The 10-K lists the Modelo, Corona and Victoria Brand Families and the Pacifico Brand; for example, the Modelo Brand Family includes Modelo Especial, Modelo Chelada, Modelo Negra, Modelo Oro, Modelo Spiked Aguas Frescas and Modelo Noche Especial.",
+   "synonyms": [
+    "brand franchise"
+   ],
+   "attributes": {
+    "formula": "dim_product.brand_family",
+    "grain": "brand family (dimension member)",
+    "owner": "Beer Marketing - Brand Management (assumed role)",
+    "source": "FY2026 10-K p.3 (brand table), p.4"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Structure"
+  },
+  {
+   "id": "term:case_equivalent",
+   "kind": "term",
+   "status": "Verified",
+   "label": "Case equivalent",
+   "comment": "Standard beer volume unit: one case equivalent (CE) = 24 units x 12 fl oz = 288 fl oz (2.25 U.S. gallons). Physical cases of any package are converted with a SKU-level factor so volumes add up across pack sizes. The Wine & Spirits segment reports 9-liter case equivalents instead.",
+   "synonyms": [
+    "2.25-gallon case",
+    "CE",
+    "equivalent case"
+   ],
+   "attributes": {
+    "formula": "CE = physical_cases * ce_factor, where ce_factor = units_per_case * fl_oz_per_unit / 288",
+    "unit": "CE",
+    "grain": "SKU (factor stored on dim_product)",
+    "owner": "Commercial Finance (assumed role)",
+    "source": "FY2026 10-K p.40 (beer), p.41 (Wine & Spirits); Q4 FY2026 earnings release p.2, p.3, p.11"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Volume"
+  },
+  {
+   "id": "term:comparable_eps",
+   "kind": "term",
+   "status": "Verified",
+   "label": "Comparable EPS",
+   "comment": "Diluted EPS attributable to CBI, excluding comparable adjustments - items management treats as not reflective of core operations, such as restructuring costs, impairments, gains or losses on divestitures, and mark-to-market on undesignated commodity derivatives.",
+   "synonyms": [
+    "adjusted EPS",
+    "comparable basis EPS",
+    "non-GAAP EPS"
+   ],
+   "attributes": {
+    "formula": "reported diluted EPS + comparable adjustments per diluted share",
+    "unit": "USD per diluted share",
+    "grain": "company x fiscal period",
+    "owner": "Investor Relations (assumed role)",
+    "source": "Q4 FY2026 earnings release p.13 (reconciliation), p.19 (Defined Terms), p.1; FY2026 10-K p.iv (Comparable Adjustments), p.38"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Financial"
+  },
+  {
+   "id": "term:days_of_inventory",
+   "kind": "term",
+   "status": "Draft",
+   "label": "Days of inventory",
+   "comment": "How many days of depletions the current distributor inventory would cover: ending distributor inventory divided by average daily depletions over the trailing 28 days.",
+   "synonyms": [
+    "DOI",
+    "days of supply",
+    "days-on-hand (company usage)",
+    "distributor inventory days"
+   ],
+   "attributes": {
+    "formula": "ending distributor_inventory / (SUM(depletions_volume over trailing 28 days) / 28); see metrics.yaml#days_of_inventory",
+    "unit": "days (calendar)",
+    "grain": "distributor x SKU x day (snapshot); roll up by summing numerator and denominator, never by averaging ratios",
+    "owner": "Sales Operations - Distributor Management (assumed role)",
+    "source": "Term used but not defined in Q2 FY2027 10-Q p.35 and p.38; not disclosed in the FY2026 10-K or Q4 FY2026 earnings release. Calculation specified by this project."
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000040/stz-20260831.htm"
+   ],
+   "category": "Volume"
+  },
+  {
+   "id": "term:depletions",
+   "kind": "term",
+   "status": "Verified",
+   "label": "Depletions",
+   "comment": "U.S. distributor shipments of Constellation's branded products to retail customers (on- and off-premise retailers), based on third-party data. This is sell-through volume: what distributors sell on to retailers.",
+   "synonyms": [
+    "STR (sales to retailers)",
+    "depls",
+    "sell-through"
+   ],
+   "attributes": {
+    "formula": "SUM(fact_depletions.cases * dim_product.ce_factor); see metrics.yaml#depletions_volume",
+    "unit": "case equivalents (CE: 24-pack, 12-oz)",
+    "grain": "distributor x SKU x retail channel x day",
+    "owner": "Commercial Insights - Sales Analytics (assumed role)",
+    "source": "FY2026 10-K p.v (Defined Terms), p.vi (retailers), p.40; Q4 FY2026 earnings release p.19 (Defined Terms), p.2, p.11"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Volume"
+  },
+  {
+   "id": "term:distributor",
+   "kind": "term",
+   "status": "Verified",
+   "label": "Distributor",
+   "comment": "The wholesaler tier of the U.S. three-tier system: buys beer from the supplier and resells it to retailers. Wholesale distributors are Constellation's primary Customers; shipments go to them and depletions come from them.",
+   "synonyms": [
+    "Customer (company usage, broader)",
+    "beer distributor",
+    "wholesaler"
+   ],
+   "attributes": {
+    "formula": "dim_distributor.distributor_id",
+    "grain": "distributor (dimension member)",
+    "owner": "Sales Operations - Distributor Management (assumed role)",
+    "source": "FY2026 10-K p.iii (3-tier), p.iv (Customers), p.67, p.23, p.107 (Note 22)"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Structure"
+  },
+  {
+   "id": "term:distributor_inventory",
+   "kind": "term",
+   "status": "Draft",
+   "label": "Distributor inventory",
+   "comment": "Beer that Constellation has shipped to distributors but distributors have not yet depleted to retailers. Over any period, the change in distributor inventory is approximately shipments minus depletions.",
+   "synonyms": [
+    "distributor stock",
+    "pipeline inventory",
+    "wholesaler inventory"
+   ],
+   "attributes": {
+    "formula": "opening_inventory_ce + cumulative shipments_volume - cumulative depletions_volume, per distributor x SKU; see metrics.yaml#days_of_inventory",
+    "unit": "CE",
+    "grain": "distributor x SKU x day (end-of-day snapshot; semi-additive over time)",
+    "owner": "Sales Operations - Distributor Management (assumed role)",
+    "source": "Not defined or quantified in the FY2026 10-K or Q4 FY2026 earnings release. Related: FY2026 10-K p.8 (Seasonality), p.40, p.41; Q2 FY2027 10-Q p.35"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000040/stz-20260831.htm"
+   ],
+   "category": "Volume"
+  },
+  {
+   "id": "term:fiscal_quarter",
+   "kind": "term",
+   "status": "Verified",
+   "label": "Fiscal quarter",
+   "comment": "The four three-month periods of the fiscal year: Q1 Mar-May, Q2 Jun-Aug, Q3 Sep-Nov, Q4 Dec-Feb, ending May 31, August 31, November 30 and the last day of February. Beer sales are seasonally highest in fiscal Q1 and Q2 (U.S. spring and summer).",
+   "synonyms": [
+    "FQ",
+    "Q1-Q4",
+    "three months ended"
+   ],
+   "attributes": {
+    "formula": "fiscal_quarter = 1 for Mar-May, 2 for Jun-Aug, 3 for Sep-Nov, 4 for Dec-Feb",
+    "grain": "day (dim_date attribute)",
+    "owner": "Corporate Controller (assumed role)",
+    "source": "FY2026 10-K p.8 (Seasonality), p.108; Form 10-Q filings for periods ended May 31, Aug 31 and Nov 30, 2025 (EDGAR); Q4 FY2026 earnings release p.11"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691825000075/stz-20250531.htm",
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691825000141/stz-20250831.htm",
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000005/stz-20251130.htm",
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Time"
+  },
+  {
+   "id": "term:fiscal_year",
+   "kind": "term",
+   "status": "Verified",
+   "label": "Fiscal year",
+   "comment": "Constellation's fiscal year runs from March 1 to the last day of February and is named for the calendar year in which it ends: Fiscal 2026 = March 1, 2025 to February 28, 2026.",
+   "synonyms": [
+    "FY",
+    "fiscal"
+   ],
+   "attributes": {
+    "formula": "fiscal_year = YEAR(date) + 1 if MONTH(date) >= 3, else YEAR(date)",
+    "grain": "day (dim_date attribute)",
+    "owner": "Corporate Controller (assumed role)",
+    "source": "FY2026 10-K p.v (Defined Terms); Q4 FY2026 earnings release p.19, p.10-11"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Time"
+  },
+  {
+   "id": "term:net_sales",
+   "kind": "term",
+   "status": "Verified",
+   "label": "Net sales",
+   "comment": "Gross sales less promotions, returns and allowances, and excise taxes. Beer net sales are recognized on sales to Customers (mostly distributors), so they track shipments rather than depletions.",
+   "synonyms": [
+    "net revenue",
+    "revenue",
+    "sales"
+   ],
+   "attributes": {
+    "formula": "SUM(fact_shipments.net_sales_usd)",
+    "unit": "USD",
+    "grain": "distributor x SKU x day (model); segment x fiscal period (company reporting)",
+    "owner": "Corporate Controller (assumed role)",
+    "source": "FY2026 10-K p.vi (Defined Terms), p.67-68 (revenue recognition), p.40"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Financial"
+  },
+  {
+   "id": "term:operating_margin",
+   "kind": "term",
+   "status": "Verified",
+   "label": "Operating margin",
+   "comment": "Operating income as a percentage of net sales. The company publishes three versions: reported (GAAP) operating margin, comparable operating margin (excludes comparable adjustments), and segment operating margin (segment operating income, which also excludes them).",
+   "synonyms": [
+    "OI margin",
+    "op margin"
+   ],
+   "attributes": {
+    "formula": "operating_income / net_sales, with numerator and denominator on the same basis and scope",
+    "unit": "percent",
+    "grain": "company or segment x fiscal period",
+    "owner": "FP&A (assumed role)",
+    "source": "Q4 FY2026 earnings release p.12 (Operating margin; Segment operating margin), p.13 (Comparable operating margin), p.2; FY2026 10-K p.107 (Note 23)"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Financial"
+  },
+  {
+   "id": "term:organic_net_sales",
+   "kind": "term",
+   "status": "Verified",
+   "label": "Organic net sales",
+   "comment": "Net sales with divested or acquired businesses removed so periods compare like for like. For a divestiture, the prior period's reported net sales are reduced by the divested products' net sales.",
+   "synonyms": [
+    "like-for-like sales",
+    "organic sales"
+   ],
+   "attributes": {
+    "formula": "divestiture: prior-period net_sales - prior-period net sales of divested products; acquisition: current-period net_sales - current-period net sales of acquired businesses",
+    "unit": "USD",
+    "grain": "segment x fiscal period",
+    "owner": "FP&A (assumed role)",
+    "source": "Q4 FY2026 earnings release p.10 (definition and reconciliation), p.1; FY2026 10-K p.37"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Financial"
+  },
+  {
+   "id": "term:selling_days",
+   "kind": "term",
+   "status": "Draft",
+   "label": "Selling days",
+   "comment": "Inferred definition (no public source found): the number of days in a period on which distributors sell and deliver to retailers - the only days on which depletions can occur. Used to compare periods that contain different numbers of such days. Project convention: Monday-Friday, excluding U.S. federal holidays.",
+   "synonyms": [
+    "business days",
+    "trading days"
+   ],
+   "attributes": {
+    "formula": "COUNT of dim_date days where is_selling_day; selling-day-adjusted growth = (volume_cur / selling_days_cur) / (volume_prior / selling_days_prior) - 1",
+    "unit": "days (count)",
+    "grain": "day (dim_date flag)",
+    "owner": "Sales Operations (assumed role)",
+    "source": "No public source found. Searched the FY2026 10-K, the Q4 FY2026 earnings release, and the Q1 and Q2 FY2027 10-Qs and earnings releases. The inference rests on FY2026 10-K p.v (depletions are distributor sales to retail customers; fiscal years end on the last day of February) and Q4 FY2026 earnings release p.2 (quarterly depletion growth of +0.6%)."
+   },
+   "links": [],
+   "category": "Time"
+  },
+  {
+   "id": "term:shipments",
+   "kind": "term",
+   "status": "Draft",
+   "label": "Shipments",
+   "comment": "Beer volume Constellation sells and ships to its Customers - primarily U.S. wholesale distributors - measured in case equivalents. This is sell-in volume: revenue is recognized when these goods are shipped or delivered to the Customer, so net sales move with shipments.",
+   "synonyms": [
+    "STW (shipments to wholesalers)",
+    "sell-in",
+    "shipment volume"
+   ],
+   "attributes": {
+    "formula": "SUM(fact_shipments.cases * dim_product.ce_factor); see metrics.yaml#shipments_volume",
+    "unit": "case equivalents (CE: 24-pack, 12-oz)",
+    "grain": "distributor x SKU x day",
+    "owner": "Beer Finance - FP&A (assumed role)",
+    "source": "FY2026 10-K p.40 (Beer segment table), p.67 (revenue recognition), p.iv (Customers); Q4 FY2026 earnings release p.2, p.11"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Volume"
+  },
+  {
+   "id": "term:sku",
+   "kind": "term",
+   "status": "Draft",
+   "label": "SKU",
+   "comment": "Stock-keeping unit: the smallest sellable item - one brand in one package configuration (for example, Modelo Especial in 12-oz cans, 12 per case). Each SKU carries its own case-equivalent conversion factor.",
+   "synonyms": [
+    "item",
+    "pack",
+    "package"
+   ],
+   "attributes": {
+    "formula": "dim_product.sku_id; ce_factor = units_per_case * fl_oz_per_unit / 288",
+    "grain": "SKU",
+    "owner": "Master Data Management - Product (assumed role)",
+    "source": "Term not used in the FY2026 10-K or Q4 FY2026 earnings release. Related: FY2026 10-K p.4 (pack sizes), p.40 (package types)"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Structure"
+  },
+  {
+   "id": "term:three_tier_system",
+   "kind": "term",
+   "status": "Verified",
+   "label": "Three-tier system",
+   "comment": "The U.S. beverage-alcohol distribution structure: the supplier sells to a distributor (wholesaler), who sells to a retailer, who sells to the consumer; in control states the state government acts as wholesaler and retailer. Shipments measure the supplier-to-distributor step; depletions measure the distributor-to-retailer step.",
+   "synonyms": [
+    "3-tier",
+    "three-tier distribution"
+   ],
+   "attributes": {
+    "owner": "Government Affairs (assumed role)",
+    "source": "FY2026 10-K p.iii (3-tier; 3-tier eCommerce), p.v (DTC), p.5"
+   },
+   "links": [
+    "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+   ],
+   "category": "Structure"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "source": "bm:Brand",
+   "target": "bm:BrandFamily",
+   "relation": "bm:inBrandFamily",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e2",
+   "source": "bm:Retailer",
+   "target": "bm:RetailChannel",
+   "relation": "bm:inChannel",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e3",
+   "source": "bm:SKU",
+   "target": "bm:Brand",
+   "relation": "bm:ofBrand",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e4",
+   "source": "bm:Distributor",
+   "target": "bm:State",
+   "relation": "bm:operatesIn",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e5",
+   "source": "bm:Distributor",
+   "target": "bm:sellsTo",
+   "relation": "bm:sellsTo",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e6",
+   "source": "bm:sellsTo",
+   "target": "bm:Retailer",
+   "relation": "bm:sellsTo",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e7",
+   "source": "bm:Supplier",
+   "target": "bm:shipsTo",
+   "relation": "bm:shipsTo",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e8",
+   "source": "bm:shipsTo",
+   "target": "bm:Distributor",
+   "relation": "bm:shipsTo",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e9",
+   "source": "bm:Supplier",
+   "target": "bm:BrandFamily",
+   "relation": "bm:supplies",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e10",
+   "source": "bm:FiscalPeriod",
+   "target": "bm:FiscalYear",
+   "relation": "bm:withinFiscalYear",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e11",
+   "source": "bm:FiscalQuarter",
+   "target": "bm:FiscalPeriod",
+   "relation": "rdfs:subClassOf",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e12",
+   "source": "bm:FiscalWeek",
+   "target": "bm:FiscalPeriod",
+   "relation": "rdfs:subClassOf",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e13",
+   "source": "bm:FiscalYear",
+   "target": "bm:FiscalPeriod",
+   "relation": "rdfs:subClassOf",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e14",
+   "source": "dim:channel",
+   "target": "bm:RetailChannel",
+   "relation": "bm:describes",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e15",
+   "source": "dim:date",
+   "target": "bm:FiscalPeriod",
+   "relation": "bm:describes",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e16",
+   "source": "dim:distributor",
+   "target": "bm:Distributor",
+   "relation": "bm:describes",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e17",
+   "source": "dim:geography",
+   "target": "bm:State",
+   "relation": "bm:describes",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e18",
+   "source": "dim:product",
+   "target": "bm:SKU",
+   "relation": "bm:describes",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e19",
+   "source": "metric:avg_daily_depletions_28d",
+   "target": "metric:depletions_volume",
+   "relation": "bm:derivedFrom",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e20",
+   "source": "metric:days_of_inventory",
+   "target": "term:days_of_inventory",
+   "relation": "bm:definedBy",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e21",
+   "source": "metric:days_of_inventory",
+   "target": "metric:avg_daily_depletions_28d",
+   "relation": "bm:derivedFrom",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e22",
+   "source": "metric:days_of_inventory",
+   "target": "metric:distributor_inventory_ce",
+   "relation": "bm:derivedFrom",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e23",
+   "source": "metric:days_of_inventory",
+   "target": "dim:channel",
+   "relation": "bm:notValidFor",
+   "directed": true,
+   "reason": "Inventory sits with the distributor before it is sold into any retail channel."
+  },
+  {
+   "id": "e24",
+   "source": "metric:days_of_inventory",
+   "target": "dim:date",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e25",
+   "source": "metric:days_of_inventory",
+   "target": "dim:distributor",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e26",
+   "source": "metric:days_of_inventory",
+   "target": "dim:geography",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e27",
+   "source": "metric:days_of_inventory",
+   "target": "dim:product",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e28",
+   "source": "metric:depletion_growth_yoy",
+   "target": "metric:depletions_volume",
+   "relation": "bm:derivedFrom",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e29",
+   "source": "metric:depletion_growth_yoy_sda",
+   "target": "term:selling_days",
+   "relation": "rdfs:seeAlso",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e30",
+   "source": "metric:depletion_growth_yoy_sda",
+   "target": "metric:depletions_volume",
+   "relation": "bm:derivedFrom",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e31",
+   "source": "metric:depletions_volume",
+   "target": "term:depletions",
+   "relation": "bm:definedBy",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e32",
+   "source": "metric:depletions_volume",
+   "target": "bm:sellsTo",
+   "relation": "bm:measuresFlow",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e33",
+   "source": "metric:depletions_volume",
+   "target": "dim:channel",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e34",
+   "source": "metric:depletions_volume",
+   "target": "dim:date",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e35",
+   "source": "metric:depletions_volume",
+   "target": "dim:distributor",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e36",
+   "source": "metric:depletions_volume",
+   "target": "dim:geography",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e37",
+   "source": "metric:depletions_volume",
+   "target": "dim:product",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e38",
+   "source": "metric:distributor_inventory_ce",
+   "target": "term:distributor_inventory",
+   "relation": "bm:definedBy",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e39",
+   "source": "metric:distributor_inventory_ce",
+   "target": "metric:depletions_volume",
+   "relation": "bm:derivedFrom",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e40",
+   "source": "metric:distributor_inventory_ce",
+   "target": "metric:shipments_volume",
+   "relation": "bm:derivedFrom",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e41",
+   "source": "metric:ship_depletion_gap",
+   "target": "metric:depletions_volume",
+   "relation": "bm:derivedFrom",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e42",
+   "source": "metric:ship_depletion_gap",
+   "target": "metric:shipments_volume",
+   "relation": "bm:derivedFrom",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e43",
+   "source": "metric:shipments_volume",
+   "target": "term:shipments",
+   "relation": "bm:definedBy",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e44",
+   "source": "metric:shipments_volume",
+   "target": "bm:shipsTo",
+   "relation": "bm:measuresFlow",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e45",
+   "source": "metric:shipments_volume",
+   "target": "dim:channel",
+   "relation": "bm:notValidFor",
+   "directed": true,
+   "reason": "A shipment goes from Constellation to a distributor, before any retail channel exists. Channel questions are answered with depletions_volume."
+  },
+  {
+   "id": "e46",
+   "source": "metric:shipments_volume",
+   "target": "dim:date",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e47",
+   "source": "metric:shipments_volume",
+   "target": "dim:distributor",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e48",
+   "source": "metric:shipments_volume",
+   "target": "dim:geography",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e49",
+   "source": "metric:shipments_volume",
+   "target": "dim:product",
+   "relation": "bm:validFor",
+   "directed": true,
+   "reason": null
+  },
+  {
+   "id": "e50",
+   "source": "term:brand",
+   "target": "term:brand_family",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e51",
+   "source": "term:brand_family",
+   "target": "term:sku",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e52",
+   "source": "term:9_liter_case_equivalent",
+   "target": "term:case_equivalent",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e53",
+   "source": "term:case_equivalent",
+   "target": "term:physical_case",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e54",
+   "source": "term:case_equivalent",
+   "target": "term:sku",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e55",
+   "source": "term:comparable_eps",
+   "target": "term:reported_gaap_eps",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e56",
+   "source": "term:days_inventory_outstanding",
+   "target": "term:days_of_inventory",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e57",
+   "source": "term:days_of_inventory",
+   "target": "term:distributor_inventory",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e58",
+   "source": "term:days_of_inventory",
+   "target": "term:selling_days",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e59",
+   "source": "term:depletions",
+   "target": "term:shipments",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e60",
+   "source": "term:customers",
+   "target": "term:distributor",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e61",
+   "source": "term:distributor",
+   "target": "term:retailer",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e62",
+   "source": "term:distributor_inventory",
+   "target": "term:inventories_on_cbi_s_balance_sheet",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e63",
+   "source": "term:calendar_quarter",
+   "target": "term:fiscal_quarter",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e64",
+   "source": "term:calendar_year",
+   "target": "term:fiscal_year",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e65",
+   "source": "term:gross_sales",
+   "target": "term:net_sales",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e66",
+   "source": "term:net_sales",
+   "target": "term:organic_net_sales",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e67",
+   "source": "term:comparable_ebit",
+   "target": "term:operating_margin",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e68",
+   "source": "term:gross_margin",
+   "target": "term:operating_margin",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e69",
+   "source": "term:calendar_days",
+   "target": "term:selling_days",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e70",
+   "source": "term:3_tier_ecommerce",
+   "target": "term:three_tier_system",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  },
+  {
+   "id": "e71",
+   "source": "term:dtc",
+   "target": "term:three_tier_system",
+   "relation": "bm:notToConfuseWith",
+   "directed": false,
+   "reason": null
+  }
+ ],
+ "queries": [
+  {
+   "id": "CQ1",
+   "question": "Which metrics depend on data from the distributor tier?",
+   "notes": "The distributor tier's own data is its sales to retailers: the bm:sellsTo flow, whose domain is bm:Distributor. (Shipments are the supplier's own records.) A metric depends on that data if it measures the flow, or is derived from a metric that does, in any number of steps.",
+   "sparql": "PREFIX bm:   <https://example.org/beer-metrics/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?metric ?how ?flow\nWHERE {\n  ?flow rdfs:domain bm:Distributor .\n  ?base bm:measuresFlow ?flow .\n  ?metric bm:derivedFrom* ?base .\n  BIND(IF(?metric = ?base, \"measures the flow\",\n          CONCAT(\"derived from \", STRAFTER(STR(?base), \"metric/\"))) AS ?how)\n}\nORDER BY ?metric",
+   "columns": [
+    "metric",
+    "how",
+    "flow"
+   ],
+   "rows": [
+    [
+     "metric:avg_daily_depletions_28d",
+     "derived from depletions_volume",
+     "bm:sellsTo"
+    ],
+    [
+     "metric:days_of_inventory",
+     "derived from depletions_volume",
+     "bm:sellsTo"
+    ],
+    [
+     "metric:depletion_growth_yoy",
+     "derived from depletions_volume",
+     "bm:sellsTo"
+    ],
+    [
+     "metric:depletion_growth_yoy_sda",
+     "derived from depletions_volume",
+     "bm:sellsTo"
+    ],
+    [
+     "metric:depletions_volume",
+     "measures the flow",
+     "bm:sellsTo"
+    ],
+    [
+     "metric:distributor_inventory_ce",
+     "derived from depletions_volume",
+     "bm:sellsTo"
+    ],
+    [
+     "metric:ship_depletion_gap",
+     "derived from depletions_volume",
+     "bm:sellsTo"
+    ]
+   ],
+   "highlight": [
+    "bm:Distributor",
+    "bm:sellsTo",
+    "metric:avg_daily_depletions_28d",
+    "metric:days_of_inventory",
+    "metric:depletion_growth_yoy",
+    "metric:depletion_growth_yoy_sda",
+    "metric:depletions_volume",
+    "metric:distributor_inventory_ce",
+    "metric:ship_depletion_gap"
+   ]
+  },
+  {
+   "id": "CQ2",
+   "question": "Which metrics is days_of_inventory derived from?",
+   "notes": "bm:derivedFrom+ follows the derivation one or more steps.",
+   "sparql": "PREFIX bm:     <https://example.org/beer-metrics/ontology#>\nPREFIX metric: <https://example.org/beer-metrics/metric/>\nPREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?input ?step ?formula\nWHERE {\n  metric:days_of_inventory bm:derivedFrom+ ?input .\n  ?input bm:formula ?formula .\n  BIND(IF(EXISTS { metric:days_of_inventory bm:derivedFrom ?input },\n          \"direct\", \"indirect\") AS ?step)\n}\nORDER BY ?step ?input",
+   "columns": [
+    "input",
+    "step",
+    "formula"
+   ],
+   "rows": [
+    [
+     "metric:avg_daily_depletions_28d",
+     "direct",
+     "depletions_volume over the 28 days ending on the as-of date, divided by 28"
+    ],
+    [
+     "metric:distributor_inventory_ce",
+     "direct",
+     "opening_ce + cumulative (shipments_volume - depletions_volume) through the as-of date, per distributor x sku (glossary term distributor_inventory)"
+    ],
+    [
+     "metric:depletions_volume",
+     "indirect",
+     "SUM(fact_depletions.cases * dim_product.ce_factor)"
+    ],
+    [
+     "metric:shipments_volume",
+     "indirect",
+     "SUM(fact_shipments.cases * dim_product.ce_factor)"
+    ]
+   ],
+   "highlight": [
+    "metric:avg_daily_depletions_28d",
+    "metric:days_of_inventory",
+    "metric:depletions_volume",
+    "metric:distributor_inventory_ce",
+    "metric:shipments_volume"
+   ]
+  },
+  {
+   "id": "CQ3",
+   "question": "Which glossary terms could someone mean by \"sales\" or \"sales volume\"?",
+   "notes": "Searches every preferred and alternative label for the words \"sales\", \"sell-\" or \"volume\" (whole words, so \"wholesaler\" does not match), then shows what each match must not be confused with.",
+   "sparql": "PREFIX bm:   <https://example.org/beer-metrics/ontology#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?term\n       (GROUP_CONCAT(DISTINCT ?label; separator=\" | \") AS ?matching_labels)\n       (GROUP_CONCAT(DISTINCT ?other; separator=\" | \") AS ?not_to_confuse_with)\nWHERE {\n  ?term a bm:GlossaryTerm .\n  { ?term skos:prefLabel ?label } UNION { ?term skos:altLabel ?label }\n  FILTER(REGEX(?label, \"(^|[^a-z])(sales?|sell-|volume)\", \"i\"))\n  OPTIONAL { ?term bm:notToConfuseWith/skos:prefLabel ?other }\n}\nGROUP BY ?term\nORDER BY ?term",
+   "columns": [
+    "term",
+    "matching_labels",
+    "not_to_confuse_with"
+   ],
+   "rows": [
+    [
+     "term:depletions",
+     "STR (sales to retailers), sell-through",
+     "Shipments"
+    ],
+    [
+     "term:net_sales",
+     "Net sales, sales",
+     "Organic net sales, gross sales"
+    ],
+    [
+     "term:organic_net_sales",
+     "Organic net sales, like-for-like sales, organic sales",
+     "Net sales"
+    ],
+    [
+     "term:shipments",
+     "sell-in, shipment volume",
+     "Depletions"
+    ]
+   ],
+   "highlight": [
+    "term:depletions",
+    "term:net_sales",
+    "term:organic_net_sales",
+    "term:shipments"
+   ]
+  },
+  {
+   "id": "CQ4",
+   "question": "Which brand family does SKU06 belong to?",
+   "notes": "SKU06 is \"Modelo Chelada Especial 24 oz can\": brand Modelo Chelada, not Modelo Especial. The path goes SKU -> brand -> brand family.",
+   "sparql": "PREFIX bm:   <https://example.org/beer-metrics/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX sku:  <https://example.org/beer-metrics/sku/>\n\nSELECT ?sku_name ?brand ?brand_family\nWHERE {\n  sku:SKU06 rdfs:label ?sku_name ;\n            bm:ofBrand ?b .\n  ?b rdfs:label ?brand ;\n     bm:inBrandFamily/rdfs:label ?brand_family .\n}",
+   "columns": [
+    "sku_name",
+    "brand",
+    "brand_family"
+   ],
+   "rows": [
+    [
+     "Modelo Chelada Especial 24 oz can",
+     "Modelo Chelada",
+     "Modelo"
+    ]
+   ],
+   "highlight": [
+    "bm:Brand",
+    "bm:BrandFamily",
+    "bm:SKU"
+   ]
+  },
+  {
+   "id": "CQ5",
+   "question": "Which metrics can be split by retail channel, and which cannot?",
+   "notes": "metrics.yaml states the rule for the core metrics, with the reason attached to the statement as an owl:Axiom annotation. A derived metric cannot be split by a dimension that one of its inputs cannot be split by, so the query follows bm:derivedFrom to find the rule it inherits.",
+   "sparql": "PREFIX bm:   <https://example.org/beer-metrics/ontology#>\nPREFIX dim:  <https://example.org/beer-metrics/dimension/>\nPREFIX owl:  <http://www.w3.org/2002/07/owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT ?metric ?by_retail_channel ?reason\nWHERE {\n  ?metric a bm:Metric .\n  OPTIONAL {\n    ?own owl:annotatedSource ?metric ;\n         owl:annotatedProperty bm:notValidFor ;\n         owl:annotatedTarget dim:channel ;\n         rdfs:comment ?own_reason .\n  }\n  OPTIONAL {\n    ?metric bm:derivedFrom+ ?input .\n    ?rule owl:annotatedSource ?input ;\n          owl:annotatedProperty bm:notValidFor ;\n          owl:annotatedTarget dim:channel ;\n          rdfs:comment ?input_reason .\n    FILTER NOT EXISTS { ?metric bm:notValidFor dim:channel }\n  }\n  BIND(IF(BOUND(?own_reason) || BOUND(?input_reason), \"no\", \"yes\") AS ?by_retail_channel)\n  BIND(COALESCE(\n         ?own_reason,\n         CONCAT(\"Inherited from \", STRAFTER(STR(?input), \"metric/\"), \": \", ?input_reason),\n         IF(EXISTS { ?metric bm:validFor dim:channel },\n            \"metrics.yaml lists dim_channel as valid.\",\n            \"Every input can be split by retail channel.\")) AS ?reason)\n}\nORDER BY DESC(?by_retail_channel) ?metric",
+   "columns": [
+    "metric",
+    "by_retail_channel",
+    "reason"
+   ],
+   "rows": [
+    [
+     "metric:avg_daily_depletions_28d",
+     "yes",
+     "Every input can be split by retail channel."
+    ],
+    [
+     "metric:depletion_growth_yoy",
+     "yes",
+     "Every input can be split by retail channel."
+    ],
+    [
+     "metric:depletion_growth_yoy_sda",
+     "yes",
+     "Every input can be split by retail channel."
+    ],
+    [
+     "metric:depletions_volume",
+     "yes",
+     "metrics.yaml lists dim_channel as valid."
+    ],
+    [
+     "metric:days_of_inventory",
+     "no",
+     "Inventory sits with the distributor before it is sold into any retail channel."
+    ],
+    [
+     "metric:distributor_inventory_ce",
+     "no",
+     "Inherited from shipments_volume: A shipment goes from Constellation to a distributor, before any retail channel exists. Channel questions are answered with depletions_volume."
+    ],
+    [
+     "metric:ship_depletion_gap",
+     "no",
+     "Inherited from shipments_volume: A shipment goes from Constellation to a distributor, before any retail channel exists. Channel questions are answered with depletions_volume."
+    ],
+    [
+     "metric:shipments_volume",
+     "no",
+     "A shipment goes from Constellation to a distributor, before any retail channel exists. Channel questions are answered with depletions_volume."
+    ]
+   ],
+   "highlight": [
+    "dim:channel",
+    "metric:avg_daily_depletions_28d",
+    "metric:days_of_inventory",
+    "metric:depletion_growth_yoy",
+    "metric:depletion_growth_yoy_sda",
+    "metric:depletions_volume",
+    "metric:distributor_inventory_ce",
+    "metric:ship_depletion_gap",
+    "metric:shipments_volume"
+   ]
+  },
+  {
+   "id": "CQ6",
+   "question": "Which glossary terms are still Draft, and who should confirm them?",
+   "notes": "",
+   "sparql": "PREFIX bm:   <https://example.org/beer-metrics/ontology#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?term ?name ?owner\nWHERE {\n  ?term a bm:GlossaryTerm ;\n        bm:status bm:Draft ;\n        skos:prefLabel ?name ;\n        bm:owner ?owner .\n}\nORDER BY ?term",
+   "columns": [
+    "term",
+    "name",
+    "owner"
+   ],
+   "rows": [
+    [
+     "term:days_of_inventory",
+     "Days of inventory",
+     "Sales Operations - Distributor Management (assumed role)"
+    ],
+    [
+     "term:distributor_inventory",
+     "Distributor inventory",
+     "Sales Operations - Distributor Management (assumed role)"
+    ],
+    [
+     "term:selling_days",
+     "Selling days",
+     "Sales Operations (assumed role)"
+    ],
+    [
+     "term:shipments",
+     "Shipments",
+     "Beer Finance - FP&A (assumed role)"
+    ],
+    [
+     "term:sku",
+     "SKU",
+     "Master Data Management - Product (assumed role)"
+    ]
+   ],
+   "highlight": [
+    "term:days_of_inventory",
+    "term:distributor_inventory",
+    "term:selling_days",
+    "term:shipments",
+    "term:sku"
+   ]
+  }
+ ]
+}

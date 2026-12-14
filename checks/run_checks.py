@@ -62,6 +62,8 @@ TOOL_CHECKS = [
      ["eval/run_eval.py", "gold", "--check"]),
     ("eval: criterion 4 accepts the gold numbers and rejects wrong readings",
      ["eval/test_matcher.py"]),
+    ("site: site/data is current with the glossary, the ontology, the data and the eval",
+     ["site/build_site.py", "--check"]),
 ]
 failures: list[str] = []
 

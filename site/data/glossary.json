@@ -1,0 +1,1055 @@
+{
+ "source": "glossary/glossary.csv; glossary/metrics.yaml 0.3.0",
+ "metrics_version": "0.3.0",
+ "statuses": {
+  "Verified": "the definition is stated in a filing, or its formula reproduces the filed figures exactly. It means checked against public sources, not certified by Constellation.",
+  "Draft": "the filings don't define the term; the definition is this project's and needs a business owner (see open_questions.md)."
+ },
+ "categories": [
+  "Volume",
+  "Financial",
+  "Time",
+  "Structure"
+ ],
+ "documents": [
+  {
+   "short_name": "FY2026 10-K",
+   "document": "Form 10-K, fiscal year ended Feb 28, 2026",
+   "filed": "2026-04-22",
+   "links": [
+    {
+     "label": "Form 10-K, fiscal year ended Feb 28, 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm"
+    }
+   ]
+  },
+  {
+   "short_name": "Q4 FY2026 earnings release",
+   "document": "Exhibit 99.1 to Form 8-K",
+   "filed": "2026-04-08",
+   "links": [
+    {
+     "label": "Exhibit 99.1 to Form 8-K",
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm"
+    }
+   ]
+  },
+  {
+   "short_name": "Form 10-Q, FY2026",
+   "document": "Quarters ended May 31, Aug 31 and Nov 30, 2025 (used for quarter boundaries)",
+   "filed": "2025-07-02 to 2026-01-08",
+   "links": [
+    {
+     "label": "May 31",
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691825000075/stz-20250531.htm"
+    },
+    {
+     "label": "Aug 31",
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691825000141/stz-20250831.htm"
+    },
+    {
+     "label": "Nov 30, 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000005/stz-20251130.htm"
+    }
+   ]
+  },
+  {
+   "short_name": "Q2 FY2027 10-Q",
+   "document": "Form 10-Q, quarter ended Aug 31, 2026",
+   "filed": "2026-10-07",
+   "links": [
+    {
+     "label": "Form 10-Q, quarter ended Aug 31, 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000040/stz-20260831.htm"
+    }
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "Q1",
+   "question": "How is the third-party depletion feed built, and when is a week final?",
+   "ask": "Commercial Insights / Sales Analytics",
+   "affects": [
+    "depletions"
+   ],
+   "affects_text": "depletions"
+  },
+  {
+   "id": "Q2",
+   "question": "Is shipment volume dated at ship or delivery, and is it net of returns?",
+   "ask": "Revenue Accounting / Beer Finance",
+   "affects": [
+    "shipments",
+    "net_sales"
+   ],
+   "affects_text": "shipments, net_sales"
+  },
+  {
+   "id": "Q3",
+   "question": "Do shipments and depletions cover the same scope?",
+   "ask": "Beer Finance (FP&A)",
+   "affects": [
+    "shipments",
+    "depletions"
+   ],
+   "affects_text": "shipments, depletions"
+  },
+  {
+   "id": "Q4",
+   "question": "How is launch pipeline fill separated from demand?",
+   "ask": "Beer Finance / Revenue Management",
+   "affects": [
+    "shipments",
+    "distributor_inventory"
+   ],
+   "affects_text": "shipments, distributor_inventory"
+  },
+  {
+   "id": "Q5",
+   "question": "How are distributor days-on-hand calculated, and what is the target?",
+   "ask": "Sales Operations / S&OP",
+   "affects": [
+    "days_of_inventory"
+   ],
+   "affects_text": "days_of_inventory"
+  },
+  {
+   "id": "Q6",
+   "question": "How do weekly data map onto fiscal quarters that end on month-ends?",
+   "ask": "FP&A / Data Engineering",
+   "affects": [
+    "fiscal_quarter",
+    "depletions"
+   ],
+   "affects_text": "fiscal_quarter, depletions"
+  },
+  {
+   "id": "Q7",
+   "question": "Are depletion trends adjusted for selling days?",
+   "ask": "Sales Analytics / FP&A",
+   "affects": [
+    "selling_days",
+    "depletions"
+   ],
+   "affects_text": "selling_days, depletions"
+  },
+  {
+   "id": "Q8",
+   "question": "Does \"Modelo\" mean the brand family or Modelo Especial?",
+   "ask": "Beer Marketing / Master Data",
+   "affects": [
+    "brand_family",
+    "sku"
+   ],
+   "affects_text": "brand_family, sku"
+  },
+  {
+   "id": "Q9",
+   "question": "Does the depletion feed include transfers or sub-distributor sales?",
+   "ask": "Distributor Management",
+   "affects": [
+    "depletions",
+    "distributor_inventory"
+   ],
+   "affects_text": "depletions, distributor_inventory"
+  },
+  {
+   "id": "Q10",
+   "question": "Who certifies a definition, and how are changes versioned?",
+   "ask": "Data Governance with Commercial Finance",
+   "affects": [],
+   "affects_text": "every Verified term"
+  }
+ ],
+ "conventions": {
+  "volume_unit": "case equivalents (24-pack, 12-oz; 288 fl oz)",
+  "fiscal_year": "March 1 to the last day of February, named for the calendar year it ends in (Fiscal 2026 = 2025-03-01 to 2026-02-28).",
+  "fiscal_quarter": "Q1 Mar-May, Q2 Jun-Aug, Q3 Sep-Nov, Q4 Dec-Feb.",
+  "year_over_year": "Compare the same fiscal period one fiscal year earlier: fiscal year with fiscal year, fiscal quarter with fiscal quarter, fiscal week N with week N (weeks 1-52 only). Never compare calendar periods."
+ },
+ "terms": [
+  {
+   "id": "shipments",
+   "name": "Shipments",
+   "category": "Volume",
+   "status": "Draft",
+   "definition": "Beer volume Constellation sells and ships to its Customers - primarily U.S. wholesale distributors - measured in case equivalents. This is sell-in volume: revenue is recognized when these goods are shipped or delivered to the Customer, so net sales move with shipments.",
+   "formula": "SUM(fact_shipments.cases * dim_product.ce_factor); see metrics.yaml#shipments_volume",
+   "grain": "distributor x SKU x day",
+   "unit": "case equivalents (CE: 24-pack, 12-oz)",
+   "synonyms": [
+    "sell-in",
+    "STW (shipments to wholesalers)",
+    "shipment volume"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "depletions",
+     "note": null,
+     "term_id": "depletions"
+    }
+   ],
+   "owner": "Beer Finance - FP&A (assumed role)",
+   "source": "FY2026 10-K p.40 (Beer segment table), p.67 (revenue recognition), p.iv (Customers); Q4 FY2026 earnings release p.2, p.11",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+     "label": "Q4 FY2026 earnings release"
+    }
+   ],
+   "source_excerpt": "p.40: \"branded product, 24-pack, 12-ounce case equivalents\"; p.67: \"when the related goods are shipped or delivered to the customer\"",
+   "notes": "Not in the 10-K Defined Terms list (Depletions is). This definition is assembled from three passages and needs owner confirmation (open_questions Q2, Q3). FY2026 beer shipments: 415.4M CE vs 431.8M, -3.8%.",
+   "open_questions": [
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "metric": {
+    "metric_id": "shipments_volume",
+    "label": "Shipment Volume",
+    "status": "Draft",
+    "description": "Beer volume Constellation ships to its Customers, mostly U.S. wholesale distributors, in case equivalents. Sell-in volume: the volume behind recognized net sales.",
+    "unit": "CE",
+    "grain": "distributor x sku x day",
+    "additivity": "additive across every valid dimension and over time",
+    "sql": "SUM(fact_shipments.cases * dim_product.ce_factor)",
+    "dax": "IF (\n    NOT ISCROSSFILTERED ( dim_channel ),\n    SUMX ( fact_shipments, fact_shipments[cases] * RELATED ( dim_product[ce_factor] ) )\n)",
+    "formula": null,
+    "components": {},
+    "standard_sql": "data/metrics.sql, views shipments_volume_daily and metrics_by_brand_quarter",
+    "reference_sql": "-- Shipment volume by fiscal quarter and brand family\nSELECT d.fiscal_year, d.fiscal_quarter, p.brand_family,\n       SUM(f.cases * p.ce_factor) AS shipments_volume_ce\nFROM fact_shipments AS f\nJOIN dim_date    AS d ON f.date_key = d.date_key\nJOIN dim_product AS p ON f.sku_id   = p.sku_id\nGROUP BY ALL\nORDER BY ALL;",
+    "valid_dimensions": [
+     "dim_date",
+     "dim_product",
+     "dim_distributor",
+     "dim_geography"
+    ],
+    "not_valid_dimensions": [
+     {
+      "dimension": "dim_channel",
+      "why": "A shipment goes from Constellation to a distributor, before any retail channel exists. Channel questions are answered with depletions_volume."
+     }
+    ],
+    "time": {
+     "date_basis": "ship date (equal to delivery date in the synthetic data)",
+     "year_over_year": "same fiscal period of the prior fiscal year"
+    },
+    "edge_cases": [
+     {
+      "id": "returns",
+      "question": "Are returns negative shipments or recorded separately?",
+      "rule": "A defect return reduces shipments (and net sales) on the day it is processed; there is no separate returns metric. The synthetic data contains no returns.",
+      "status": "assumption (open_questions Q2)"
+     },
+     {
+      "id": "ship_vs_delivery_date",
+      "question": "Which period does a shipment in transit at quarter end belong to?",
+      "rule": "The ship date. In the synthetic data ship date equals delivery date, so nothing is in transit.",
+      "status": "assumption (open_questions Q2)"
+     },
+     {
+      "id": "launch_pipeline_fill",
+      "question": "Does a new product's first fill of distributor inventory count as shipments?",
+      "rule": "Yes, it is shipped volume. Read underlying demand from depletions_volume instead. The synthetic data has no launches.",
+      "status": "assumption (open_questions Q4)"
+     },
+     {
+      "id": "inter_distributor_transfers",
+      "question": "Is volume moved between two distributors a shipment?",
+      "rule": "No. Only Constellation-to-distributor movements are shipments.",
+      "status": "project rule"
+     },
+     {
+      "id": "week_53",
+      "question": "How is the stub week 53 handled year over year?",
+      "rule": "Fiscal years and quarters compare by full date range. Weekly views and weekly YoY use weeks 1-52; week 53 (1-2 days) counts only in period totals.",
+      "status": "project rule"
+     }
+    ],
+    "derived": [
+     {
+      "id": "ship_depletion_gap",
+      "expression": "shipments_volume - depletions_volume",
+      "meaning": "positive means distributors are building inventory"
+     }
+    ],
+    "source": "FY2026 10-K p.40, p.67-68, p.iv; Q4 FY2026 earnings release p.2 and p.11"
+   }
+  },
+  {
+   "id": "depletions",
+   "name": "Depletions",
+   "category": "Volume",
+   "status": "Verified",
+   "definition": "U.S. distributor shipments of Constellation's branded products to retail customers (on- and off-premise retailers), based on third-party data. This is sell-through volume: what distributors sell on to retailers.",
+   "formula": "SUM(fact_depletions.cases * dim_product.ce_factor); see metrics.yaml#depletions_volume",
+   "grain": "distributor x SKU x retail channel x day",
+   "unit": "case equivalents (CE: 24-pack, 12-oz)",
+   "synonyms": [
+    "sell-through",
+    "STR (sales to retailers)",
+    "depls"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "shipments",
+     "note": null,
+     "term_id": "shipments"
+    }
+   ],
+   "owner": "Commercial Insights - Sales Analytics (assumed role)",
+   "source": "FY2026 10-K p.v (Defined Terms), p.vi (retailers), p.40; Q4 FY2026 earnings release p.19 (Defined Terms), p.2, p.11",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+     "label": "Q4 FY2026 earnings release"
+    }
+   ],
+   "source_excerpt": "p.v: \"U.S. distributor shipments of our respective branded products to retail customers\" ... \"based on third-party data\"",
+   "notes": "Published only as a % change (FY2026 -2.1%, Q4 FY2026 +0.6%); absolute depletion volume is not disclosed. Scope is explicitly U.S.; the scope of shipments is not stated (open_questions Q3).",
+   "open_questions": [
+    "Q1",
+    "Q3",
+    "Q6",
+    "Q7",
+    "Q9"
+   ],
+   "metric": {
+    "metric_id": "depletions_volume",
+    "label": "Depletion Volume",
+    "status": "Verified",
+    "description": "U.S. distributor sales of Constellation's branded beer to on- and off-premise retailers, in case equivalents. Sell-through volume. The company measures it from third-party data.",
+    "unit": "CE",
+    "grain": "distributor x sku x retail channel x day",
+    "additivity": "additive across every valid dimension and over time",
+    "sql": "SUM(fact_depletions.cases * dim_product.ce_factor)",
+    "dax": "SUMX ( fact_depletions, fact_depletions[cases] * RELATED ( dim_product[ce_factor] ) )",
+    "formula": null,
+    "components": {},
+    "standard_sql": "data/metrics.sql, views depletions_volume_daily and metrics_by_brand_quarter",
+    "reference_sql": "-- Depletion volume by fiscal quarter and premise type\nSELECT d.fiscal_year, d.fiscal_quarter, c.premise_type,\n       SUM(f.cases * p.ce_factor) AS depletions_volume_ce\nFROM fact_depletions AS f\nJOIN dim_date    AS d ON f.date_key   = d.date_key\nJOIN dim_product AS p ON f.sku_id     = p.sku_id\nJOIN dim_channel AS c ON f.channel_id = c.channel_id\nGROUP BY ALL\nORDER BY ALL;",
+    "valid_dimensions": [
+     "dim_date",
+     "dim_product",
+     "dim_distributor",
+     "dim_geography",
+     "dim_channel"
+    ],
+    "not_valid_dimensions": [],
+    "time": {
+     "date_basis": "the day the distributor sells to the retailer",
+     "year_over_year": "same fiscal period of the prior fiscal year"
+    },
+    "edge_cases": [
+     {
+      "id": "inter_distributor_transfers",
+      "question": "Do transfers between distributors count as depletions?",
+      "rule": "No. A depletion is a sale to a retail customer. Transfers move inventory between distributors and net to zero nationally; the synthetic data does not simulate them.",
+      "status": "definition verified; feed contents unknown (open_questions Q9)"
+     },
+     {
+      "id": "data_latency_and_restatement",
+      "question": "Is last week's depletion number final?",
+      "rule": "The synthetic data is complete and final. A production build would keep as-of snapshots, because third-party data arrives late and can be restated.",
+      "status": "assumption (open_questions Q1)"
+     },
+     {
+      "id": "scope",
+      "question": "Can depletions be compared directly with shipments?",
+      "rule": "Only at matching scope. Depletions are U.S.-only by definition; this project keeps shipments U.S.-only too.",
+      "status": "assumption (open_questions Q3)"
+     },
+     {
+      "id": "selling_days",
+      "question": "Is depletion growth adjusted for selling days?",
+      "rule": "Reported growth is unadjusted; depletion_growth_yoy_sda below is the adjusted variant.",
+      "status": "assumption (open_questions Q7)"
+     },
+     {
+      "id": "week_53",
+      "question": "How is the stub week 53 handled year over year?",
+      "rule": "Same as shipments_volume.",
+      "status": "project rule"
+     }
+    ],
+    "derived": [
+     {
+      "id": "depletion_growth_yoy",
+      "expression": "depletions_volume(period) / depletions_volume(same fiscal period, prior fiscal year) - 1",
+      "meaning": null
+     },
+     {
+      "id": "depletion_growth_yoy_sda",
+      "expression": "(depletions_volume / selling_days)(period) / (depletions_volume / selling_days)(prior-year period) - 1",
+      "meaning": "selling-day adjusted; see glossary term selling_days"
+     }
+    ],
+    "source": "FY2026 10-K p.v, p.vi, p.40; Q4 FY2026 earnings release p.19, p.2 and p.11"
+   }
+  },
+  {
+   "id": "case_equivalent",
+   "name": "Case equivalent",
+   "category": "Volume",
+   "status": "Verified",
+   "definition": "Standard beer volume unit: one case equivalent (CE) = 24 units x 12 fl oz = 288 fl oz (2.25 U.S. gallons). Physical cases of any package are converted with a SKU-level factor so volumes add up across pack sizes. The Wine & Spirits segment reports 9-liter case equivalents instead.",
+   "formula": "CE = physical_cases * ce_factor, where ce_factor = units_per_case * fl_oz_per_unit / 288",
+   "grain": "SKU (factor stored on dim_product)",
+   "unit": "CE",
+   "synonyms": [
+    "CE",
+    "equivalent case",
+    "2.25-gallon case"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "sku",
+     "note": null,
+     "term_id": "sku"
+    },
+    {
+     "label": "physical case",
+     "note": null,
+     "term_id": null
+    },
+    {
+     "label": "9-liter case equivalent",
+     "note": "Wine & Spirits unit",
+     "term_id": null
+    }
+   ],
+   "owner": "Commercial Finance (assumed role)",
+   "source": "FY2026 10-K p.40 (beer), p.41 (Wine & Spirits); Q4 FY2026 earnings release p.2, p.3, p.11",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+     "label": "Q4 FY2026 earnings release"
+    }
+   ],
+   "source_excerpt": "p.40: \"24-pack, 12-ounce case equivalents\"; p.41: \"9-liter case equivalents\"",
+   "notes": "The 288 fl oz / 2.25 gal equivalence is arithmetic (24 x 12 oz), not stated in the filings. Example: a physical case of 12 x 12-oz cans = 0.5 CE.",
+   "open_questions": [],
+   "metric": null
+  },
+  {
+   "id": "distributor_inventory",
+   "name": "Distributor inventory",
+   "category": "Volume",
+   "status": "Draft",
+   "definition": "Beer that Constellation has shipped to distributors but distributors have not yet depleted to retailers. Over any period, the change in distributor inventory is approximately shipments minus depletions.",
+   "formula": "opening_inventory_ce + cumulative shipments_volume - cumulative depletions_volume, per distributor x SKU; see metrics.yaml#days_of_inventory",
+   "grain": "distributor x SKU x day (end-of-day snapshot; semi-additive over time)",
+   "unit": "CE",
+   "synonyms": [
+    "wholesaler inventory",
+    "distributor stock",
+    "pipeline inventory"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "days_of_inventory",
+     "note": null,
+     "term_id": "days_of_inventory"
+    },
+    {
+     "label": "Inventories on CBI's balance sheet",
+     "note": "the company's own stock",
+     "term_id": null
+    }
+   ],
+   "owner": "Sales Operations - Distributor Management (assumed role)",
+   "source": "Not defined or quantified in the FY2026 10-K or Q4 FY2026 earnings release. Related: FY2026 10-K p.8 (Seasonality), p.40, p.41; Q2 FY2027 10-Q p.35",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000040/stz-20260831.htm",
+     "label": "Q2 FY2027 10-Q"
+    }
+   ],
+   "source_excerpt": "p.8: \"in response to Customer demand which precedes consumer purchases\"; Q2 FY2027 10-Q p.35: \"as distributors sought to rebuild inventory days-on-hand\"",
+   "notes": "Project-derived identity; ignores breakage, samples, inter-distributor transfers and returns. The opening balance comes from a seed table in the synthetic data. In Q2 FY2027 beer shipments rose 5.5% while depletions fell 0.6% as distributors rebuilt inventory (10-Q p.35).",
+   "open_questions": [
+    "Q4",
+    "Q9"
+   ],
+   "metric": null
+  },
+  {
+   "id": "days_of_inventory",
+   "name": "Days of inventory",
+   "category": "Volume",
+   "status": "Draft",
+   "definition": "How many days of depletions the current distributor inventory would cover: ending distributor inventory divided by average daily depletions over the trailing 28 days.",
+   "formula": "ending distributor_inventory / (SUM(depletions_volume over trailing 28 days) / 28); see metrics.yaml#days_of_inventory",
+   "grain": "distributor x SKU x day (snapshot); roll up by summing numerator and denominator, never by averaging ratios",
+   "unit": "days (calendar)",
+   "synonyms": [
+    "DOI",
+    "days-on-hand (company usage)",
+    "days of supply",
+    "distributor inventory days"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "distributor_inventory",
+     "note": null,
+     "term_id": "distributor_inventory"
+    },
+    {
+     "label": "selling_days",
+     "note": null,
+     "term_id": "selling_days"
+    },
+    {
+     "label": "days inventory outstanding",
+     "note": "CBI's own balance-sheet ratio",
+     "term_id": null
+    }
+   ],
+   "owner": "Sales Operations - Distributor Management (assumed role)",
+   "source": "Term used but not defined in Q2 FY2027 10-Q p.35 and p.38; not disclosed in the FY2026 10-K or Q4 FY2026 earnings release. Calculation specified by this project.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000040/stz-20260831.htm",
+     "label": "Q2 FY2027 10-Q"
+    }
+   ],
+   "source_excerpt": "Q2 FY2027 10-Q p.35: \"as distributors sought to rebuild inventory days-on-hand\"",
+   "notes": "The company uses the term but publishes neither the method nor the values. A trailing window rises mechanically during the pre-summer build; a forward-looking window would not. Method and window are open_questions Q5.",
+   "open_questions": [
+    "Q5"
+   ],
+   "metric": {
+    "metric_id": "days_of_inventory",
+    "label": "Days of Inventory",
+    "status": "Draft",
+    "description": "Days of depletions that ending distributor inventory would cover: ending distributor inventory divided by average daily depletions over the trailing 28 days.",
+    "unit": "days (calendar)",
+    "grain": "distributor x sku x day (snapshot as of a date)",
+    "additivity": "Not additive. Roll up by summing the numerator and the denominator separately, never by averaging ratios. Over time, use the value on the last day of the period.",
+    "sql": null,
+    "dax": "VAR AsOf = MAX ( dim_date[date_key] )\nVAR FirstDay = CALCULATE ( MIN ( dim_date[date_key] ), REMOVEFILTERS ( dim_date ) )\nVAR Depleted28 =\n    CALCULATE (\n        [Depletion Volume],\n        REMOVEFILTERS ( dim_date ),\n        dim_date[date_key] > AsOf - 28,\n        dim_date[date_key] <= AsOf\n    )\nRETURN\n    IF (\n        NOT ISCROSSFILTERED ( dim_channel ) && DATEDIFF ( FirstDay, AsOf, DAY ) >= 27,\n        DIVIDE ( [Distributor Inventory], Depleted28 / 28 )\n    )",
+    "formula": "distributor_inventory_ce / avg_daily_depletions_28d",
+    "components": {
+     "distributor_inventory_ce": "opening_ce + cumulative (shipments_volume - depletions_volume) through the as-of date, per distributor x sku (glossary term distributor_inventory)",
+     "avg_daily_depletions_28d": "depletions_volume over the 28 days ending on the as-of date, divided by 28"
+    },
+    "standard_sql": "data/metrics.sql, views days_of_inventory_daily and metrics_by_brand_quarter",
+    "reference_sql": "-- Days of inventory per distributor x sku x day (DuckDB).\n-- dim_date must cover exactly the date range of the facts.\nWITH ship AS (\n  SELECT f.date_key, f.distributor_id, f.sku_id,\n         SUM(f.cases * p.ce_factor) AS ship_ce\n  FROM fact_shipments AS f\n  JOIN dim_product AS p ON f.sku_id = p.sku_id\n  GROUP BY ALL\n),\ndepl AS (\n  SELECT f.date_key, f.distributor_id, f.sku_id,\n         SUM(f.cases * p.ce_factor) AS depl_ce\n  FROM fact_depletions AS f\n  JOIN dim_product AS p ON f.sku_id = p.sku_id\n  GROUP BY ALL\n),\ndaily AS (  -- one row per day x distributor x sku; zero when nothing moved\n  SELECT d.date_key, o.distributor_id, o.sku_id, o.opening_ce,\n         COALESCE(s.ship_ce, 0) AS ship_ce,\n         COALESCE(x.depl_ce, 0) AS depl_ce\n  FROM dim_date AS d\n  CROSS JOIN seed_opening_inventory AS o\n  LEFT JOIN ship AS s\n         ON s.date_key = d.date_key\n        AND s.distributor_id = o.distributor_id\n        AND s.sku_id = o.sku_id\n  LEFT JOIN depl AS x\n         ON x.date_key = d.date_key\n        AND x.distributor_id = o.distributor_id\n        AND x.sku_id = o.sku_id\n),\ninv AS (\n  SELECT date_key, distributor_id, sku_id,\n         opening_ce + SUM(ship_ce - depl_ce) OVER w_cum AS ending_inventory_ce,\n         SUM(depl_ce) OVER w_28 / 28.0                  AS avg_daily_depl_28d,\n         COUNT(*) OVER w_28                             AS days_in_window\n  FROM daily\n  WINDOW w_cum AS (PARTITION BY distributor_id, sku_id ORDER BY date_key\n                   ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW),\n         w_28  AS (PARTITION BY distributor_id, sku_id ORDER BY date_key\n                   ROWS BETWEEN 27 PRECEDING AND CURRENT ROW)\n)\nSELECT date_key, distributor_id, sku_id, ending_inventory_ce,\n       CASE WHEN days_in_window = 28\n            THEN ending_inventory_ce / NULLIF(avg_daily_depl_28d, 0)\n       END AS days_of_inventory\nFROM inv;",
+    "valid_dimensions": [
+     "dim_date",
+     "dim_product",
+     "dim_distributor",
+     "dim_geography"
+    ],
+    "not_valid_dimensions": [
+     {
+      "dimension": "dim_channel",
+      "why": "Inventory sits with the distributor before it is sold into any retail channel."
+     }
+    ],
+    "time": {
+     "date_basis": "as-of date (end of day)",
+     "window": "trailing 28 calendar days, including the as-of date"
+    },
+    "edge_cases": [
+     {
+      "id": "window_choice",
+      "question": "Trailing or forward-looking depletions?",
+      "rule": "Trailing 28 days. Ahead of the summer peak a trailing window makes days of inventory rise even when the build is planned; a forward-looking window would not. This is part of the pre-season story the site tells, so the chart must say which window it uses.",
+      "status": "assumption (open_questions Q5)"
+     },
+     {
+      "id": "zero_depletions",
+      "question": "What if there were no depletions in the window?",
+      "rule": "Return NULL, never infinity or a division error.",
+      "status": "project rule"
+     },
+     {
+      "id": "warm_up",
+      "question": "What about the first 27 days of data?",
+      "rule": "Return NULL until the window holds 28 days.",
+      "status": "project rule"
+     },
+     {
+      "id": "negative_inventory",
+      "question": "What if cumulative depletions exceed opening balance plus shipments?",
+      "rule": "Treat it as a data error. A check in checks/ fails on any negative inventory.",
+      "status": "project rule"
+     },
+     {
+      "id": "aggregation",
+      "question": "How is days of inventory computed for a brand family, region or quarter?",
+      "rule": "Sum ending inventory and sum average daily depletions across the rows, then divide. For a period, take the value on its last day.",
+      "status": "project rule"
+     },
+     {
+      "id": "calendar_vs_selling_days",
+      "question": "Calendar days or selling days?",
+      "rule": "Calendar days. A selling-day version would divide the window's depletions by its selling days instead of by 28.",
+      "status": "assumption (open_questions Q5)"
+     },
+     {
+      "id": "opening_balance",
+      "question": "Where does the starting inventory come from?",
+      "rule": "seed_opening_inventory, set by the data generator. It is an assumption of the synthetic data and is disclosed as one.",
+      "status": "project rule"
+     }
+    ],
+    "derived": [],
+    "source": "Not disclosed in the FY2026 10-K or Q4 FY2026 earnings release; the term days-on-hand appears in the Q2 FY2027 10-Q p.35 and p.38. Related: FY2026 10-K p.8 (seasonality) and p.40."
+   }
+  },
+  {
+   "id": "net_sales",
+   "name": "Net sales",
+   "category": "Financial",
+   "status": "Verified",
+   "definition": "Gross sales less promotions, returns and allowances, and excise taxes. Beer net sales are recognized on sales to Customers (mostly distributors), so they track shipments rather than depletions.",
+   "formula": "SUM(fact_shipments.net_sales_usd)",
+   "grain": "distributor x SKU x day (model); segment x fiscal period (company reporting)",
+   "unit": "USD",
+   "synonyms": [
+    "revenue",
+    "net revenue",
+    "sales"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "organic_net_sales",
+     "note": null,
+     "term_id": "organic_net_sales"
+    },
+    {
+     "label": "gross sales",
+     "note": null,
+     "term_id": null
+    }
+   ],
+   "owner": "Corporate Controller (assumed role)",
+   "source": "FY2026 10-K p.vi (Defined Terms), p.67-68 (revenue recognition), p.40",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    }
+   ],
+   "source_excerpt": "p.vi: \"gross sales less promotions, returns and allowances, and excise taxes\"; p.40: \"$323.0 million decline in shipment volume\"",
+   "notes": "FY2026 beer net sales $8,315.2M (-3%); consolidated $9,139.0M (-10%). Depletions still reach net sales indirectly: promotional discounts are applied to distributors' sales to retailers (p.68).",
+   "open_questions": [
+    "Q2"
+   ],
+   "metric": null
+  },
+  {
+   "id": "organic_net_sales",
+   "name": "Organic net sales",
+   "category": "Financial",
+   "status": "Verified",
+   "definition": "Net sales with divested or acquired businesses removed so periods compare like for like. For a divestiture, the prior period's reported net sales are reduced by the divested products' net sales.",
+   "formula": "divestiture: prior-period net_sales - prior-period net sales of divested products; acquisition: current-period net_sales - current-period net sales of acquired businesses",
+   "grain": "segment x fiscal period",
+   "unit": "USD",
+   "synonyms": [
+    "organic sales",
+    "like-for-like sales"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "net_sales",
+     "note": null,
+     "term_id": "net_sales"
+    }
+   ],
+   "owner": "FP&A (assumed role)",
+   "source": "Q4 FY2026 earnings release p.10 (definition and reconciliation), p.1; FY2026 10-K p.37",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+     "label": "Q4 FY2026 earnings release"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    }
+   ],
+   "source_excerpt": "Earnings release p.10: \"prior period reported net sales less net sales of products of divested businesses\"",
+   "notes": "Non-GAAP. FY2026 consolidated: reported -10%, organic -4% ($9,139.0M vs $9,497.5M). Beer had no divestiture adjustment in FY2026, so beer organic = reported. The synthetic data simulates no divestitures.",
+   "open_questions": [],
+   "metric": null
+  },
+  {
+   "id": "operating_margin",
+   "name": "Operating margin",
+   "category": "Financial",
+   "status": "Verified",
+   "definition": "Operating income as a percentage of net sales. The company publishes three versions: reported (GAAP) operating margin, comparable operating margin (excludes comparable adjustments), and segment operating margin (segment operating income, which also excludes them).",
+   "formula": "operating_income / net_sales, with numerator and denominator on the same basis and scope",
+   "grain": "company or segment x fiscal period",
+   "unit": "percent",
+   "synonyms": [
+    "op margin",
+    "OI margin"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "gross margin",
+     "note": null,
+     "term_id": null
+    },
+    {
+     "label": "comparable EBIT",
+     "note": "includes income from unconsolidated investments",
+     "term_id": null
+    }
+   ],
+   "owner": "FP&A (assumed role)",
+   "source": "Q4 FY2026 earnings release p.12 (Operating margin; Segment operating margin), p.13 (Comparable operating margin), p.2; FY2026 10-K p.107 (Note 23)",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+     "label": "Q4 FY2026 earnings release"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    }
+   ],
+   "source_excerpt": "Earnings release p.12 rows \"Operating margin\" and \"Segment operating margin\"; p.13 row \"Comparable operating margin\"",
+   "notes": "Formula is not written out; verified by recomputing FY2026: 2,721.4 / 9,139.0 = 29.8% (reported); 2,943.2 / 9,139.0 = 32.2% (comparable); Beer 3,161.0 / 8,315.2 = 38.0% (segment). Not computable from the synthetic data (no cost data).",
+   "open_questions": [],
+   "metric": null
+  },
+  {
+   "id": "comparable_eps",
+   "name": "Comparable EPS",
+   "category": "Financial",
+   "status": "Verified",
+   "definition": "Diluted EPS attributable to CBI, excluding comparable adjustments - items management treats as not reflective of core operations, such as restructuring costs, impairments, gains or losses on divestitures, and mark-to-market on undesignated commodity derivatives.",
+   "formula": "reported diluted EPS + comparable adjustments per diluted share",
+   "grain": "company x fiscal period",
+   "unit": "USD per diluted share",
+   "synonyms": [
+    "comparable basis EPS",
+    "adjusted EPS",
+    "non-GAAP EPS"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "reported (GAAP) EPS",
+     "note": null,
+     "term_id": null
+    }
+   ],
+   "owner": "Investor Relations (assumed role)",
+   "source": "Q4 FY2026 earnings release p.13 (reconciliation), p.19 (Defined Terms), p.1; FY2026 10-K p.iv (Comparable Adjustments), p.38",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+     "label": "Q4 FY2026 earnings release"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    }
+   ],
+   "source_excerpt": "Earnings release p.19: EPS = \"diluted net income (loss) per share attributable to CBI\"; Comparable basis = \"amounts which exclude items that affect comparability\"",
+   "notes": "FY2026: reported EPS $9.61, comparable EPS $11.82 (-14%). Company-level measure; not modeled in the synthetic data.",
+   "open_questions": [],
+   "metric": null
+  },
+  {
+   "id": "fiscal_year",
+   "name": "Fiscal year",
+   "category": "Time",
+   "status": "Verified",
+   "definition": "Constellation's fiscal year runs from March 1 to the last day of February and is named for the calendar year in which it ends: Fiscal 2026 = March 1, 2025 to February 28, 2026.",
+   "formula": "fiscal_year = YEAR(date) + 1 if MONTH(date) >= 3, else YEAR(date)",
+   "grain": "day (dim_date attribute)",
+   "unit": "n/a",
+   "synonyms": [
+    "FY",
+    "fiscal"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "calendar year",
+     "note": null,
+     "term_id": null
+    }
+   ],
+   "owner": "Corporate Controller (assumed role)",
+   "source": "FY2026 10-K p.v (Defined Terms); Q4 FY2026 earnings release p.19, p.10-11",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000008/stzex991_22820268kearnings.htm",
+     "label": "Q4 FY2026 earnings release"
+    }
+   ],
+   "source_excerpt": "p.v: Fiscal 2026 = \"the Company's fiscal year ended February 28, 2026\"",
+   "notes": "A month-based calendar, not 52/53 weeks. Fiscal 2028 ends February 29, 2028 (366 days). \"Last year\" can mean the prior fiscal year or the prior calendar year.",
+   "open_questions": [],
+   "metric": null
+  },
+  {
+   "id": "fiscal_quarter",
+   "name": "Fiscal quarter",
+   "category": "Time",
+   "status": "Verified",
+   "definition": "The four three-month periods of the fiscal year: Q1 Mar-May, Q2 Jun-Aug, Q3 Sep-Nov, Q4 Dec-Feb, ending May 31, August 31, November 30 and the last day of February. Beer sales are seasonally highest in fiscal Q1 and Q2 (U.S. spring and summer).",
+   "formula": "fiscal_quarter = 1 for Mar-May, 2 for Jun-Aug, 3 for Sep-Nov, 4 for Dec-Feb",
+   "grain": "day (dim_date attribute)",
+   "unit": "n/a",
+   "synonyms": [
+    "FQ",
+    "Q1-Q4",
+    "three months ended"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "calendar quarter",
+     "note": null,
+     "term_id": null
+    }
+   ],
+   "owner": "Corporate Controller (assumed role)",
+   "source": "FY2026 10-K p.8 (Seasonality), p.108; Form 10-Q filings for periods ended May 31, Aug 31 and Nov 30, 2025 (EDGAR); Q4 FY2026 earnings release p.11",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691825000075/stz-20250531.htm",
+     "label": "Form 10-Q, FY2026 (May 31)"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691825000141/stz-20250831.htm",
+     "label": "Form 10-Q, FY2026 (Aug 31)"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000005/stz-20251130.htm",
+     "label": "Form 10-Q, FY2026 (Nov 30, 2025)"
+    }
+   ],
+   "source_excerpt": "p.8: \"highest during the first and second quarters of our fiscal year\"; p.108: \"fiscal quarter ended February 28, 2026 (our fourth fiscal quarter)\"",
+   "notes": "Calendar Q1 (Jan-Mar) straddles fiscal Q4 and fiscal Q1. Weeks that cross a quarter end are split by day because facts are stored daily (open_questions Q6).",
+   "open_questions": [
+    "Q6"
+   ],
+   "metric": null
+  },
+  {
+   "id": "selling_days",
+   "name": "Selling days",
+   "category": "Time",
+   "status": "Draft",
+   "definition": "Inferred definition (no public source found): the number of days in a period on which distributors sell and deliver to retailers - the only days on which depletions can occur. Used to compare periods that contain different numbers of such days. Project convention: Monday-Friday, excluding U.S. federal holidays.",
+   "formula": "COUNT of dim_date days where is_selling_day; selling-day-adjusted growth = (volume_cur / selling_days_cur) / (volume_prior / selling_days_prior) - 1",
+   "grain": "day (dim_date flag)",
+   "unit": "days (count)",
+   "synonyms": [
+    "business days",
+    "trading days"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "calendar days",
+     "note": null,
+     "term_id": null
+    },
+    {
+     "label": "days_of_inventory",
+     "note": null,
+     "term_id": "days_of_inventory"
+    }
+   ],
+   "owner": "Sales Operations (assumed role)",
+   "source": "No public source found. Searched the FY2026 10-K, the Q4 FY2026 earnings release, and the Q1 and Q2 FY2027 10-Qs and earnings releases. The inference rests on FY2026 10-K p.v (depletions are distributor sales to retail customers; fiscal years end on the last day of February) and Q4 FY2026 earnings release p.2 (quarterly depletion growth of +0.6%).",
+   "sources": [],
+   "source_excerpt": "",
+   "notes": "Inference chain: (1) a depletion is a distributor sale to a retailer, so it can only happen on a day distributors deliver; (2) the month-based fiscal calendar gives periods different numbers of such days - Q4 FY2026 had 90 days, 65 weekdays and 61 after federal holidays, and Fiscal 2028 gains February 29; (3) one day is about 1.5-1.6% of a quarter, more than the +0.6% beer depletion growth reported for Q4 FY2026, so period comparisons need a per-selling-day view. The Monday-Friday convention is an assumption; to be confirmed with the business (open_questions Q7).",
+   "open_questions": [
+    "Q7"
+   ],
+   "metric": null
+  },
+  {
+   "id": "brand_family",
+   "name": "Brand family",
+   "category": "Structure",
+   "status": "Verified",
+   "definition": "A group of beer brands sold under one parent brand name; the top of the product hierarchy (brand family > brand > SKU). The 10-K lists the Modelo, Corona and Victoria Brand Families and the Pacifico Brand; for example, the Modelo Brand Family includes Modelo Especial, Modelo Chelada, Modelo Negra, Modelo Oro, Modelo Spiked Aguas Frescas and Modelo Noche Especial.",
+   "formula": "dim_product.brand_family",
+   "grain": "brand family (dimension member)",
+   "unit": "n/a",
+   "synonyms": [
+    "brand franchise"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "sku",
+     "note": null,
+     "term_id": "sku"
+    },
+    {
+     "label": "brand",
+     "note": "e.g. Modelo Especial vs. the Modelo Brand Family",
+     "term_id": null
+    }
+   ],
+   "owner": "Beer Marketing - Brand Management (assumed role)",
+   "source": "FY2026 10-K p.3 (brand table), p.4",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    }
+   ],
+   "source_excerpt": "p.3 headings: \"Modelo Brand Family\", \"Corona Brand Family\", \"Victoria Brand Family\", \"Pacifico Brand\"",
+   "notes": "Pacifico is listed as a brand, not a family; this project models it as a one-brand family (open_questions Q8). Earnings-release depletion commentary is by brand (FY2026: Modelo Especial about -3%, Pacifico over +15%), not by family.",
+   "open_questions": [
+    "Q8"
+   ],
+   "metric": null
+  },
+  {
+   "id": "sku",
+   "name": "SKU",
+   "category": "Structure",
+   "status": "Draft",
+   "definition": "Stock-keeping unit: the smallest sellable item - one brand in one package configuration (for example, Modelo Especial in 12-oz cans, 12 per case). Each SKU carries its own case-equivalent conversion factor.",
+   "formula": "dim_product.sku_id; ce_factor = units_per_case * fl_oz_per_unit / 288",
+   "grain": "SKU",
+   "unit": "n/a",
+   "synonyms": [
+    "item",
+    "package",
+    "pack"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "brand_family",
+     "note": null,
+     "term_id": "brand_family"
+    },
+    {
+     "label": "case_equivalent",
+     "note": null,
+     "term_id": "case_equivalent"
+    }
+   ],
+   "owner": "Master Data Management - Product (assumed role)",
+   "source": "Term not used in the FY2026 10-K or Q4 FY2026 earnings release. Related: FY2026 10-K p.4 (pack sizes), p.40 (package types)",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    }
+   ],
+   "source_excerpt": "p.4: \"new products and pack sizes\"; p.40: \"unfavorable product mix primarily from a shift in package types\"",
+   "notes": "Project-defined grain. Synthetic SKUs pair real brand names with generic pack formats and are illustrative only.",
+   "open_questions": [
+    "Q8"
+   ],
+   "metric": null
+  },
+  {
+   "id": "distributor",
+   "name": "Distributor",
+   "category": "Structure",
+   "status": "Verified",
+   "definition": "The wholesaler tier of the U.S. three-tier system: buys beer from the supplier and resells it to retailers. Wholesale distributors are Constellation's primary Customers; shipments go to them and depletions come from them.",
+   "formula": "dim_distributor.distributor_id",
+   "grain": "distributor (dimension member)",
+   "unit": "n/a",
+   "synonyms": [
+    "wholesaler",
+    "beer distributor",
+    "Customer (company usage, broader)"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "retailer",
+     "note": "the next tier down",
+     "term_id": null
+    },
+    {
+     "label": "Customers",
+     "note": "also include state agencies, some retailers outside 3-tier and DTC purchasers",
+     "term_id": null
+    }
+   ],
+   "owner": "Sales Operations - Distributor Management (assumed role)",
+   "source": "FY2026 10-K p.iii (3-tier), p.iv (Customers), p.67, p.23, p.107 (Note 22)",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    }
+   ],
+   "source_excerpt": "p.iii: \"sold to a distributor (wholesaler) who then sells to a retailer\"; p.67: \"Our Customers consist primarily of wholesale distributors\"",
+   "notes": "Highly concentrated: one beer wholesaler, through multiple entities, is about a quarter of consolidated net sales (Reyes Beer Division entities: 27.5% in FY2026, p.107). All distributors in the synthetic data are fictional.",
+   "open_questions": [],
+   "metric": null
+  },
+  {
+   "id": "three_tier_system",
+   "name": "Three-tier system",
+   "category": "Structure",
+   "status": "Verified",
+   "definition": "The U.S. beverage-alcohol distribution structure: the supplier sells to a distributor (wholesaler), who sells to a retailer, who sells to the consumer; in control states the state government acts as wholesaler and retailer. Shipments measure the supplier-to-distributor step; depletions measure the distributor-to-retailer step.",
+   "formula": "n/a",
+   "grain": "n/a",
+   "unit": "n/a",
+   "synonyms": [
+    "3-tier",
+    "three-tier distribution"
+   ],
+   "not_to_confuse_with": [
+    {
+     "label": "DTC",
+     "note": "direct-to-consumer, outside the tiers",
+     "term_id": null
+    },
+    {
+     "label": "3-tier eCommerce",
+     "note": "a retail channel inside the system",
+     "term_id": null
+    }
+   ],
+   "owner": "Government Affairs (assumed role)",
+   "source": "FY2026 10-K p.iii (3-tier; 3-tier eCommerce), p.v (DTC), p.5",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691826000011/stz-20260228.htm",
+     "label": "FY2026 10-K"
+    }
+   ],
+   "source_excerpt": "p.iii: \"in control states, the state government performs the role of wholesaler and retailer\"",
+   "notes": "The retailer-to-consumer step (consumer takeaway, e.g. Circana tracked channels) is a third volume view that this project does not model.",
+   "open_questions": [],
+   "metric": null
+  }
+ ]
+}
